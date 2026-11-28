@@ -1,56 +1,53 @@
 # The mixed Loewner inequality for real analytic functions
 
-[Read Theorems A and B](MixedLoewner/MainStatements.lean) · [Open their proofs](MixedLoewner/MainProofs.lean) · [Read the mathematical manuscript](manuscript/mixed-loewner.pdf)
+*Contributed by Hristo Sendov and Ao Shen*
 
-Let $U$ be a real-valued real analytic germ at $0\in\mathbb R^2$. Fix $d\ge 1$ and complex coefficients $|\beta_j|<1$, and set
 
-$$
-B=\prod_{j=1}^d(\partial_z+\beta_j\partial_{\bar z}).
-$$
+[Paper (PDF)](manuscript/mixed-loewner.pdf) · [Main statements in Lean](MixedLoewner/MainStatements.lean) · [Proofs in Lean](MixedLoewner/MainProofs.lean) · [Paper-to-Lean proof map](manuscript/PROOF_MAP.md)
 
-**Theorem A.** If $BU$ has an isolated zero at the origin, its local index on a counterclockwise circle satisfies
-$\operatorname{ind}_0(BU)\ge -d$. The potential $U$ may have a non-isolated zero set or a nonzero constant term.
-
-**Theorem B.** Under the same hypotheses, write $U=\sum_j U_j$ in homogeneous Taylor terms. Let $n$ be the first degree for which $BU_n$ is nonzero, and put $U^{\mathrm{eff}}=\sum_{j\ge n}U_j$. If $n\ge 2d-1$, then
+Let $U$ be real valued and real analytic near the origin of the plane. Fix an integer $d\\ge 1$ and complex constants $\\beta\_1,\\ldots,\\beta\_d$ of modulus less than one. Using the Wirtinger derivatives, form the operator
 
 $$
-\operatorname{ind}_0(BU)\ge b(U^{\mathrm{eff}})-d.
+B=\\prod\_{j=1}^{d}(\\partial\_z+\\beta\_j\\partial\_{\\bar z}).
 $$
 
-Here $2b$ is the total number of real zero half-branches of the effective input, each weighted by its multiplicity. Lemma 1.1 on page 5 defines the effective degree $n$ and the effective input. Section 1.5 on page 6 states Theorems A and B.
+**Theorem A.** Suppose $BU$ has an isolated zero at the origin. Its index, the winding number of $BU$ on a sufficiently small counterclockwise circle, satisfies
 
-## Reading the files
+$$
+\\mathrm{ind}\_0(BU)\\ge -d.
+$$
 
-| File | Contents |
-| --- | --- |
-| [MainStatements.lean](MixedLoewner/MainStatements.lean) | The analytic bounds and their hypotheses, followed by the related pure derivative and polynomial statements. |
-| [MainPrerequisites.lean](MixedLoewner/MainPrerequisites.lean) | A guide to the definitions used in the main statements. [MainDefinitions.lean](MixedLoewner/MainDefinitions.lean) defines the Wirtinger derivatives, mixed operator, isolated zero and local index. |
-| [MainProofs.lean](MixedLoewner/MainProofs.lean) | The Lean proofs of the named statements. |
-| [Proof map](manuscript/PROOF_MAP.md) | Links from steps in the mathematical proof to intermediate Lean results. |
+**Theorem B.** Under the same hypotheses, write $U=\\sum\_j U\_j$ in homogeneous Taylor terms. Let $n$ be the first degree for which $BU\_n$ is not identically zero, and let $U^{\\mathrm{eff}}=\\sum\_{j\\ge n}U\_j$. If $n\\ge 2d-1$, then
 
-For the pure derivative, conjugation gives $\operatorname{ind}_0(\partial_{\bar z}^d U)\le d$. For a real homogeneous polynomial $P$ of degree $M\ge 2d-1$ with $BP$ nonvanishing on the unit circle, the lower bound is $s(P)-d$, where $s(P)$ counts real projective zero lines with multiplicity.
+$$
+\\mathrm{ind}\_0(BU)\\ge b(U^{\\mathrm{eff}})-d.
+$$
 
-## Manuscript and publication
+Here $2b(U^{\\mathrm{eff}})$ counts the real half-branches of the zero set of the effective input at the origin, with multiplicity. Removing the lower Taylor terms preserves $BU$ and can change this branch count. See Lemma 1.1 and Remark 1.3 of the [paper](manuscript/mixed-loewner.pdf).
 
-The paper is available as a [PDF](manuscript/mixed-loewner.pdf). Its [TeX source](manuscript/main.tex) uses six section files and [references.bib](manuscript/references.bib). To build it with pdfLaTeX and BibTeX, run these commands from the repository root in a terminal with LaTeX and `latexmk` installed.
+## Proof in brief
 
-```sh
-cd manuscript
-latexmk -pdf -bibtex -jobname=mixed-loewner main.tex
-cd ..
-```
+On a shrinking circle, rescale $BU$ so that its leading term is $BU\_n$ on the unit circle. If this leading term has zeros there, its winding cannot be read off by taking the limit on the circle. The paper shifts the angular variable a little into the upper half-plane. The argument principle expresses the index as the winding on this displaced contour plus the numbers of nearby zeros on its inner side.
 
-The [GitHub publishing guide](docs/PUBLISH_ON_GITHUB.md) covers creating the repository, updating the link printed in the paper, verifying a commit and tagging a release.
+For $n\\ge 2d-1$, a chain of real differential operators with positive recurrence coefficients bounds the displaced winding. Near a tangent line of high multiplicity, the proof follows the Puiseux branches on each ray to the scales at which they separate. A signed crossing estimate supplies the remaining contribution from that ray. Summing over both rays of each tangent line gives Theorem B. The branch number is nonnegative, giving Theorem A in this range. In the remaining degrees, the elementary winding bound $-(n-d)$ already suffices. [Detailed correspondence with Lean](manuscript/PROOF_MAP.md)
 
-## Why the branch count is well defined
+For the pure derivative, setting every $\\beta\_j=0$ and conjugating gives $\\mathrm{ind}*0(\\partial*{\\bar z}^{d}U)\\le d$. The repository also proves refinements for real polynomials. For a homogeneous real polynomial of degree at least $2d-1$ whose mixed derivative is nonzero on the unit circle, the lower bound is the total multiplicity of its real zero lines minus $d$. [Pure and polynomial statements](MixedLoewner/MainStatements.lean)
 
-Choose one oriented tangent ray and rotate it to the positive horizontal axis. Two different transverse shears can describe the same branch by different functions. To compare them, intersect both descriptions with the same physical line $x=a$ for sufficiently small $a>0$. In a narrow cone around the ray they give the same zeros. At each zero, the number of sheets counted with repetition is the order of the same one-variable analytic function in the vertical direction. Summing these orders gives the same ray count for both preparations. [RayBranchUniqueness.lean](MixedLoewner/RayBranchUniqueness.lean)
+## Discussion of the Lean formalization
 
-Lean also proves that the effective degree and input are unique, that the branch number depends only on the germ, and that the two orientations of every tangent line give an even total multiplicity. Consequently the factor of $1/2$ in Theorem B gives an integer. [EffectiveInputUniqueness.lean](MixedLoewner/EffectiveInputUniqueness.lean) · [BranchNumberUniqueness.lean](MixedLoewner/BranchNumberUniqueness.lean) · [BranchNumberParity.lean](MixedLoewner/BranchNumberParity.lean)
+**From the statement to its proof.** The real plane is represented by the complex numbers with real scalars. In Lean, `U : ℂ → ℝ` and `AnalyticAt ℝ U 0` express precisely the local real-analytic hypothesis. A list of $d$ coefficients specifies $B$. The predicate `HasLocalIndex F k` says that every sufficiently small positively oriented circle has winding number $k$. Open `TheoremA` or `TheoremB` for the statement, then `MainTheorems.theoremA` or `MainTheorems.theoremB` for its proof. [Definitions](MixedLoewner/MainDefinitions.lean) · [Statements](MixedLoewner/MainStatements.lean) · [Proofs](MixedLoewner/MainProofs.lean)
 
-## Build and verify
+**Two ways to follow the argument.** The paper follows a displaced angular contour. Lean also works in the coordinate $w=e^{i\\theta}$, in which an upward displacement of $\\theta$ moves $w$ inside the unit circle. This lets Lean keep track of how many roots near each boundary zero move inward. For Theorem A, the formal proof treats operator orders one and two separately and uses the general crossing estimate in higher orders. For Theorem B, it retains both oriented branch counts until the final sum. [Conservation of root counts](MixedLoewner/PacketConservation.lean) · [Theorem A](MixedLoewner/AllOrderManuscript.lean) · [Theorem B](MixedLoewner/AnalyticBranchBound.lean)
 
-Use the folder containing `lakefile.toml`. The project pins Lean and Mathlib to version 4.19.0. Setup instructions for VS Code are available for [Windows](docs/BUILD_IN_VSCODE.md) and [macOS](docs/BUILD_ON_MAC.md).
+**Why the geometric count is a number.** The choice of coordinates and Puiseux factorization belongs to the proof. Lean proves that two such choices give the same count on a ray by intersecting both with the same transverse line. At each intersection, the number of coincident sheets equals the vanishing order of the same one-variable function. The formalization also proves that the sum over both orientations is even. In particular, the half appearing in Theorem B is a natural number. [Uniqueness on a ray](MixedLoewner/RayBranchUniqueness.lean) · [Intrinsic total](MixedLoewner/BranchNumberUniqueness.lean) · [Parity](MixedLoewner/BranchNumberParity.lean)
+
+## AI contributions and formal verification
+
+OpenAI’s GPT-6.2 Astra developed the mathematical proof and produced the Lean 4 formalization in this repository. Anthropic’s Claude Opus 5.5 wrote and organized the manuscript. Readers are encouraged to check the mathematical arguments independently, inspect the formalized statements, and compare their hypotheses and conclusions with the paper. The proof map is intended to help with this comparison. [Disclosure, p. 3](manuscript/mixed-loewner.pdf#page=3) · [Proof map](manuscript/PROOF_MAP.md)
+
+## Build and check
+
+From the directory containing `lakefile.toml`, with Lean’s `elan` toolchain manager installed, run the following commands. The project pins Lean and Mathlib to version 4.19.0.
 
 ```sh
 lake exe cache get
@@ -59,6 +56,12 @@ lake env lean VerifyManuscript.lean
 lake env lean VerifyAll.lean
 ```
 
-The first command downloads Mathlib's compiled files. [VerifyManuscript.lean](VerifyManuscript.lean) checks the main declarations and prints their axiom dependencies. [VerifyAll.lean](VerifyAll.lean) checks the transitive dependencies of kernel-safe project declarations against the permitted axioms `propext`, `Classical.choice`, and `Quot.sound`. The [GitHub Actions workflow](.github/workflows/lean.yml) runs the build and both checks on pushes and pull requests.
+The first command fetches compiled Mathlib dependencies. The manuscript check prints the main declarations and their axiom dependencies. The full audit checks the transitive dependencies of all project theorems. The recorded run covers 5,044 theorem declarations in 459 project modules and reports `propext`, `Classical.choice`, and `Quot.sound`. [Manuscript check](VerifyManuscript.lean) · [Full audit](VerifyAll.lean) · [Audit output](verification/axiom-audit.log)
 
-The [manuscript audit](verification/manuscript-audit.log) records the theorem statements and their axiom dependencies from the release build. The [theorem index](verification/THEOREMS.tsv) lists the declarations by source module.
+To rebuild the paper from its [TeX source](manuscript/main.tex), run these commands from the repository root with pdfLaTeX, BibTeX and `latexmk` installed.
+
+```sh
+cd manuscript
+latexmk -pdf -bibtex -jobname=mixed-loewner main.tex
+```
+
