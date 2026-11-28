@@ -1,4 +1,4 @@
-# The mixed Loewner inequality for real analytic functions
+# Proof and Lean Formalization of a Mixed Loewner inequality for real analytic functions
 
 *Contributed by Ao Shen and Hristo Sendov*
 
