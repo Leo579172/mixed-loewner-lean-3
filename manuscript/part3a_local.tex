@@ -1,0 +1,640 @@
+%======================================================================
+\part*{Part III. The local estimate near a direction of high multiplicity}
+\addcontentsline{toc}{part}{Part III. The local estimate near a direction of high multiplicity}
+%======================================================================
+
+Throughout Part III we assume \eqref{eq:effective}, that $\B U$ has an isolated zero at $0$, and
+\[
+n\ge2d-1 .
+\]
+
+\section{The set-up near a ray}\label{sec:ray}
+
+\subsection{\texorpdfstring{Coordinates and the real projection of $\B$}{Coordinates and the real projection of B}}
+
+Let $\ell$ be a real line through $0$ on which $U_n$ vanishes to order $m=m_\ell>d$, and fix one of its two rays.
+A rotation of coordinates replaces $\B $ by a nonzero constant times an operator of the same form (see the proof
+of \cref{thm:angularchain}); it changes neither $\ind_0\B U$, nor the zero set of $U$, nor the numbers $\nu _\vartheta$
+of \cref{prop:angularAP} (up to the corresponding shift of $\theta$). So we assume that the ray is
+$\{y=0,\ x>0\}$, i.e.\ $\vartheta=0$. Write
+\[
+T=\partial_y,\qquad X=\partial_x .
+\]
+Since $\dz+\beta\dzb=\frac12\bigl((1+\beta)X-i(1-\beta)T\bigr)=-\frac i2(1-\beta)\bigl(T+\alpha X\bigr)$ with
+\[
+\alpha=i\,\frac{1+\beta}{1-\beta},\qquad \Im\alpha=\Re\frac{1+\beta}{1-\beta}=\frac{1-|\beta|^2}{|1-\beta|^2}>0,
+\]
+we have $\B =c_{\B}\prod_{j=1}^d(T+\alpha_jX)$ with $c_{\B}=\prod_j\bigl(-\frac i2(1-\beta_j)\bigr)\ne0$ and $\Im\alpha_j>0$.
+
+The following lemma is another instance of the Hermite--Biehler theorem (\cref{lem:HB},
+\cite{RahmanSchmeisser2002,HoltzTyaglov2012}), now for a monic polynomial whose roots lie in the lower half-plane.
+
+\begin{lemma}[Real projection]\label{lem:projection}
+Let $\mathfrak p(\tau)=\prod_j(\tau+\alpha_j)$ and write $\mathfrak p=\pi+i\varpi$ with real polynomials $\pi,\varpi$
+\textup{(}real and imaginary parts of the coefficients\textup{)}. Then $\pi$ is monic of degree $d$ with $d$ distinct
+real roots $c_1<\dots<c_d$, $\deg\varpi\le d-1$, and $\rho_i:=\varpi(c_i)/\pi'(c_i)>0$. With
+$\kappa=\sum_i\rho_i$ and $w_i=\rho_i/\kappa$,
+\begin{gather*}
+\prod_j(T+\alpha_jX)=\Hop+i\kappa\Yop,\qquad\text{where}\\
+\Hop=\prod_{i=1}^d(T-c_iX),\qquad
+\Yop=\sum_{i=1}^dw_i\,XV_i,\qquad V_i=\prod_{l\ne i}(T-c_lX),
+\end{gather*}
+with $w_i>0$ and $\sum_iw_i=1$.
+\end{lemma}
+\begin{proof}
+The roots $-\alpha_j$ of $\mathfrak p$ lie in the open lower half-plane, so, exactly as in \cref{sec:stable}, a
+continuous argument of $\mathfrak p(\tau)$, $\tau\in\R$, decreases strictly, from $d\pi$ (at $-\infty$) to $0$ (at
+$+\infty$; $\mathfrak p$ is monic). Now $\pi(\tau)=|\mathfrak p(\tau)|\cos\arg\mathfrak p(\tau)$ vanishes exactly
+when the argument is one of the $d$ numbers $\frac\pi2,\frac{3\pi}2,\dots,\frac{(2d-1)\pi}2$, each attained once; so
+$\pi$ (monic of degree $d$) has $d$ distinct real roots. At a root $c$, $\mathfrak p(c)=i\varpi(c)\ne0$ and
+\[
+0>\frac{d}{d\tau}\arg\mathfrak p(c)=\Im\frac{\mathfrak p'}{\mathfrak p}(c)=\frac{\pi\varpi'-\varpi\pi'}{\pi^2+\varpi^2}(c)
+=-\frac{\pi'(c)}{\varpi(c)},
+\]
+so $\varpi(c)/\pi'(c)>0$. Since $\mathfrak p$ is monic, $\deg\varpi\le d-1$, and partial fractions give
+$\varpi(\tau)=\sum_i\rho_i\prod_{l\ne i}(\tau-c_l)$. Finally, as polynomials in the commuting symbols $T,X$,
+$\prod_j(T+\alpha_jX)=X^d\mathfrak p(T/X)=X^d\pi(T/X)+iX^d\varpi(T/X)$, which is the displayed formula.
+\end{proof}
+
+We put
+\[
+H=\Hop U,\qquad Y=\Yop U,\qquad\text{so that}\qquad \B U=c_{\B}\,(H+i\kappa Y),
+\]
+with $H,Y$ real analytic and real. Note that $\Hop$ has leading term $T^d$ and that every term of $\Yop$ contains
+$X$.
+
+\subsection{\texorpdfstring{Roots of $U$ and of $H$ near the ray}{Roots of U and of H near the ray}}
+
+By \cref{prop:Ufactor} there are $\delta_0>0$ and a conjugation-invariant list of $m$ convergent Puiseux series
+$\eta_1,\dots,\eta_m$, all $o(x)$, such that for small $x>0$ and $|y|<\delta_0x$
+\begin{equation}\label{eq:Ufact}
+U(x,y)=x^{n-m}E(x,y/x)\prod_{j=1}^m\bigl(y-\eta_j(x)\bigr),\qquad E(0,0)\ne0 .
+\end{equation}
+We call $\eta_1,\dots,\eta_m$ the \emph{roots of $U$ near the ray}, and we let $r$ be the number of real ones
+(counted with repetition). By \cref{def:bU}, $r$ is the number $r_R$ of the ray.
+
+The lowest homogeneous part of $H=\sum_{j\ge n}\Hop U_j$ is $\Hop U_n$, and as in the proof of
+\cref{lem:orderPhi0} (where now the coefficient of $T^d$ is $1$),
+\begin{equation}\label{eq:HUM}
+(\Hop U_n)(1,t)=c_Ht^{m-d}+O(t^{m-d+1}),\qquad (\Yop U_n)(1,t)=O(t^{m-d+1}),
+\end{equation}
+with $c_H=\frac{m!}{(m-d)!}V(1,0)\ne0$ real, where $U_n=y^mV$. (Every term of $\Yop$ contains at most $d-1$ factors
+$T$.) Hence \cref{prop:Ufactor}, applied to $H$ (with $n-d$ and $m-d$ in place of $n$ and $m$), gives a
+conjugation-invariant list of $m-d$ convergent Puiseux series $\zeta_1,\dots,\zeta_{m-d}$, all $o(x)$, with
+\begin{equation}\label{eq:Hfact}
+H(x,y)=x^{n-m}E_H(x,y/x)\prod_{j=1}^{m-d}\bigl(y-\zeta_j(x)\bigr),\qquad E_H(0,0)\ne0,
+\end{equation}
+for small $x>0$ and $|y|<\delta_0x$ (shrinking $\delta_0$). We call the $\zeta_j$ the \emph{roots of $H$}. A real
+root occurring an odd number of times in the list is called a \emph{crossing arc}: for each small $x>0$, $H(x,\cdot)$
+changes sign at $\zeta(x)$. The crossing arcs are the zeros of odd multiplicity of $H(x,\cdot)$ in $|y|<\delta_0x$. When we
+count crossing arcs, each of them is counted once, whatever its (odd) multiplicity.
+
+\begin{lemma}[Crossing signs]\label{lem:crossingsign}
+Let $\zeta$ be a crossing arc. For all small $x>0$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the right sign of $H(x,\cdot)$ at $\zeta(x)$ is a constant $\sigma_\zeta\in\{\pm1\}$;
+\item $Y(x,\zeta(x))\ne0$, and its sign is a constant.
+\end{enumerate}
+We call $\varepsilon_\zeta=\sigma_\zeta\cdot\sgn Y(x,\zeta(x))\in\{\pm1\}$ the \emph{crossing sign} of $\zeta$ and put
+\[
+\Cr =\sum_{\zeta\text{ crossing arc}}\varepsilon_\zeta .
+\]
+\end{lemma}
+\begin{proof}
+(i) In \eqref{eq:Hfact}, the sign of $H(x,y)$ for $y$ slightly larger than $\zeta(x)$ is the product of
+$\sgn E_H(0,0)$, of the signs of $y-\zeta_j(x)$ over the real roots $\zeta_j$, and of positive factors
+$|y-\zeta_j|^2$ from pairs of conjugate non-real roots. The order of the finitely many real roots is the same for
+all small $x>0$ (two distinct real series differ by a series of constant sign), so this sign is constant.
+(ii) $x\mapsto Y(x,\zeta(x))$ is a real convergent Puiseux series. If it were identically zero, then $H$ and $Y$, hence
+$\B U$, would vanish at the points $(x,\zeta(x))$, $x>0$ small, which accumulate at $0$; this contradicts the
+isolation of the zero of $\B U$. A nonzero real Puiseux series has constant sign for small $x>0$.
+\end{proof}
+
+The main result of Part III is:
+
+\begin{theorem}[Local estimate]\label{thm:R1}
+$\Cr \le d-r$.
+\end{theorem}
+
+It is proved in \cref{sec:R1}. In the rest of this section we relate $\Cr $ to the number $\nu _\vartheta$ of
+\cref{prop:angularAP}.
+
+\subsection{Counting the zeros in the upper half disc}
+
+\begin{lemma}[Increment along a segment]\label{lem:segment}
+Let $h_1,h_2$ be real analytic real functions near an interval $[\alpha,\beta]$, with $h_1\not\equiv0$,
+$(h_1,h_2)\ne(0,0)$ everywhere, and $h_1(\alpha)h_1(\beta)\ne0$. Then the increment of the argument of $h_1+ih_2$
+along $[\alpha,\beta]$ equals
+\[
+-\pi\sum_{s}\bigl(\text{right sign of }h_1\text{ at }s\bigr)\cdot\sgn h_2(s)\;+\;\arctan\frac{h_2}{h_1}(\beta)-\arctan\frac{h_2}{h_1}(\alpha),
+\]
+the sum over the zeros $s$ of $h_1$ in $(\alpha,\beta)$ at which $h_1$ changes sign.
+\end{lemma}
+\begin{proof}
+On each subinterval where $h_1\ne0$, $h_1+ih_2$ stays in the open right or left half-plane, and there the
+continuous argument differs from $\arctan(h_2/h_1)$ by a constant (namely $0$ or $\pi$ modulo $2\pi$). At a zero $s$ of
+$h_1$, $h_2(s)\ne0$, so near $s$ the curve stays in an open upper or lower half-plane and the continuous argument is
+continuous there, while $\arctan(h_2/h_1)$ jumps: if $h_1$ changes sign, $h_2/h_1$ passes from $\mp\infty$ to $\pm\infty$
+and the jump is $\pi\cdot\sgn h_2(s)\cdot(\text{right sign of }h_1)$; if $h_1$ does not change sign, there is no jump.
+Hence the continuous argument equals $\arctan(h_2/h_1)$ minus $\pi$ times the sum of the jumps to the left, plus a
+constant, which gives the formula.
+\end{proof}
+
+\begin{proposition}\label{prop:I4}
+Let $\nu _0$ be the number of zeros of $\Phi_\rho$ in the upper half of a small disc around $\vartheta=0$, as in
+\cref{prop:angularAP} \textup{(}for all small $\rho>0$\textup{)}. Then
+\[
+2\nu _0=(m-d)-\Cr  .
+\]
+\end{proposition}
+\begin{proof}
+We use the holomorphic extensions of all functions involved. Fix a small $\delta_1>0$.
+
+\emph{Step 1: from the circle to the vertical segment.} For $s\in[0,1]$ and complex $t$ with $|t|\le\delta_1$ put
+$\lambda_s(t)=(1-s)(1+t^2)^{-1/2}+s$ (principal branch, close to $1$) and
+\[
+G_s(t)=\rho^{-(n-d)}(\B U)\bigl(\rho\lambda_s(t),\rho\lambda_s(t)t\bigr).
+\]
+For $|\theta|<\pi/2$, $(\cos\theta,\sin\theta)=\bigl((1+\tan^2\theta)^{-1/2},(1+\tan^2\theta)^{-1/2}\tan\theta\bigr)$, so
+$G_0(\tan\theta)=\Phi_\rho(\theta)$; this identity persists for complex $\theta$ near $0$. As in \cref{lem:uniformangular},
+$G_s(t)\to\lambda_s(t)^{n-d}(\B U_n)(1,t)$ uniformly in $|t|\le\delta_1$, $s\in[0,1]$, as $\rho\to0$, and by
+\cref{lem:orderPhi0} $(\B U_n)(1,t)=t^{m-d}(c+O(t))$ with $c\ne0$. Choose $\delta\in(0,\delta_1]$ so small that
+$|\lambda_s^{n-d}(\B U_n)(1,t)|\ge c'\delta^{m-d}$ on $|t|=\delta$. For small $\rho$, $G_s$ has no zero on the half circle
+$\{|t|=\delta,\Im t\ge0\}$, and none on the segment $[-\delta,\delta]$ either, since there $G_s(t)$ is $\rho^{-(n-d)}\B U$ at a
+nonzero real point at distance $\le2\rho$ from $0$. By the argument principle and (W3), the number of zeros of $G_s$ in
+the half disc $\{|t|<\delta,\Im t>0\}$ does not depend on $s$.
+
+The map $\theta\mapsto t=\tan\theta$ is biholomorphic near $0$, real on the real axis, and maps $\Im\theta>0$ into
+$\Im t>0$ (indeed $\Im\tan(a+ib)=\sinh2b/(\cos2a+\cosh2b)$). For small $\rho$ all zeros of $\Phi_\rho$ near $0$ lie in an
+arbitrarily small disc (\cref{prop:angularAP}(i) with a small radius), so $\nu _0$ equals the number of zeros of $G_0$ in the
+upper half disc of radius $\delta$. Hence $\nu _0$ is also the number of zeros of
+$G_1(t)=\rho^{-(n-d)}c_{\B}\,(H+i\kappa Y)(\rho,\rho t)$ there.
+
+\emph{Step 2: removing $\kappa$.} For $s\in[0,1]$ let $\kappa_s=(1-s)\kappa+s>0$ and
+$K_s(t)=\rho^{-(n-d)}\bigl(H(\rho,\rho t)+i\kappa_sY(\rho,\rho t)\bigr)$. On $[-\delta,\delta]$, $H$ and $Y$ are real, so $K_s=0$
+would force $H=Y=0$, i.e.\ $\B U=0$ at a nonzero real point near $0$; excluded. On $|t|=\delta$, by \eqref{eq:HUM},
+$K_s(t)\to(\Hop U_n)(1,t)+i\kappa_s(\Yop U_n)(1,t)=t^{m-d}(c_H+O(t))$ uniformly in $s$, which is nonzero for small $\delta$.
+So again the number of zeros in the upper half disc is independent of $s$, and $\nu _0$ is the number of zeros of
+$F(t):=\rho^{-(n-d)}(H+iY)(\rho,\rho t)$ in $\{|t|<\delta,\Im t>0\}$.
+
+\emph{Step 3: counting.} By the argument principle, $2\pi \nu _0$ is the increment of the argument of $F$ along the
+diameter from $-\delta$ to $\delta$ plus that along the half circle from $\delta$ back to $-\delta$.
+On the half circle, $F(t)=t^{m-d}(c_H+O(t))+o_\rho(1)$, so its increment is $(m-d)\pi+\eta_1$ with $|\eta_1|\le C\delta$ for
+all small $\rho$ (here $c_H$ is real). On the diameter, \cref{lem:segment} applies with $h_1=H(\rho,\rho t)$,
+$h_2=Y(\rho,\rho t)$: the zeros of $h_1$ in $(-\delta,\delta)$ at which it changes sign are the values $\zeta(\rho)/\rho$ of the
+crossing arcs (for small $\rho$ all roots of $H$ have $|\zeta(\rho)|<\delta\rho$), and since $t=y/\rho$ is an increasing
+function of $y$ the sum in \cref{lem:segment} is $\Cr $. At $t=\pm\delta$, $|h_2/h_1|\le C'\delta$ by \eqref{eq:HUM}, so the
+$\arctan$ terms are $O(\delta)$. Altogether $2\pi \nu _0=(m-d)\pi-\pi \Cr +\eta$ with $|\eta|\le C''\delta$. Taking $\delta$ small
+enough that $C''\delta<\pi$, the integer $2\nu _0-(m-d)+\Cr $ has absolute value $<1$, so it is $0$.
+\end{proof}
+
+%======================================================================
+\section{Scaled coordinates (charts)}\label{sec:charts}
+%======================================================================
+
+\subsection{Definitions}
+
+The scaled coordinates below are those of the Newton--Puiseux method for plane curves
+\cite{BrieskornKnorrer1986,CasasAlvero2000,WallCTC2004}: a chart $(b,p)$ zooms in at the scale $x^p$ around the curve
+$y=b(x)$.
+
+\begin{definition}\label{def:chart}
+A \emph{chart} is a pair $(b,p)$ where $b$ is a real convergent Puiseux series with $b=o(x)$ (all exponents $>1$;
+$b=0$ is allowed) and $p>1$ is rational. Its \emph{scaled coordinate} is
+\[
+v=\frac{y-b(x)}{x^p} .
+\]
+For $a\in\C$ we write $\mathrm{Ch}(b,p;a)$ for the set of charts $(b_*,q)$ with $b_*-b-ax^p=o(x^p)$ and $q>p$ (the
+charts ``over $a$''; they are only used for real $a$).
+\end{definition}
+
+If $(b_*,q)\in\mathrm{Ch}(b,p;a)$ then $\mathrm{Ch}(b_*,q;a')\subseteq\mathrm{Ch}(b,p;a)$ for every $a'$, since
+$b_*+a'x^q-b-ax^p=o(x^p)$ (as $q>p$).
+
+We always choose an integer $N\ge1$ such that $b$ is a power series in $\tau=x^{1/N}$ and $Np\in\Z$, and we use
+$\tau$ and $v$ as variables. Then $x=\tau^N$, $y=b(\tau^N)+\tau^{Np}v$, $b(\tau^N)=O(\tau^{N+1})$ and $Np\ge N+1$.
+
+\begin{definition}\label{def:chartexp}
+A function $G(x,y)$ \emph{has a chart expansion} on $(b,p)$ if there are an integer $k_0$ and polynomials $g_k(v)$ such that
+for every $\varrho>0$ the series $\sum_{k\ge k_0}g_k(v)\tau^k$ converges absolutely and uniformly for complex $v$, $\tau$
+with $|v|\le\varrho$, $0<|\tau|\le\tau_\varrho$, and equals $G(\tau^N,b(\tau^N)+\tau^{Np}v)$ for real $\tau>0$ and real $v$.
+We write
+\[
+G=O(x^\lambda)\ \text{ if } g_k=0\text{ for }k<N\lambda,\qquad G=x^\lambda\bigl[P(v)+o(1)\bigr]\ \text{ if moreover } g_{N\lambda}=P ,
+\]
+($P=0$ allowed), and $G=x^\lambda(P(v)+o(1))$ if in addition $P\ne0$; then $\lambda$ is the \emph{leading exponent} and
+$P$ the \emph{leading coefficient} of $G$ on the chart.
+\end{definition}
+
+If $G=x^\lambda[P+o(1)]$, then $x^{-\lambda}G-P=\tau\cdot\Gamma(\tau,v)$ with $\Gamma$ holomorphic and bounded on
+$|v|\le\varrho$, $|\tau|\le\tau_\varrho/2$; so $x^{-\lambda}G-P\to0$ uniformly on $|v|\le\varrho$, and by Cauchy's estimates the
+same holds for all its $v$-derivatives. If $\eta(x)$ is a Puiseux series with $(\eta-b)x^{-p}\to z\in\C$, then
+$G(x,\eta(x))=x^\lambda[P(z)+o(1)]$ as a Puiseux series (substitute $v=(\eta-b)x^{-p}$ into the expansion).
+
+\begin{lemma}\label{lem:hasexp}
+The following functions have chart expansions on every chart:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every real analytic function near $0$;
+\item $\phi(x+cy)$, for real $c$ and a convergent Puiseux series $\phi$ \textup{(}in its argument\textup{)};
+\item sums and products of such functions, functions of $x$ alone that are Puiseux series, and the derivatives
+$T$, $S$, $X$ of such functions, where $S$ is the derivative in $x$ at fixed $u=y-b(x)$.
+\end{enumerate}
+Moreover, in terms of $(\tau,v)$,
+\begin{equation}\label{eq:TSX}
+T=x^{-p}\partial_v,\qquad S=x^{-1}\Bigl(\frac{\tau}{N}\partial_\tau-pv\,\partial_v\Bigr),\qquad X=S-b'(x)\,T,
+\end{equation}
+and $b'(x)=O(x^{\delta_b})$ with $\delta_b>0$ \textup{(}$\delta_b=$ smallest exponent of $b$ minus $1$; $b'=0$ if $b=0$\textup{)}.
+\end{lemma}
+\begin{proof}
+(i) The holomorphic extension of $G$ is defined on a polydisc $|x|,|y|<r_0$; for $|v|\le\varrho$ and small $|\tau|$ the
+point $(\tau^N,b(\tau^N)+\tau^{Np}v)$ lies in it, so the composite is holomorphic in $(\tau,v)$ there and has a Taylor
+series in $\tau$. Its coefficients are polynomials in $v$: in $G=\sum u_{ab}x^ay^b$, the term $u_{ab}\tau^{Na}(b(\tau^N)+\tau^{Np}v)^b$
+has $\tau$-order $\ge Na+(N+1)b$, so only finitely many terms contribute to a given power of $\tau$, each a polynomial in $v$.
+(ii) Write $\phi(\xi)=\sum_k\phi_k\xi^{k/N'}$ and take $N$ divisible by $N'$. Then
+$\xi=x+cy=\tau^N\bigl(1+cb(\tau^N)\tau^{-N}+c\tau^{N(p-1)}v\bigr)=\tau^N(1+\epsilon(\tau,v))$ with $\epsilon$ a polynomial in
+$v$ with coefficients power series in $\tau$, $\epsilon(0,v)=0$. Then $\xi^{1/N'}=\tau^{N/N'}(1+\epsilon)^{1/N'}$ (principal
+branch) is holomorphic for small $|\tau|$, $|v|\le\varrho$, and positive for real $\tau>0$, $v$; substituting gives a
+convergent expansion, and since every power of $v$ in $\epsilon$ comes with the factor $\tau^{N(p-1)}$, the coefficient of a
+given power of $\tau$ is a polynomial in $v$. (iii) Sums and products are clear. At fixed $u$, $v=ux^{-p}$, so
+$\partial_x|_u=\partial_x|_v-px^{-1}v\partial_v$, and $\partial_x|_v=\frac{d\tau}{dx}\partial_\tau=\frac{\tau}{Nx}\partial_\tau$; at fixed $x$,
+$\partial_y=x^{-p}\partial_v$; finally $\partial_x|_y=\partial_x|_u-b'(x)\partial_y$. These formulas map expansions with polynomial
+coefficients to expansions of the same kind.
+\end{proof}
+
+\begin{lemma}[Leading terms of derivatives]\label{lem:leadderiv}
+Let $G=x^\lambda[P+o(1)]$ on a chart $(b,p)$ and $\delta_0=\min(p-1,\delta_b)>0$. Then
+\[
+TG=x^{\lambda-p}[P'+o(1)],\qquad SG=x^{\lambda-1}[\lambda P-pvP'+o(1)],\qquad XG=O(x^{\lambda-p+\delta_0}).
+\]
+Consequently, if $\mathcal O$ is a product of $k$ factors of the form $T-cX$ \textup{(}$c$ real\textup{)}, then
+$\mathcal OG=x^{\lambda-kp}[P^{(k)}+o(1)]$; and a product of $k$ factors each equal to $T-cX$ or to $X$, at least one
+of them equal to $X$, maps $G$ to $O(x^{\lambda-kp+\delta_0})$.
+\end{lemma}
+(Recall that the bracket notation allows $P'=0$; then the actual leading exponent of $TG$ may be larger than $\lambda-p$.)
+\begin{proof}
+Apply \eqref{eq:TSX} term by term: $T(\tau^jg(v))=\tau^{j-Np}g'$ and
+$S(\tau^jg(v))=\tau^{j-N}\bigl(\frac jNg-pvg'\bigr)$. So $SG=O(x^{\lambda-1})=O(x^{\lambda-p+(p-1)})$ and
+$b'TG=O(x^{\lambda-p+\delta_b})$. Each factor $T-cX$ lowers the exponent by exactly $p$ in the leading term and each $X$ by
+at most $p-\delta_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:Hlead}
+If $A=x^\lambda(F+o(1))$ on a chart and $F^{(d)}\ne0$, then $\Hop A=x^{\lambda-dp}(F^{(d)}+o(1))$ and
+$V_iA=x^{\lambda-(d-1)p}(F^{(d-1)}+o(1))$ for every $i$.
+\end{corollary}
+
+\subsection{\texorpdfstring{Roots of $H$ on a chart}{Roots of H on a chart}}
+
+Let $(b,p)$ be a chart. $H$ has a chart expansion which is not identically zero (otherwise $H$ would vanish on an open
+set), so $H=x^h(P(v)+o(1))$ on $(b,p)$ with a real polynomial $P\ne0$ (real because $H(x,b+x^pv)$ is real for real $v$).
+For a root $\zeta$ of $H$ (or of $U$), the Puiseux series $(\zeta-b)x^{-p}$ either has a finite limit $z\in\C$, and then we
+say that $\zeta$ \emph{lies over} $z$ (on $(b,p)$), or it tends to $\infty$.
+
+\begin{lemma}\label{lem:Hchart}
+Let $H=x^h(P+o(1))$ on the chart $(b,p)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $h\ge n-d\ge d-1$; in particular $h+p>0$.
+\item A root of $H$ lying over $z$ has $P(z)=0$, and for every $z\in\C$ the number of roots of $H$ lying over $z$
+\textup{(}counted with repetition\textup{)} is $\ord_zP$. In particular $\deg P$ roots lie over finite points.
+\item Let $z$ be real and let $\nu _z$ be the number of crossing arcs lying over $z$. Then $\nu _z\le\ord_zP$ and
+$\nu _z\equiv\ord_zP\pmod 2$.
+\item For real $z$ and small fixed $\eps>0$, for all small $x>0$ the sign of $H$ at $y=b+(z\pm\eps)x^p$ is the sign of
+$P(z\pm\eps)$; and the crossing arcs $\zeta$ with $(\zeta-b)x^{-p}\in(z-\eps,z+\eps)$ for small $x$ are exactly those lying
+over $z$. Consequently the sum of the right signs of the crossing arcs lying over $z$ is $\jump_zP$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $H=\sum_{j\ge n}\Hop U_j$ vanishes to order $\ge n-d$ at $0$, so $|H(x,y)|\le C(|x|+|y|)^{n-d}$; on the chart
+$|y|\le2x$ for small $x$, so a term $g_k\tau^k$ with $k/N<n-d$ cannot be the leading term. And $n-d\ge d-1\ge0$.
+(ii) If $\zeta$ lies over $z$, then $0=x^{-h}H(x,\zeta)=P(v_\zeta(x))+o(1)$ with $v_\zeta(x)\to z$, so $P(z)=0$. Let $r>0$ be
+smaller than half the distance between distinct zeros of $P$. Since $x^{-h}H\to P$ uniformly on $|v-z|=r$, Rouch\'e's
+theorem shows that for small $x$ the function $v\mapsto H(x,b+x^pv)$ has exactly $\ord_zP$ zeros in $|v-z|<r$. All zeros
+of $H(x,\cdot)$ in $|y|<\delta_0x$ are the values $\zeta_j(x)$, and for small $x$ the disc $|v-z|<r$ corresponds to such $y$.
+A root lies in the disc for all small $x$ if it lies over $z$, and does not if it lies over another point or tends to
+$\infty$. Hence the count.
+(iii) Conjugation maps roots lying over the real point $z$ to roots lying over $z$, so the non-real ones come in
+pairs; a real root of even multiplicity contributes an even number. So
+$\ord_zP\equiv\sum_{\text{crossing arcs over }z}(\text{odd multiplicity})\equiv \nu _z$, and clearly $\nu _z\le\ord_zP$.
+(iv) The first statement holds because $x^{-h}H\to P$ and $P(z\pm\eps)\ne0$ for small $\eps$. Crossing arcs over other
+points or tending to $\infty$ eventually leave $(z-\eps,z+\eps)$ (in the scaled coordinate) if $\eps$ is small. The last
+statement follows from \cref{lem:alternation}.
+\end{proof}
+
+\begin{lemma}[Separation chart]\label{lem:sepchart}
+Let $\mathcal A$ be a finite set of at least two distinct convergent Puiseux series, all $o(x)$, invariant under
+conjugation of coefficients. Let $p$ be the smallest exponent at which two members of $\mathcal A$ have different
+coefficients, and $b$ the sum of the terms with exponent $<p$ common to all members. Then $(b,p)$ is a chart, every
+member lies over a point of $(b,p)$, and at least two members lie over different points. If all members lie over the
+same real point $a$ of a chart $(b_0,p_0)$, then $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$.
+\end{lemma}
+We call $(b,p)$ the \emph{separation chart} of $\mathcal A$.
+\begin{proof}
+All exponents of all members are $>1$, so $p>1$; $b$ is a finite sum of terms with exponents $>1$, and it is real because
+conjugation permutes the members and so preserves their common terms. Each member is $b+a_\zeta x^p+o(x^p)$, and by the
+choice of $p$ not all $a_\zeta$ are equal. If all members are $b_0+ax^{p_0}+o(x^{p_0})$, then all their coefficients with
+exponents $\le p_0$ agree, so $p>p_0$, and $b-b_0-ax^{p_0}$ consists of terms with exponents $>p_0$.
+\end{proof}
+
+\begin{lemma}[Groups of crossing arcs]\label{lem:packet}
+Let $(b_0,p_0)$ be a chart, $H=x^{h_0}(P_0+o(1))$ on it, $a$ a real zero of $P_0$, and suppose that the set $\mathcal A$ of
+crossing arcs lying over $a$ has $\nu \ge2$ elements. Let $(b,p)$ be the separation chart of $\mathcal A$ and $H=x^h(P+o(1))$
+on $(b,p)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every root of $H$ lying over a finite point of $(b,p)$ lies over $a$ on $(b_0,p_0)$; the crossing arcs lying over
+finite points of $(b,p)$ are exactly the elements of $\mathcal A$;
+\item $\deg P\equiv \nu \pmod2$ and $\deg P\ge \nu $;
+\item $\sgn\lc P$ is the right sign of $P_0$ at $a$;
+\item the elements of $\mathcal A$ lie over real zeros of $P$, at least two of them different; for real $z$, the crossing
+arcs lying over $z$ on $(b,p)$ are the elements of $\mathcal A$ lying over $z$, and there are fewer than $\nu $ of them.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) A root lying over a finite point of $(b,p)$ is $b+O(x^p)=b_0+ax^{p_0}+o(x^{p_0})$. The crossing arcs over $a$ are in
+$\mathcal A$ by definition, and the elements of $\mathcal A$ lie over finite points by \cref{lem:sepchart}.
+(ii) By \cref{lem:Hchart}(ii), $\deg P$ roots lie over finite points; among them the non-real ones come in conjugate
+pairs and real roots of even multiplicity count evenly; the others are the $\nu $ crossing arcs (each with odd multiplicity).
+(iii) Fix $v_1$ larger than all real zeros of $P$ and a small $\eps>0$. For small $x$, $H$ has the sign of $\lc P$ at
+$y_1=b+v_1x^p$, and the right sign of $P_0$ at $a$ at $y_2=b_0+(a+\eps)x^{p_0}$; and $y_1<y_2$. A crossing arc $\zeta$ with
+$y_1<\zeta<y_2$ (for small $x$) would lie over a point of $[a,a+\eps]$ of $(b_0,p_0)$; as $P_0$ has no zero in $(a,a+\eps]$,
+it would lie over $a$, so $\zeta\in\mathcal A$ and $\zeta$ lies over a zero of $P$ smaller than $v_1$, contradicting $\zeta>y_1$.
+So $H(x,\cdot)$ does not change sign between $y_1$ and $y_2$.
+(iv) The first part is \cref{lem:Hchart}(ii) and \cref{lem:sepchart}. A crossing arc over a real $z$ on $(b,p)$ lies over a
+finite point, so it belongs to $\mathcal A$ by (i). Since two elements of $\mathcal A$ lie over different points, each point
+carries fewer than $\nu $ of them.
+\end{proof}
+
+%======================================================================
+\section{Characteristic sums and the restriction problem}\label{sec:traces}
+%======================================================================
+
+\subsection{Characteristic sums}
+
+For real $c$ and a differentiable function $\phi$ of one variable, $(T-cX)\,\phi(x+cy)=c\phi'-c\phi'=0$, and for
+$c'\ne c$, $(T-c'X)\,\phi(x+cy)=(c-c')\phi'(x+cy)$. Let $\pi(t)=\prod_i(t-c_i)$ be as in \cref{lem:projection}; then
+$\pi'(c_i)=\prod_{l\ne i}(c_i-c_l)\ne0$.
+
+\begin{definition}\label{def:charsum}
+Fix $\eps_S>0$ with $\eps_S\max_i|c_i|<\frac12$. On the wedge
+$\mathcal S=\{x>0\text{ small},\ |y|<\eps_Sx\}$ all numbers $x+c_iy$ are positive. A \emph{characteristic sum} is a
+function on $\mathcal S$ of the form
+\[
+K(x,y)=\sum_{i=1}^d\frac{\phi_i(x+c_iy)}{\pi'(c_i)},
+\]
+where $\phi_1,\dots,\phi_d$ are convergent Puiseux series (in their argument). It is \emph{normalized} if every $\phi_i$ has
+all its exponents $\ge2d-1$.
+\end{definition}
+
+\begin{lemma}\label{lem:charsum}
+For a characteristic sum $K$ and integers $l,a\ge0$:
+\begin{gather*}
+\Hop K=0,\qquad V_iK=\phi_i^{(d-1)}(x+c_iy),\\
+T^lK=\sum_i\frac{c_i^l\,\phi_i^{(l)}(x+c_iy)}{\pi'(c_i)},\qquad
+T^a\Yop K=\sum_iw_ic_i^a\,\phi_i^{(d+a)}(x+c_iy).
+\end{gather*}
+\end{lemma}
+\begin{proof}
+$\Hop$ contains the factor $T-c_iX$, which kills the $i$-th term. $V_i$ kills the $j$-th term for $j\ne i$ (it contains
+$T-c_jX$) and maps the $i$-th to $\prod_{l\ne i}(c_i-c_l)\phi_i^{(d-1)}/\pi'(c_i)=\phi_i^{(d-1)}$; then $XV_iK=\phi_i^{(d)}$.
+Finally $T\phi(x+cy)=c\phi'(x+cy)$.
+\end{proof}
+
+By \cref{lem:hasexp}, characteristic sums and all their derivatives have chart expansions on every chart; since
+$U$ also has, so do the functions $U-K$.
+
+\subsection{Restrictions to a curve}
+
+Let $b$ be a real Puiseux series with $b=o(x)$; we call $b$ a \emph{center}. For a function $G$ on $\mathcal S$ write
+$G|_b(x)=G(x,b(x))$ for its \emph{restriction} to the curve $y=b(x)$. For a characteristic sum put
+\[
+u_i(x)=\phi_i\bigl(x+c_ib(x)\bigr),\qquad e_i(x)=\bigl(1+c_ib'(x)\bigr)^{-1},\qquad D_i=e_i\frac{d}{dx}.
+\]
+Since $\frac{d}{dx}\phi_i^{(l)}(x+c_ib)=(1+c_ib')\phi_i^{(l+1)}(x+c_ib)$, we get $\phi_i^{(l)}(x+c_ib)=D_i^lu_i$, and so
+\begin{equation}\label{eq:restrictions}
+(T^lK)|_b=\sum_i\frac{c_i^l}{\pi'(c_i)}D_i^lu_i,\qquad (T^a\Yop K)|_b=\sum_iw_ic_i^aD_i^{d+a}u_i .
+\end{equation}
+The $e_i$ are Puiseux series with $e_i\to1$.
+
+\subsection{An inner product and orthogonal polynomials}
+
+On real polynomials of degree $<d$ put $\langle P,Q\rangle=\sum_iw_iP(c_i)Q(c_i)$. It is positive definite, because a
+nonzero polynomial of degree $<d$ cannot vanish at the $d$ distinct nodes $c_i$. Gram--Schmidt applied to
+$1,t,\dots,t^{d-1}$ gives monic polynomials $p_0=1,p_1,\dots,p_{d-1}$, $\deg p_r=r$, with $\langle p_r,t^a\rangle=0$ for
+$a<r$. Put $\|p_r\|^2=\langle p_r,p_r\rangle>0$. (These are the monic orthogonal polynomials of the discrete measure
+$\sum_iw_i\delta_{c_i}$ \cite{Szego1975,Chihara1978}.) Since $t^r-p_r$ has degree $<r$,
+\begin{equation}\label{eq:pr}
+\langle t^r,p_r\rangle=\|p_r\|^2,\qquad \|p_0\|^2=\sum_iw_i=1 .
+\end{equation}
+We also use the Lagrange interpolation identity: for every polynomial $Q$ of degree $<d$,
+\begin{equation}\label{eq:lagrange}
+\sum_i\frac{Q(c_i)}{\pi'(c_i)}=[t^{d-1}]\,Q ,
+\end{equation}
+the coefficient of $t^{d-1}$ in $Q$; indeed $Q=\sum_iQ(c_i)\frac{\pi(t)}{(t-c_i)\pi'(c_i)}$ and each
+$\pi(t)/(t-c_i)$ is monic of degree $d-1$.
+
+\subsection{The restriction problem}
+
+\begin{definition}\label{def:Tr}
+Let $b$ be a center, $0\le r\le d-1$ and $L=d-1-r$. Data for the \emph{restriction problem of rank $r$} on $b$ are
+convergent Puiseux series $\delta_0,\dots,\delta_L$ (\emph{input data}) and $\epsilon_0,\dots,\epsilon_{r-1}$ (\emph{output data}).
+They are \emph{admissible} if $\delta_l=O(x^{2d-1-l})$ and $\epsilon_a=O(x^{d-1-a})$. A \emph{solution} is a normalized
+characteristic sum $K$ with
+\[
+(T^lK)|_b=\delta_l\quad(0\le l\le L),\qquad (T^a\Yop K)|_b=\epsilon_a\quad(0\le a<r).
+\]
+\end{definition}
+
+Note that every normalized characteristic sum $K$ has admissible restrictions: by \eqref{eq:restrictions},
+$(T^lK)|_b=O(x^{2d-1-l})$ and $(T^a\Yop K)|_b=O(x^{2d-1-d-a})$. The \emph{differential order} of the datum $\delta_l$ is $l$, that
+of $\epsilon_a$ is $d+a$; an admissible datum of differential order $s$ is $O(x^{2d-1-s})$.
+
+\begin{theorem}\label{thm:Tr}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For admissible data the restriction problem of rank $r$ has exactly one solution. If all data are real, the
+solution is real \textup{(}the $\phi_i$ have real coefficients\textup{)}.
+\item If all data vanish except one, of differential order $s$, which is $O(x^\sigma)$ with $\sigma\ge2d-1-s$, then the
+solution has $u_i=O(x^{\sigma+s})$ and $\phi_i=O(\xi^{\sigma+s})$ for all $i$; hence $(T^kK)|_b=O(x^{\sigma+s-k})$ and
+$(T^k\Yop K)|_b=O(x^{\sigma+s-d-k})$ for all $k\ge0$.
+\item If all data vanish except $\delta_L=x^\sigma[f+o(1)]$ with $\sigma\ge d+r$, then
+\[
+(T^r\Yop K)|_b=x^{\sigma-2r-1}\Bigl[\|p_r\|^2\ff\sigma{2r+1}\,f+o(1)\Bigr],\qquad \|p_r\|^2\ff\sigma{2r+1}>0 .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{The scaled derivatives.} Fix $N$ so that $b$ and all data are series in $\tau=x^{1/N}$. Let $\mathfrak D=x\frac d{dx}$;
+it maps $x^\mu\tau^k$ to $(\mu+k/N)x^\mu\tau^k$, so it preserves convergent series in $\tau$, and $e_i$ is a convergent power
+series in $\tau$ with $e_i(0)=1$ (because $b'$ has only positive exponents). We claim
+\begin{equation}\label{eq:Lis}
+x^sD_i^s=\sum_{j=0}^s\gamma_{i,s,j}(\tau)\,\ff{\mathfrak D}j,\qquad\gamma_{i,s,s}(0)=1,\quad\gamma_{i,s,j}(0)=0\ (j<s),
+\end{equation}
+with $\gamma_{i,s,j}$ convergent power series. For $s=0$ this is trivial. Since $D_i^{s+1}=e_i\frac d{dx}\circ D_i^s$ and
+$x^{s+1}\frac d{dx}\circ x^{-s}=\mathfrak D-s$, we have
+\[
+x^{s+1}D_i^{s+1}=e_i\,x^{s+1}\frac d{dx}\circ x^{-s}\circ(x^sD_i^s)=e_i(\mathfrak D-s)\circ(x^sD_i^s),
+\]
+and
+$(\mathfrak D-s)\circ\gamma\ff{\mathfrak D}j=(\mathfrak D\gamma)\ff{\mathfrak D}j+\gamma\ff{\mathfrak D}{j+1}+(j-s)\gamma\ff{\mathfrak D}j$
+(because $\mathfrak D\ff{\mathfrak D}j=\ff{\mathfrak D}{j+1}+j\ff{\mathfrak D}j$), the claim follows by induction, using
+$e_i(0)=1$ and $(\mathfrak D\gamma)(0)=0$.
+
+In (b) and (c), replacing $\sigma$ by the order of the nonzero datum (which is $\ge\sigma$ and lies in $N^{-1}\Z$) we may
+assume $\sigma\in N^{-1}\Z$; the conclusions for the larger $\sigma$ imply those for the smaller one.
+
+\emph{The equations coefficient by coefficient.} Number the $d$ equations by $\rho$; equation $\rho$ has differential
+order $s_\rho$, numerical coefficients $m_{\rho,i}$ (namely $c_i^l/\pi'(c_i)$ for the input equation of order $l$, and
+$w_ic_i^a$ for the output equation of order $d+a$), and datum $\mathsf d_\rho$. Let $\mathbf M_r$ be the $d\times d$ matrix
+$(m_{\rho,i})$. Look for $u_i=x^E\sum_{k\ge0}u_{i,k}\tau^k$ with $E=2d-1$ (in (a)) or $E=\sigma+s$ (in (b), (c)); then the
+data satisfy $x^{s_\rho}\mathsf d_\rho=x^E\sum_k\mathsf d_{\rho,k}\tau^k$. Multiplying equation $\rho$ by $x^{s_\rho}$ and using
+\eqref{eq:Lis} and $\ff{\mathfrak D}j(x^E\tau^k)=\ff{E+k/N}j\,x^E\tau^k$, the coefficient of $x^E\tau^k$ gives
+\begin{equation}\label{eq:triangular}
+\sum_im_{\rho,i}\ff{E+k/N}{s_\rho}\,u_{i,k}=\mathsf d_{\rho,k}-\sum_im_{\rho,i}\sum_{j\le s_\rho}\ \sum_{k'<k}
+[\tau^{k-k'}]\gamma_{i,s_\rho,j}\cdot\ff{E+k'/N}{j}\,u_{i,k'} .
+\end{equation}
+The matrix on the left is $\operatorname{diag}\bigl(\ff{E+k/N}{s_\rho}\bigr)\mathbf M_r$. Since $s_\rho\le d+r-1\le2d-2$ and
+$E\ge2d-1$, each $\ff{E+k/N}{s_\rho}\ge1$.
+
+\emph{$\mathbf M_r$ is invertible.} Let $(P(c_1),\dots,P(c_d))$ be a real null vector, where $P$ is the interpolation polynomial,
+$\deg P<d$. The input equations say, by \eqref{eq:lagrange}, $[t^{d-1}](t^lP)=0$ for $0\le l\le L$. For $l=0$ this means
+$\deg P\le d-2$; then $\deg(tP)\le d-1$ and $l=1$ gives $\deg P\le d-3$; continuing up to $l=L$ we get
+$\deg P\le d-2-L=r-1$ (so $P=0$ if $r=0$). The output equations say $\langle t^a,P\rangle=0$ for $a<r$; since $P$ is a
+combination of the $t^a$ with $a<r$, $\langle P,P\rangle=0$, so $P=0$. (Complex null vectors reduce to real ones, as
+$\mathbf M_r$ is real.)
+
+\emph{Existence, uniqueness and convergence.} Hence \eqref{eq:triangular} determines $u_{\cdot,k}$ uniquely from the data and
+from $u_{\cdot,k'}$, $k'<k$: there is exactly one formal solution. For convergence, let $V_k=\max_i|u_{i,k}|$. The functions
+$\ff\mu j$ are increasing in $\mu\ge j-1$, and $\ff\mu j\le\ff\mu s$ for $j\le s\le\mu$; so for $k'<k$,
+$\ff{E+k'/N}{j}\le\ff{E+k/N}{s_\rho}$. Multiplying \eqref{eq:triangular} by the inverse matrix
+$\mathbf M_r^{-1}\operatorname{diag}(\ff{E+k/N}{s_\rho})^{-1}$ we get
+$V_k\le\beta_k+\sum_{j=1}^k\alpha_jV_{k-j}$, where $\beta_k=C\max_\rho|\mathsf d_{\rho,k}|$ and
+$\alpha_j=C\sum_{i,\rho,j'}\bigl|[\tau^j]\gamma_{i,s_\rho,j'}\bigr|$, with a constant $C$; the series $\sum\beta_k\tau^k$ and
+$\sum\alpha_j\tau^j$ have positive radii of convergence, and $\alpha(\tau)=\sum_{j\ge1}\alpha_j\tau^j$ vanishes at $0$. The power
+series $\beta(\tau)/(1-\alpha(\tau))=\sum W_k\tau^k$ converges near $0$ and satisfies $W_k=\beta_k+\sum_{j\ge1}\alpha_jW_{k-j}$, so
+by induction $V_k\le W_k$, and $\sum_ku_{i,k}\tau^k$ converges.
+
+\emph{Recovering $\phi_i$.} Write $x+c_ib(x)=\tau^N(1+c_ib(\tau^N)\tau^{-N})$, so $(x+c_ib(x))^{1/N}=\psi_i(\tau)$ with
+$\psi_i(\tau)=\tau(1+c_ib\tau^{-N})^{1/N}$ holomorphic, $\psi_i(0)=0$, $\psi_i'(0)=1$. It has a holomorphic inverse, and
+$\phi_i(\xi)=u_i\bigl(\psi_i^{-1}(\xi^{1/N})^N\bigr)$ is a convergent Puiseux series with exponents $\ge E\ge2d-1$, satisfying
+$\phi_i(x+c_ib(x))=u_i(x)$. The resulting $K$ solves the problem by \eqref{eq:restrictions}. Conversely, let $K$ be any solution. Its functions
+$u_i(x)=\phi_i(x+c_ib(x))$ are convergent Puiseux series; replacing $N$ by a common multiple of $N$ and their denominators
+(which changes nothing in the argument above), they solve \eqref{eq:triangular}, which determines the $u_i$ and hence the
+$\phi_i$. So any two solutions coincide. If all data are real, then conjugating the coefficients of the $\phi_i$ of the
+solution gives again a solution, because the numbers $c_i$, $w_i$, $\pi'(c_i)$ and the center $b$ are real; by uniqueness
+the solution is real. This proves (a); (b) follows since the solution with starting exponent $E=\sigma+s$ is the solution,
+and $D_i$ lowers exponents by $1$.
+
+\emph{The leading coefficients in (c).} Here $E=\sigma+L\ge2d-1$ and only $\mathsf d_{\rho,0}$ of the equation $\delta_L$ is
+nonzero, equal to $f$. At $k=0$, \eqref{eq:triangular} reads: $\sum_i\frac{c_i^l}{\pi'(c_i)}\ff El u_{i,0}=f\one_{l=L}$
+for $l\le L$, and $\sum_iw_ic_i^au_{i,0}=0$ for $a<r$. Write $u_{i,0}=P(c_i)$ with $\deg P<d$. As above, the first group of
+equations says that $P$ has degree $\le r$ and $[t^r]P=f/\ff EL$ (the coefficient read off by the equation $l=L$), and
+the second says that $P$ is orthogonal to $t^a$ for $a<r$. Therefore $P=\frac f{\ff EL}p_r$. Then by
+\eqref{eq:restrictions}, \eqref{eq:Lis} and \eqref{eq:pr},
+\[
+(T^r\Yop K)|_b=x^{-(d+r)}\sum_iw_ic_i^r\,x^{d+r}D_i^{d+r}u_i
+=x^{E-d-r}\Bigl[\ff E{d+r}\frac{f}{\ff EL}\|p_r\|^2+o(1)\Bigr].
+\]
+Finally $E-d-r=\sigma-2r-1$ and $\ff E{d+r}/\ff EL=(E-L)(E-L-1)\cdots(E-d-r+1)=\ff\sigma{2r+1}$, which is positive because
+$\sigma\ge d+r>2r$.
+\end{proof}
+
+\subsection{\texorpdfstring{The functionals $Z_{r,b}$}{The functionals Z(r,b)}}
+
+By \cref{thm:Tr}(a) the solution depends linearly on the data, and so does $(T^r\Yop K)|_b$. Hence there are linear maps
+$\mathcal D_a$ ($a<r$) and $\mathcal A_l$ ($l\le L$) on admissible Puiseux series, depending on $r$ and $b$, such that every
+solution satisfies $(T^r\Yop K)|_b=\sum_{a<r}\mathcal D_a(\epsilon_a)+\sum_{l\le L}\mathcal A_l(\delta_l)$; here $\mathcal D_a(\epsilon)$
+\textup{(}resp.\ $\mathcal A_l(\delta)$\textup{)} is $(T^r\Yop K)|_b$ for the solution whose only nonzero datum is
+$\epsilon_a=\epsilon$ \textup{(}resp.\ $\delta_l=\delta$\textup{)}. Every normalized characteristic sum $K$ is the solution of the
+problem with its own restrictions as data. So for every normalized $K$
+\begin{equation}\label{eq:Z}
+Z_{r,b}(K):=(T^r\Yop K)|_b-\sum_{a<r}\mathcal D_a\bigl((T^a\Yop K)|_b\bigr)=\sum_{l\le L}\mathcal A_l\bigl((T^lK)|_b\bigr).
+\end{equation}
+For $r=0$ this reads $Z_{0,b}(K)=(\Yop K)|_b$.
+
+\begin{lemma}[Properties of $Z_{r,b}$]\label{lem:Zprops}
+Let $K$ be a normalized characteristic sum, $b$ a center and $1\le r\le d-1$ \textup{(}or $r=0$\textup{)}.
+\begin{enumerate}[label=\textup{(Z\arabic*)}]
+\item $Z_{r,b}$ is linear. It vanishes on every $K$ whose input restrictions $(T^lK)|_b$, $l\le L$, all vanish, and on
+every $K$ whose output restrictions $(T^a\Yop K)|_b$, $a\le r$, all vanish.
+\item If $(T^lK)|_b=O(x^{\sigma_l})$ for $l\le L$, then $Z_{r,b}(K)=O(x^\lambda)$ with
+$\lambda=\min_{l\le L}\bigl(\sigma_l-(d+r-l)\bigr)$. If $(T^a\Yop K)|_b=O(x^{\varsigma_a})$ for $a<r$, then
+$Z_{r,b}(K)-(T^r\Yop K)|_b=O(x^{\lambda'})$ with $\lambda'=\min_{a<r}\bigl(\varsigma_a-(r-a)\bigr)$.
+\item If $(T^LK)|_b=x^\sigma[f+o(1)]$ and $(T^lK)|_b=O(x^{\sigma_l})$ for $l<L$ with
+$\sigma_l-(d+r-l)>\sigma-2r-1$, then $Z_{r,b}(K)=x^{\sigma-2r-1}\bigl[\|p_r\|^2\ff\sigma{2r+1}f+o(1)\bigr]$.
+\end{enumerate}
+The exponents $\sigma_l,\varsigma_a$ in \textup{(Z2), (Z3)} may be smaller than the admissibility bounds.
+\end{lemma}
+\begin{proof}
+(Z1) is immediate from the two expressions in \eqref{eq:Z}. (Z2) If $\sigma_l\ge2d-1-l$, \cref{thm:Tr}(b) with $s=l$ shows
+$\mathcal A_l(\delta)=O(x^{\sigma_l+l-d-r})$ for $\delta=O(x^{\sigma_l})$; if $\sigma_l$ is smaller, the datum is still
+$O(x^{2d-1-l})$ because $K$ is normalized, and the bound obtained is stronger. The same argument with $s=d+a$ bounds
+$\mathcal D_a$. (Z3) Write $\delta_L=fx^\sigma+(\delta_L-fx^\sigma)$; the first part contributes the stated leading term by
+\cref{thm:Tr}(c) (if $f\ne0$, admissibility gives $\sigma\ge2d-1-L=d+r$), and all other contributions are $o(x^{\sigma-2r-1})$
+by (Z2).
+\end{proof}
+
+\subsection{Components of a characteristic sum}
+
+\begin{proposition}\label{prop:components}
+Let $K$ be a normalized characteristic sum and $b$ a center. For $0\le r\le d-1$ write $L_r=d-1-r$. There are unique
+normalized characteristic sums $K^{[0]},\dots,K^{[d-1]}$ \textup{(}the \emph{components of $K$ on $b$}\textup{)} with
+$K=\sum_rK^{[r]}$, such that $K^{[r]}$ has vanishing input restrictions of orders $<L_r$ and vanishing output restrictions
+of orders $<r$:
+\[
+(T^lK^{[r]})|_b=0\ \ (l<L_r),\qquad (T^a\Yop K^{[r]})|_b=0\ \ (a<r).
+\]
+Moreover:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $Z_{r,b}(K)=Z_{r,b}(K^{[r]})=(T^r\Yop K^{[r]})|_b$.
+\item If $(T^{L_r}K^{[r]})|_b=x^\sigma(f+o(1))$ with $f\ne0$, then $Z_{r,b}(K)=x^{\sigma-2r-1}\bigl(\|p_r\|^2\ff\sigma{2r+1}f+o(1)\bigr)$.
+In particular $K^{[r]}=0$ if and only if $Z_{r,b}(K)=0$, and $K=0$ if and only if all $Z_{r,b}(K)=0$.
+\item On a chart $(b,q)$ with the same center, if $K^{[r]}\ne0$ and $Z_{r,b}(K)=x^\varsigma(z+o(1))$, $z\ne0$, then
+\[
+\Yop K^{[r]}=x^{\varsigma+rq}\Bigl(\frac{z}{r!}v^r+o(1)\Bigr),\qquad K^{[r]}=x^{\sigma+L_rq}\Bigl(\frac{f}{L_r!}v^{L_r}+o(1)\Bigr),
+\]
+with $\sigma,f$ as in \textup{(ii)}. We call $\varsigma+rq=\ord Z_{r,b}(K)+rq$ the \emph{output exponent} of the component on
+$(b,q)$ \textup{(}$=+\infty$ if $K^{[r]}=0$\textup{)}.
+\item Consequently, on a chart $(b,q)$, if $K\ne0$ then $\Yop K=x^\omega(Q+o(1))$, where $\omega$ is the smallest output
+exponent of the components and $Q=\sum_r\frac{z_r}{r!}v^r$, the sum over the components whose output exponent equals
+$\omega$, $z_r=\lc Z_{r,b}(K)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Existence.} Put $K^{[<d]}=K$. For $r=d-1,d-2,\dots,0$, assuming $(T^lK^{[<r+1]})|_b=0$ for $l<L_r$ (true for $r=d-1$,
+where $L_r=0$), let $K^{[r]}$ solve the rank-$r$ problem with data $\delta_l=0$ ($l<L_r$), $\delta_{L_r}=(T^{L_r}K^{[<r+1]})|_b$,
+$\epsilon_a=0$ ($a<r$), and put $K^{[<r]}=K^{[<r+1]}-K^{[r]}$ (so $K^{[<r]}=K-\sum_{r'\ge r}K^{[r']}$). Then $(T^lK^{[<r]})|_b=0$
+for $l\le L_r=L_{r-1}-1$. At the end $K^{[<0]}$ has vanishing input restrictions of orders $0,\dots,d-1$, so $K^{[<0]}=0$ by
+uniqueness in the rank-$0$ problem.
+
+(i) For $r'<r$, $K^{[r']}$ has vanishing input restrictions of all orders $<L_{r'}$, and $L_{r'}>L_r$; for $r'>r$,
+$K^{[r']}$ has vanishing output restrictions of all orders $<r'$, in particular $\le r$. By (Z1), $Z_{r,b}(K^{[r']})=0$ for
+$r'\ne r$. And $Z_{r,b}(K^{[r]})=(T^r\Yop K^{[r]})|_b$ because its output restrictions of orders $<r$ vanish.
+
+(ii) follows from (i) and (Z3) (applied to $K^{[r]}$, whose lower input restrictions vanish). Uniqueness: by (i) and (ii)
+the datum $(T^{L_r}K^{[r]})|_b$ of each component is determined by $Z_{r,b}(K)$ (a nonzero datum gives a nonzero $Z$),
+hence by $K$; and a component is the solution with that datum.
+
+(iii) For fixed small $x$, $K^{[r]}(x,\cdot)$ and $\Yop K^{[r]}(x,\cdot)$ are analytic for $|y-b(x)|<c'x$ (some $c'>0$) because
+each $\phi_i$ is analytic on a disc around every positive real point $\xi$ with radius comparable to $\xi$. As $x^q|v|\ll x$,
+Taylor's formula gives $\Yop K^{[r]}(x,b+x^qv)=\sum_k(T^k\Yop K^{[r]})|_b\,\frac{x^{qk}v^k}{k!}$, and comparing with the chart
+expansion, the coefficient of $v^k$ in the chart expansion is $(T^k\Yop K^{[r]})|_b\,x^{qk}/k!$. With $E=\sigma+L_r$, the
+$\phi_i$ of $K^{[r]}$ are $O(\xi^E)$ by \cref{thm:Tr}(b), so $(T^k\Yop K^{[r]})|_b=O(x^{E-d-k})$; it vanishes for $k<r$ and equals
+$x^\varsigma(z+o(1))$ for $k=r$, with $\varsigma=\sigma-2r-1=E-d-r$. The $k$-th term is therefore $O(x^{E-d+k(q-1)})$, and the
+exponent $E-d+k(q-1)$ increases strictly with $k$; the term $k=r$ has exponent exactly $\varsigma+rq$. Hence the leading term
+of the chart expansion is $x^{\varsigma+rq}zv^r/r!$. The same argument with $(T^kK^{[r]})|_b=O(x^{E-k})$, vanishing for $k<L_r$,
+gives the second formula.
+
+(iv) The components with different $r$ contribute different monomials $v^r$ to the leading coefficients, so no
+cancellation can occur among those with the smallest output exponent.
+\end{proof}
+
+\subsection{\texorpdfstring{The characteristic sum matching $U$ on a center}{The characteristic sum matching U on a center}}
+
+\begin{definition}\label{def:Kb}
+For a center $b$, let $K_b$ be the solution of the restriction problem of rank $0$ with data $\delta_l=(T^lU)|_b$,
+$0\le l\le d-1$. These data are admissible: $U$ vanishes to order $n\ge2d-1$ at $0$ and $|b(x)|\le x$, so
+$(T^lU)|_b=O(x^{n-l})$, and they are real because $U$ and $b$ are real. Thus $K_b$ is the unique normalized characteristic
+sum with
+\[
+(T^lK_b)|_b=(T^lU)|_b\qquad(0\le l\le d-1),
+\]
+and $K_b$ is real by \cref{thm:Tr}(a).
+\end{definition}

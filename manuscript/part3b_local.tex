@@ -1,0 +1,543 @@
+%======================================================================
+\section{\texorpdfstring{The sign of $Y$ at zeros of $H$: the first comparison}{The sign of Y at zeros of H: the first comparison}}\label{sec:firstcomparison}
+%======================================================================
+
+Throughout this section $(b,p)$ is a chart and $H=x^h(P+o(1))$ on it; by \cref{lem:Hchart}(i), $h\ge d-1$ and
+$h+p>0$.
+
+\subsection{Subtracting the matching characteristic sum}
+
+\begin{lemma}\label{lem:fit}
+Let $K=K_b$ and $A=U-K$. Then $\Hop A=H$, and on $(b,p)$
+\[
+A=x^{h+dp}\bigl(F+o(1)\bigr),\qquad V_iA=x^{h+p}\bigl(I+o(1)\bigr)\quad(1\le i\le d),
+\]
+where $F$ is a polynomial divisible by $v^d$ with $F^{(d)}=P$, and $I=F^{(d-1)}$, i.e.\ $I(v)=\int_0^vP(s)\,ds$.
+\end{lemma}
+\begin{proof}
+$\Hop A=\Hop U-\Hop K=H$ by \cref{lem:charsum}. Let $A(\tau^N,b+\tau^{Np}v)=\sum_kg_k(v)\tau^k$. For $l\le d-1$,
+$\partial_v^l$ of this at $v=0$ equals $x^{lp}(T^lA)|_b=0$ (\cref{def:Kb}), so every $g_k$ is divisible by $v^d$. Let $F$ be
+the leading coefficient and $\lambda$ the leading exponent of $A$ ($A\not\equiv0$ since $\Hop A=H\ne0$). Since $F\ne0$ is
+divisible by $v^d$, $F^{(d)}\ne0$, and \cref{cor:Hlead} gives $H=x^{\lambda-dp}(F^{(d)}+o(1))$. Comparing with
+$H=x^h(P+o(1))$ gives $\lambda=h+dp$ and $F^{(d)}=P$. The formula for $V_iA$ is \cref{cor:Hlead} again;
+$I=F^{(d-1)}$ satisfies $I'=P$ and $I(0)=0$.
+\end{proof}
+
+\begin{lemma}[Cofactor identity]\label{lem:cofactor}
+For every function $A$ with chart expansions and every $i$,
+\[
+XV_iA=e_i\,SV_iA-b'e_i\,(T-c_iX)V_iA,\qquad e_i=(1+c_ib')^{-1}.
+\]
+In particular, if $\Hop A=H$ then $\Yop A=\sum_iw_ie_i\,SV_iA-b'H\sum_iw_ie_i$.
+\end{lemma}
+\begin{proof}
+Put $G=(T-c_iX)V_iA$, so $TV_iA=G+c_iXV_iA$. From $X=S-b'T$:
+$XV_iA=SV_iA-b'G-b'c_iXV_iA$, i.e.\ $(1+c_ib')XV_iA=SV_iA-b'G$. For the second statement note
+$(T-c_iX)V_i=\Hop$ and sum with weights $w_i$.
+\end{proof}
+
+\begin{lemma}[The first comparison function]\label{lem:F1}
+Let $K=K_b$, $F$, $I$ as in \cref{lem:fit}, and define on the chart
+\[
+\mathsf Z=x^{-(h+p-1)}\Bigl(Y+b'H\sum_iw_ie_i\Bigr)+pv\,x^{-h}H .
+\]
+Then \textup{(i)} at every point where $H=0$, $\mathsf Z=x^{-(h+p-1)}Y$; \textup{(ii)}
+$\mathsf Z=x^{-(h+p-1)}\Yop K+(h+p)I(v)+o(1)$ on the chart, where $o(1)$ is a chart expansion with only positive exponents.
+\end{lemma}
+\begin{proof}
+(i) is clear. (ii) By \cref{lem:cofactor} with $A=U-K$, $Y=\Yop A+\Yop K=\sum_iw_ie_iSV_iA-b'H\sum_iw_ie_i+\Yop K$. By
+\cref{lem:fit,lem:leadderiv}, $SV_iA=x^{h+p-1}\bigl((h+p)I-pvI'+o(1)\bigr)$, with $I'=P$; also $e_i=1+o(1)$ and
+$\sum_iw_i=1$. Hence $x^{-(h+p-1)}\sum_iw_ie_iSV_iA=(h+p)I-pvP+o(1)$, while $pvx^{-h}H=pvP+o(1)$.
+\end{proof}
+
+\subsection{The three cases}
+
+Write $\Yop K_b=x^\omega(Q+o(1))$ on $(b,p)$ (if $K_b=0$ put $\omega=+\infty$, $Q=0$). Let $\varrho>0$ be larger than the moduli
+of all zeros of those of the polynomials $P$, $Q$, $Q'$ that are not identically zero (if $Q$ is constant, then $Q'=0$, and
+if $K_b=0$, then $Q=0$). Every use of Rouch\'e's theorem below concerns a limiting polynomial that is not identically zero. Every crossing arc lying over a finite point of $(b,p)$ lies over a zero of $P$, hence
+over a point of $(-\varrho,\varrho)$. Let $\Cr _{(b,p)}$ be the sum of the crossing signs of these arcs, $\gamma=\sgn\lc P$, and
+for real $z$ let $\Cr _z$ be the sum of the crossing signs of the arcs lying over $z$.
+
+\begin{proposition}[First comparison]\label{prop:firstcomparison}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\omega<h+p-1$, then $\Cr _{(b,p)}\le\deg Q+1$, and equality implies $\gamma=\sgn\lc Q$.
+\item If $\omega=h+p-1$ and $\deg Q\ge1$, the same holds.
+\item Otherwise, i.e.\ if $\omega>h+p-1$, or $\omega=h+p-1$ and $Q$ is a constant $q_0$, put $q_0=0$ in the first case and
+\[
+C_1=(h+p)I+q_0 .
+\]
+Then $C_1'=(h+p)P$, and
+\begin{equation}\label{eq:F2}
+\Cr _{(b,p)}=1+\sum_{z\in\R,\ C_1(z)=0}(\Cr _z-1),
+\end{equation}
+where the sum runs over all real zeros of $C_1$, including those at which $P(z)\ne0$; there $\Cr _z=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For small fixed $x>0$ consider the real analytic real functions $v\mapsto\mathsf Z(x,v)$ and $v\mapsto H(x,b+x^pv)$ on
+$[-\varrho,\varrho]$. For small $x$ the crossing arcs counted in $\Cr _{(b,p)}$ correspond to the points $v_\zeta=(\zeta-b)x^{-p}$ in
+$(-\varrho,\varrho)$ where $H(x,b+x^p\cdot)$ changes sign; at each of them $\mathsf Z\ne0$ has the sign of $Y$ (\cref{lem:F1}(i)
+and \cref{lem:crossingsign}). Also $H(x,b\pm\varrho x^p)$ has the sign of $P(\pm\varrho)$, and $\sgn P(\varrho)=\gamma$.
+
+(a) Here $x^{(h+p-1)-\omega}\mathsf Z=Q+o(1)$ on a disc $|v|\le\varrho'$ ($\varrho'>\varrho$ with no zero of $Q$ in
+$\varrho\le|v|\le\varrho'$), so by Rouch\'e's theorem $\mathsf Z(x,\cdot)$ has at most $\deg Q$ zeros in $[-\varrho,\varrho]$ for
+small $x$. They cut $[-\varrho,\varrho]$ into at most $\deg Q+1$ intervals $\mathcal I$ on which $\mathsf Z$ has a constant sign $\eta_{\mathcal I}$.
+No crossing lies at a cut point. On $\mathcal I$, all crossings have $\sgn Y=\eta_{\mathcal I}$, and by \cref{lem:alternation} (applied with
+one-sided signs at the ends of $\mathcal I$, which is legitimate because $H$ does not change sign at the ends) the sum of their right
+signs is $0$ or $\pm1$. So each $\mathcal I$ contributes at most $1$ to $\Cr _{(b,p)}$, and $\Cr _{(b,p)}\le\deg Q+1$. If equality holds,
+$\mathsf Z$ has exactly $\deg Q$ sign changes and the last interval $\mathcal I$, which ends at $\varrho$, contributes $1$; by
+\cref{lem:alternation} this means $\eta_{\mathcal I}=\sgn H(x,b+\varrho x^p)=\gamma$, and $\eta_{\mathcal I}=\sgn\mathsf Z(x,\varrho)=\sgn Q(\varrho)=\sgn\lc Q$.
+
+(b) Let $\mathsf E=\partial_v\mathsf Z-(h+p)x^{-h}H$. By \cref{lem:F1}(ii) and $I'=P$, $\partial_v\mathsf Z=Q'+(h+p)P+o(1)$ and
+$x^{-h}H=P+o(1)$, so $\mathsf E=Q'+o(1)$ and, as in (a), $\mathsf E(x,\cdot)$ has at most $\deg Q-1$ zeros in $[-\varrho,\varrho]$.
+We first arrange that no sign change of $\mathsf E$ is at a crossing: for fixed $x$, replacing $\mathsf Z$ by
+$\mathsf Z+\eps v$ replaces $\mathsf E$ by $\mathsf E+\eps$; for all small $|\eps|$ the signs of $\mathsf Z$ at the (finitely
+many) crossings are unchanged, $\mathsf E+\eps$ still has at most $\deg Q-1$ zeros in the disc, and for all but finitely many
+$\eps$ it does not vanish at any crossing. We keep the notation $\mathsf Z,\mathsf E$ for the modified functions; they still
+satisfy $\partial_v\mathsf Z=(h+p)x^{-h}H+\mathsf E$.
+
+The sign changes of $\mathsf E$ cut $[-\varrho,\varrho]$ into at most $\deg Q$ \emph{parts}. On a part $\mathcal I$ where $\mathsf E$ has
+sign $\eta$, let $z_1<\dots<z_j$ be the crossings in $\mathcal I$. If $z_i<z_{i+1}$ are consecutive and $H$ has sign $\eta$ on
+$(z_i,z_{i+1})$, then $\eta\partial_v\mathsf Z=(h+p)\eta x^{-h}H+\eta\mathsf E\ge0$ there, with equality only at isolated points,
+so $\eta\mathsf Z$ is strictly increasing on $[z_i,z_{i+1}]$. The crossing $z_i$ has right sign $\eta$ and $z_{i+1}$ has right
+sign $-\eta$; both crossing signs equal $+1$ only if $\eta\mathsf Z(z_i)>0>\eta\mathsf Z(z_{i+1})$, which is impossible. So such a
+pair contributes at most $0$. Because the signs of $H$ on the gaps $(z_i,z_{i+1})$ alternate, these pairs are disjoint, and
+a crossing of $\mathcal I$ that belongs to no pair is $z_1$ (only if $H$ has sign $\eta$ just to the right of the left end of $\mathcal I$) or
+$z_j$ (only if $H$ has sign $\eta$ just to the left of the right end of $\mathcal I$). Hence the contribution of $\mathcal I$ is at most the
+number of ends of $\mathcal I$ at which $H$ has the sign $\eta$ of $\mathsf E$ on $\mathcal I$. At an interior cut point $c$, the two
+adjacent parts have opposite signs of $\mathsf E$, and $H$ has the same sign on both sides of $c$ (at most an even-order
+zero at $c$), so $c$ is counted for at most one of the two parts. Hence $\Cr _{(b,p)}\le(\deg Q-1)+2$. If equality holds,
+the end $\varrho$ is counted, i.e.\ $\gamma=\sgn H(x,b+\varrho x^p)=\sgn\mathsf E(x,\varrho)=\sgn Q'(\varrho)=\sgn\lc Q$.
+
+(c) Now $\mathsf Z=C_1+o(1)$, and $C_1'=(h+p)P$ is not identically zero. Let $z$ be a real zero of $P$ with $C_1(z)\ne0$, and
+$\eps>0$ small. For small $x$, $\mathsf Z$ has the sign of $C_1(z)$ on $[z-\eps,z+\eps]$, so every crossing over $z$ has
+$\sgn Y=\sgn C_1(z)$, and by \cref{lem:Hchart}(iv) $\Cr _z=\sgn C_1(z)\,\jump_zP=\jump_z(PC_1)$ (\cref{lem:jumps}(J2)). Every
+crossing counted in $\Cr _{(b,p)}$ lies over a real zero of $P$, so
+\[
+\Cr _{(b,p)}=\sum_{P(z)=0,\ C_1(z)\ne0}\jump_z(PC_1)+\sum_{C_1(z)=0}\Cr _z ,
+\]
+using $\Cr _z=0$ when $P(z)\ne0$. Since $PC_1=C_1'C_1/(h+p)$, \cref{lem:jumps}(J3) gives $\jump_z(PC_1)=1$ at every real zero of
+$C_1$ and $\sum_z\jump_z(PC_1)=1$; and $\jump_z(PC_1)=0$ where $PC_1\ne0$. So the first sum equals
+$1-\#\{z\in\R:C_1(z)=0\}$, which gives \eqref{eq:F2}.
+\end{proof}
+
+\subsection{\texorpdfstring{Absorbing the rank-$0$ component}{Absorbing the rank-0 component}}
+
+\begin{lemma}\label{lem:absorb0}
+In case \textup{(c)} of \cref{prop:firstcomparison}, let $K_b^{[0]}$ be the rank-$0$ component of $K_b$ on $b$, and put
+$K_1=K_b-K_b^{[0]}$, $A_1=U-K_1$. Then on $(b,p)$, $A_1=x^{h+dp}(F_1+o(1))$ with $F_1^{(d)}=P$ and
+$(h+p)F_1^{(d-1)}=C_1$.
+\end{lemma}
+\begin{proof}
+If $K_b^{[0]}=0$, then the leading coefficient $Q$ has no constant term (\cref{prop:components}(iv)), so case (c) means
+$\omega>h+p-1$ and $q_0=0$; then $A_1=A$, $F_1=F$ and $(h+p)F^{(d-1)}=(h+p)I=C_1$. Otherwise write
+$(T^{d-1}K_b^{[0]})|_b=x^\sigma(f+o(1))$, $f\ne0$. By \cref{prop:components}(ii), $Z_{0,b}(K_b)=x^{\sigma-1}(\sigma f+o(1))$
+(note $\|p_0\|^2=1$, $\ff\sigma1=\sigma$), so the output exponent of $K_b^{[0]}$ is $\sigma-1\ge\omega\ge h+p-1$, i.e.\
+$\sigma\ge h+p$. By \cref{prop:components}(iii), $K_b^{[0]}=x^{\sigma+(d-1)p}\bigl(\frac f{(d-1)!}v^{d-1}+o(1)\bigr)$ and
+$\sigma+(d-1)p\ge h+dp$. If $\sigma>h+p$, then $K_b^{[0]}$ does not contribute to the constant term of $Q$ at exponent $h+p-1$,
+so again $q_0=0$; $F_1=F$ and $(h+p)F_1^{(d-1)}=C_1$. If $\sigma=h+p$, then $\omega=h+p-1$ and the constant term of $Q$
+is $(h+p)f$; in case (c) $Q$ is constant, so $q_0=(h+p)f$. Now $A_1=A+K_b^{[0]}$ has leading coefficient
+$F_1=F+\frac f{(d-1)!}v^{d-1}$, and $(h+p)F_1^{(d-1)}=(h+p)I+(h+p)f=C_1$. In all cases $F_1^{(d)}=F^{(d)}=P$.
+\end{proof}
+
+%======================================================================
+\section{Transport to finer centers}\label{sec:transport}
+%======================================================================
+
+\begin{lemma}[Transport]\label{lem:transport}
+Let $(b,p)$ be a chart with $H=x^h(P+o(1))$ on it. Let $K$ be a normalized characteristic sum and $A=U-K$, and suppose that on
+$(b,p)$
+\[
+A=x^{h+dp}\bigl[F+o(1)\bigr],\qquad \Yop K=x^\omega\bigl[Q+o(1)\bigr]
+\]
+\textup{(}$F,Q$ polynomials, possibly zero; if $K=0$ we take $\omega=+\infty$ and omit the terms involving $Q$\textup{)}. Let
+$z\in\R$, let $b_*$ be a real Puiseux series with $b_*-b-zx^p=o(x^p)$, and let $K_*$ be a normalized characteristic sum with
+$(T^lK_*)|_{b_*}=(T^lU)|_{b_*}$ for $0\le l\le d-2$. Then for $1\le r\le d-1$,
+\[
+Z_{r,b_*}(K_*)=x^{\mu_r}\bigl[c_rF^{(d-1-r)}(z)+o(1)\bigr]+x^{\omega-rp}\bigl[Q^{(r)}(z)+o(1)\bigr],
+\]
+where
+\[
+\mu_r=h+(r+1)p-(2r+1),\qquad c_r=\|p_r\|^2\,\ff{h+(r+1)p}{2r+1}>0 .
+\]
+\end{lemma}
+\begin{proof}
+By linearity $Z_{r,b_*}(K_*)=Z_{r,b_*}(K_*-K)+Z_{r,b_*}(K)$; both $K_*-K$ and $K$ are normalized characteristic sums.
+
+\emph{The first term.} For $l\le L_r=d-1-r\le d-2$, $(T^l(K_*-K))|_{b_*}=(T^lU)|_{b_*}-(T^lK)|_{b_*}=(T^lA)|_{b_*}$. On
+$(b,p)$, $T^lA=x^{h+(d-l)p}[F^{(l)}+o(1)]$ (\cref{lem:leadderiv}), and along $y=b_*(x)$ the scaled coordinate is
+$(b_*-b)x^{-p}=z+o(1)$, so $(T^lA)|_{b_*}=x^{h+(d-l)p}[F^{(l)}(z)+o(1)]$. Apply (Z2) and (Z3) at the center $b_*$ with
+$\sigma_l=h+(d-l)p$: for $l<L_r$,
+\[
+\sigma_l-(d+r-l)=\mu_r+(d-1-r-l)(p-1)>\mu_r,
+\]
+while $\sigma_{L_r}=h+(r+1)p$ and $\sigma_{L_r}-2r-1=\mu_r$. So
+$Z_{r,b_*}(K_*-K)=x^{\mu_r}[\|p_r\|^2\ff{h+(r+1)p}{2r+1}F^{(d-1-r)}(z)+o(1)]$. The constant $c_r$ is positive because
+$h+(r+1)p>(d-1)+(r+1)\ge2r+1$.
+
+\emph{The second term.} On $(b,p)$, $T^a\Yop K=x^{\omega-ap}[Q^{(a)}+o(1)]$, so
+$(T^a\Yop K)|_{b_*}=x^{\omega-ap}[Q^{(a)}(z)+o(1)]$. By (Z2) with $\varsigma_a=\omega-ap$,
+$Z_{r,b_*}(K)-(T^r\Yop K)|_{b_*}=O(x^{\lambda'})$ with
+$\lambda'=\min_{a<r}\bigl(\omega-ap-(r-a)\bigr)=\min_{a<r}\bigl(\omega-rp+(r-a)(p-1)\bigr)>\omega-rp$.
+Hence $Z_{r,b_*}(K)=x^{\omega-rp}[Q^{(r)}(z)+o(1)]$.
+\end{proof}
+
+\begin{remark}[Ties]\label{rem:ties}
+The proof shows by how much the neglected contributions are smaller. In the first term, the datum of order $l<L_r$
+contributes with an exponent larger than $\mu_r$ by $(L_r-l)(p-1)>0$; in the second term, the output datum of order $a<r$
+contributes with an exponent larger than $\omega-rp$ by $(r-a)(p-1)>0$. These gaps use only $p>1$. The two displayed
+exponents $\mu_r$ and $\omega-rp$ may, however, coincide. Then their coefficients add and may cancel, and the lemma alone
+does not give the order of $Z_{r,b_*}(K_*)$. This is why \cref{cor:rank}(a) assumes $C(z)\ne0$, and why, when $C(z)=0$,
+\cref{cor:rank}(b) passes to the higher rank $k+s$, where the competing input exponent exceeds the surviving output
+exponent $\lambda-sp$ by at least $2s(p-1)$. On a finer chart of scale $q>p$, the ranks $r$ above the surviving rank $k$ have
+the additional gap $(r-k)(q-p)$; this gives part (ii) of the rank condition below, which concerns all finer charts.
+\end{remark}
+
+\begin{definition}[Rank condition]\label{def:rank}
+Let $(b_0,p_0)$ be a chart, $a\in\R$, $1\le L\le d-1$ and $c_0\in\{1,-1\}$. We say that \emph{$(L,c_0)$ is a rank condition
+at $(b_0,p_0;a)$} if for every chart $(b_*,q)\in\mathrm{Ch}(b_0,p_0;a)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $Z_{L,b_*}(K_{b_*})\ne0$ and its leading coefficient has sign $c_0$;
+\item for every $r$ with $L<r\le d-1$: $\ord Z_{r,b_*}(K_{b_*})+rq>\ord Z_{L,b_*}(K_{b_*})+Lq$.
+\end{enumerate}
+\end{definition}
+
+In terms of \cref{prop:components}: on every chart $(b_*,q)\in\mathrm{Ch}(b_0,p_0;a)$, the rank-$L$ component of $K_{b_*}$ is
+nonzero, the leading coefficient of its $\Yop$ has sign $c_0$, and its output exponent is strictly smaller than that of
+every component of higher rank. Since $\mathrm{Ch}(b,p;z)\subseteq\mathrm{Ch}(b_0,p_0;a)$ for $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$:
+
+\begin{lemma}[Inheritance]\label{lem:inherit}
+If $(L,c_0)$ is a rank condition at $(b_0,p_0;a)$ and $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$, then $(L,c_0)$ is a rank condition at
+$(b,p;z)$ for every $z\in\R$.
+\end{lemma}
+
+\begin{corollary}[Producing rank conditions]\label{cor:rank}
+In the situation of \cref{lem:transport}, fix $1\le k\le d-1$, put $\lambda=\min(\mu_k,\omega-kp)$ and
+\[
+C=\one_{\mu_k=\lambda}\,c_kF^{(d-1-k)}+\one_{\omega-kp=\lambda}\,Q^{(k)} .
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $C(z)\ne0$, then $(k,\sgn C(z))$ is a rank condition at $(b,p;z)$.
+\item If $C(z)=0$, $\omega-kp=\lambda$, $R:=Q^{(k+1)}\ne0$, and $s:=1+\ord_zR$ satisfies $k+s\le d-1$, then
+$(k+s,\sgn R^{(s-1)}(z))$ is a rank condition at $(b,p;z)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Let $(b_*,q)\in\mathrm{Ch}(b,p;z)$ and $K_*=K_{b_*}$; it satisfies the hypothesis of \cref{lem:transport}. For $r\ge k$,
+\[
+\mu_r=\mu_k+(r-k)(p-2)\ge\lambda-(r-k)p,\qquad \omega-rp=(\omega-kp)-(r-k)p\ge\lambda-(r-k)p,
+\]
+so $Z_{r,b_*}(K_*)=O(x^{\lambda-(r-k)p})$.
+(a) For $r=k$ the lemma gives $Z_{k,b_*}(K_*)=x^\lambda[C(z)+o(1)]$, nonzero with sign $\sgn C(z)$. For $r>k$,
+$\ord Z_{r,b_*}(K_*)+rq\ge\lambda-(r-k)p+rq=\lambda+kq+(r-k)(q-p)>\lambda+kq$.
+(b) Let $L'=k+s$. Then $\omega-L'p=\lambda-sp$ and $\mu_{L'}\ge\lambda+s(p-2)=\lambda-sp+2s(p-1)>\lambda-sp$, so
+$Z_{L',b_*}(K_*)=x^{\lambda-sp}[Q^{(L')}(z)+o(1)]$, and $Q^{(L')}(z)=R^{(s-1)}(z)\ne0$. For $r>L'$,
+$\ord Z_{r,b_*}(K_*)+rq\ge\lambda-(r-k)p+rq=(\lambda-sp+L'q)+(r-L')(q-p)$, which exceeds $\lambda-sp+L'q$.
+\end{proof}
+
+%======================================================================
+\section{The signed crossing estimate}\label{sec:signed}
+%======================================================================
+
+\begin{theorem}[Signed crossing estimate]\label{thm:signed}
+Let $(b_0,p_0)$ be a chart, $H=x^{h_0}(P_0+o(1))$ on it, $a\in\R$, and let $(L,c_0)$ be a rank condition at $(b_0,p_0;a)$. Let
+$\nu $ be the number of crossing arcs lying over $a$ (distinct arcs, each counted once whatever its odd multiplicity),
+$\Cr _a$ the sum of their crossing signs, and $\gamma_a$ the right sign of
+$P_0$ at $a$. Then
+\begin{equation}\label{eq:signed}
+\Cr _a\ \le\ L+\one_{\nu \equiv L+1\ (\mathrm{mod}\ 2)}\,\gamma_ac_0 .
+\end{equation}
+Equivalently: $\Cr _a\le L+1$, and $\Cr _a=L+1$ only if $\gamma_a=c_0$.
+\end{theorem}
+
+The equivalence holds because $\Cr _a\equiv \nu \pmod2$ and $|\Cr _a|\le \nu $ (a sum of $\nu $ signs).
+
+\begin{proof}
+Induction on $\nu $. Assume \eqref{eq:signed} for all charts, points and rank conditions with fewer than $\nu $ crossing
+arcs over the point. Inside the induction step the integer $k$ below increases from $1$ up to at most $L$; each increase uses
+only a polynomial identity on the present chart, and the induction hypothesis is applied only to points of the separation
+chart, over which fewer than $\nu$ crossing arcs lie.
+
+\emph{Step 0: few arcs.} If $\nu \le L$: when $\nu \equiv L+1$ we have $\nu \le L-1$ and $\Cr _a\le \nu \le L-1$, and when $\nu \equiv L$ we have
+$\Cr _a\le \nu \le L$; in both cases \eqref{eq:signed} holds. So let $\nu \ge L+1\ge2$.
+
+\emph{Step 1: the separation chart.} Let $\mathcal A$ be the set of crossing arcs over $a$ and $(b,p)$ its separation chart;
+$(b,p)\in\mathrm{Ch}(b_0,p_0;a)$ by \cref{lem:sepchart}. Let $H=x^h(P+o(1))$ on $(b,p)$, so $h\ge d-1$. By
+\cref{lem:packet}, the crossing arcs over finite points of $(b,p)$ are those of $\mathcal A$, so $\Cr _a=\Cr _{(b,p)}$ in the
+notation of \cref{prop:firstcomparison}; moreover $\deg P\equiv \nu $, $\gamma:=\sgn\lc P=\gamma_a$, and for each real $z$ the
+number $\nu _z$ of crossing arcs over $z$ on $(b,p)$ is $<\nu $. Let $m_z=\ord_zP$, $\gamma_z$ the right sign of $P$ at $z$ and
+$\Cr _z$ the sum of crossing signs over $z$; then $\nu _z\equiv m_z$ (\cref{lem:Hchart}(iii)). By \cref{lem:inherit} and the
+induction hypothesis:
+\begin{equation}\label{eq:IH}
+\text{for every rank condition }(L',c')\text{ at }(b,p;z):\qquad \Cr _z\le L'+\one_{m_z\equiv L'+1}\,\gamma_zc' .
+\end{equation}
+
+\emph{Step 2: the components of $K_b$.} Let $K_b=\sum_rK^{[r]}$ be the components on $b$, and for $0\le k\le L$ let
+$K_k=\sum_{r\ge k}K^{[r]}$ and $A_k=U-K_k$. Since $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$, the rank condition says that $K^{[L]}\ne0$ and
+that on $(b,p)$ its output exponent is smaller than that of every $K^{[r]}$ with $r>L$, and the leading coefficient of
+$\Yop K^{[L]}$ has sign $c_0$. Hence by \cref{prop:components}(iv), $\Yop K_k=x^{\omega_k}(Q_k+o(1))$ with
+\begin{equation}\label{eq:Qk}
+Q_k=\sum_{k\le r\le L}q_{k,r}v^r,\qquad \deg Q_k\le L,\qquad\deg Q_k=L\ \Rightarrow\ \sgn\lc Q_k=c_0 .
+\end{equation}
+
+\emph{Step 3: the first comparison.} Apply \cref{prop:firstcomparison} (with $K_b=K_0$, $Q=Q_0$, $\omega=\omega_0$). In cases (a)
+and (b), $\Cr _a\le\deg Q_0+1\le L+1$, and $\Cr _a=L+1$ forces $\deg Q_0=L$ and $\gamma=\sgn\lc Q_0=c_0$; this is
+\eqref{eq:signed}. In case (c) we obtain $C_1$ with $C_1'=(h+p)P$, the identity \eqref{eq:F2}, and (\cref{lem:absorb0})
+$A_1=x^{h+dp}(F_1+o(1))$ with $(h+p)F_1^{(d-1)}=C_1$, $F_1^{(d)}=P$.
+
+\emph{Step 4: the chain and its bookkeeping.} Suppose that for some $k$ with $1\le k\le L$ we have polynomials $C_1,\dots,C_k$
+such that, with $C_0=P$:
+\begin{itemize}
+\item[(C1)] $C_i'=a_iC_{i-1}$ with constants $a_i>0$ ($1\le i\le k$);
+\item[(C2)] $A_k=x^{h+dp}(F_k+o(1))$ on $(b,p)$, with $F_k^{(d)}=P$, and each $C_i$ ($i\le k$) is a positive constant multiple
+of $F_k^{(d-i)}$.
+\end{itemize}
+For $k=1$ this was obtained in Step 3. By (C1), $\deg C_k=\deg P+k$ and $\sgn\lc C_k=\gamma$. Call a real $z$ \emph{common}
+if $C_1(z)=\dots=C_k(z)=0$ and \emph{private} if $C_k(z)=0$ but $z$ is not common. At a common $z$, integrating repeatedly
+shows $\ord_zC_k=m_z+k$, and the right sign of $C_k$ at $z$ is $\gamma_z$ (if $m_z=0$, i.e.\ $P(z)\ne0$, then $\Cr _z=0$). Put
+\[
+u_k(z)=\begin{cases}\Cr _z-k,&z\text{ common},\\-1,&z\text{ private},\\0,&C_k(z)\ne0.\end{cases}
+\]
+We shall show
+\begin{equation}\label{eq:book}
+\Cr _a\le k+\sum_{z\in\R}u_k(z).
+\end{equation}
+For $k=1$, every zero of $C_1$ is common and \eqref{eq:book} is \eqref{eq:F2}.
+
+\emph{Step 5: the end of the chain, $k=L$.} At a common $z$, $(L,c_0)$ is a rank condition at $(b,p;z)$ by
+\cref{lem:inherit}, so by \eqref{eq:IH} $u_L(z)=\Cr _z-L\le\one_{m_z+L\ \mathrm{odd}}\gamma_zc_0=\jump_z(c_0C_L)$. At a private $z$,
+$u_L(z)=-1\le\jump_z(c_0C_L)$; elsewhere both sides vanish. Summing (\cref{lem:jumps}(J1)),
+\[
+\Cr _a\le L+c_0\jump_\infty C_L=L+\one_{\deg P+L\ \mathrm{odd}}\,\gamma c_0 ,
+\]
+which is \eqref{eq:signed} since $\deg P\equiv \nu $ and $\gamma=\gamma_a$.
+
+\emph{Step 6: the next comparison, $k<L$.} Let $\omega=\omega_k$, $Q=Q_k$, $\lambda=\min(\mu_k,\omega-kp)$ and
+\[
+C=\one_{\mu_k=\lambda}c_kF_k^{(d-1-k)}+\one_{\omega-kp=\lambda}Q^{(k)},
+\]
+as in \cref{cor:rank} (applied with $K=K_k$, $A=A_k$, $F=F_k$; $K_k$ is a normalized characteristic sum). Since
+$C_k=\text{const}\cdot F_k^{(d-k)}$ with a positive constant, $C'=aC_k+R$ with $a\ge0$ ($a>0$ iff $\mu_k=\lambda$) and
+$R=\one_{\omega-kp=\lambda}Q^{(k+1)}$. There are three cases.
+
+\smallskip\noindent\emph{Case (T): $\mu_k\le\omega-kp$, and $Q^{(k+1)}=0$ if $\mu_k=\omega-kp$.} Then $C'=aC_k$ with $a>0$.
+We show that $C_{k+1}:=C$ satisfies (C1), (C2) for $k+1$, and that \eqref{eq:book} holds for $k+1$.
+
+(C2): Let $K_{k+1}=K_k-K^{[k]}$ and $A_{k+1}=A_k+K^{[k]}$. First a remark on the tie $\mu_k=\omega-kp$: in Case (T) it
+requires $Q^{(k+1)}=0$; as $Q\ne0$ (because $K_k\ni K^{[L]}\ne0$) contains only powers $v^r$ with $r\ge k$, this means
+$Q=q_{k,k}v^k$ with $q_{k,k}\ne0$, and by \cref{prop:components}(iv) this term comes from $K^{[k]}$, whose output exponent is
+then $\omega=\mu_k+kp$.
+
+If $K^{[k]}=0$, there is no tie (by the remark), so $C=c_kF_k^{(d-1-k)}$; put $F_{k+1}=F_k$.
+If $K^{[k]}\ne0$, let $\sigma,f$ be as in \cref{prop:components}(ii). Its output exponent $\sigma-2k-1+kp$ is $\ge\omega$ (the
+smallest output exponent among the components of $K_k$) and $\omega\ge\mu_k+kp$; hence $\sigma\ge h+(k+1)p$. By
+\cref{prop:components}(iii) its leading exponent on $(b,p)$ is $\sigma+L_kp\ge h+(k+1)p+(d-1-k)p=h+dp$. Therefore
+\[
+A_{k+1}=x^{h+dp}\bigl(F_{k+1}+o(1)\bigr),\qquad F_{k+1}=F_k+\one_{\sigma=h+(k+1)p}\,\frac{f}{L_k!}\,v^{L_k}.
+\]
+If $\sigma=h+(k+1)p$, the output exponent of $K^{[k]}$ is $\mu_k+kp\le\omega$, hence equal to $\omega$; so we are in the tie,
+$Q=q_{k,k}v^k$, and $Q^{(k)}=k!\,q_{k,k}=\lc Z_{k,b}(K_b)=\|p_k\|^2\ff\sigma{2k+1}f=c_kf$. Therefore
+$c_kF_{k+1}^{(d-1-k)}=c_kF_k^{(d-1-k)}+c_kf=C$. If $\sigma>h+(k+1)p$, then $F_{k+1}=F_k$ and there is no tie (by the remark the
+tie would give $\sigma=h+(k+1)p$), so again $C=c_kF_{k+1}^{(d-1-k)}$.
+
+In all cases $C_{k+1}:=C$ is a positive multiple of $F_{k+1}^{(d-(k+1))}$. The monomial added to $F_k$ has degree
+$d-1-k<d-i$ for $i\le k$, so the earlier $C_i$ remain positive multiples of $F_{k+1}^{(d-i)}$, and $F_{k+1}^{(d)}=P$. (C1)
+holds with $a_{k+1}=a>0$, because $C'=c_kF_{k+1}^{(d-k)}=c_kF_k^{(d-k)}$ is a positive multiple of $C_k$.
+
+\emph{Proof of \eqref{eq:book} for $k+1$.} Since $C_kC_{k+1}=C_{k+1}'C_{k+1}/a_{k+1}$ and $C_{k+1}$ is not constant, we have
+$\sum_z\jump_z(C_kC_{k+1})=1$ by (J3); so it suffices to show
+\begin{equation}\label{eq:stepT}
+u_k(z)\le\jump_z(C_kC_{k+1})+u_{k+1}(z)\qquad(z\in\R).
+\end{equation}
+If $C_{k+1}(z)=0$, then $\jump_z(C_kC_{k+1})=1$ by (J3), and: at a common $z$ (for $C_1,\dots,C_k$; it stays common)
+$u_k=\Cr _z-k=1+u_{k+1}$; at a private $z$ (it stays private) $u_k=u_{k+1}=-1$; if $C_k(z)\ne0$, then $z$ becomes private and
+$u_k=0=1+u_{k+1}$. If $C_{k+1}(z)\ne0$, then $u_{k+1}(z)=0$, and: at a private $z$, $u_k=-1\le\jump_z$; if $C_k(z)\ne0$ both
+sides are $0$; at a common $z$, \cref{cor:rank}(a) shows that $(k,\sgn C_{k+1}(z))$ is a rank condition at $(b,p;z)$, so by
+\eqref{eq:IH}
+\[
+u_k(z)=\Cr _z-k\le\one_{m_z+k\ \mathrm{odd}}\,\gamma_z\sgn C_{k+1}(z)=\jump_z(C_kC_{k+1}) .
+\]
+This proves \eqref{eq:book} for $k+1$. If $k+1=L$ we finish with Step 5; otherwise we repeat Step 6.
+
+\smallskip\noindent\emph{Case (K): $\mu_k>\omega-kp$ and $Q^{(k+1)}=0$.} Then $Q\ne0$ contains only powers $v^r$, $r\ge k$, and
+has degree $\le k$, so $C=Q^{(k)}$ is a nonzero constant. At a common $z$, \cref{cor:rank}(a) gives the rank condition
+$(k,\sgn C)$ at $(b,p;z)$, and \eqref{eq:IH} gives $u_k(z)\le\jump_z(C_kC)$; at private $z$, $u_k=-1\le\jump_z(C_kC)$; elsewhere
+both vanish. Summing, $\Cr _a\le k+\jump_\infty(C\,C_k)\le k+1\le L$. Since $\Cr _a\equiv \nu $, this gives $\Cr _a\le L-1$ when
+$\nu \equiv L+1$, so \eqref{eq:signed} holds.
+
+\smallskip\noindent\emph{Case (R): otherwise.} Then $\omega-kp=\lambda$ and $R=Q^{(k+1)}\ne0$, $C'=aC_k+R$ with $a\ge0$. Let
+$r_0=\deg R$; by \eqref{eq:Qk}, $r_0\le L-k-1$, and if $r_0=L-k-1$ then $\deg Q=L$ and $\sgn\lc R=\sgn\lc Q=c_0$. If $a>0$ and
+$\deg C_k\le r_0$, then $\deg P=\deg C_k-k\le r_0-k<L$, so $\nu \le\deg P<L$, contrary to $\nu \ge L+1$. So $a=0$ or
+$\deg C_k>r_0$; in particular $C\ne0$ (if $C=0$ then $aC_k=-R$, so $a>0$ and $\deg C_k=r_0$). We claim, writing
+$r_z=\ord_zR$ ($=0$ if $R(z)\ne0$),
+\begin{equation}\label{eq:drift}
+u_k(z)\le\jump_z(C_kC)+r_z+\jump_z(CR)\qquad(z\in\R).
+\end{equation}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{$z$ common, $C(z)\ne0$.} By \cref{cor:rank}(a) and \eqref{eq:IH}, $u_k(z)\le\jump_z(C_kC)$ as in Case (T). If
+$r_z=0$ then $\jump_z(CR)=0$; if $r_z\ge1$ then $r_z+\jump_z(CR)\ge0$.
+\item \emph{$z$ common, $C(z)=0$.} Let $m=m_z$. If $r_z<m+k$: since $\ord_zC_k=m+k$, $C'$ has order $r_z$ at $z$ with the
+leading coefficient of $R$; so $C$ has order $r_z+1$ and right sign $\tau=\sgn R^{(r_z)}(z)$, and $\jump_z(CR)=1$. Let
+$j=k+1+r_z$; then $j\le k+1+r_0\le L\le d-1$, and \cref{cor:rank}(b) (with $s=1+r_z$) shows that $(j,\tau)$ is a rank
+condition at $(b,p;z)$. By \eqref{eq:IH}, $\Cr _z-j\le\one_{m\equiv j+1}\gamma_z\tau=\jump_z(C_kC)$, the last equality because
+$C_kC$ has order $m+k+r_z+1$ at $z$ and right sign $\gamma_z\tau$. Hence $u_k(z)=\Cr _z-k\le\jump_z(C_kC)+r_z+1$, which is
+\eqref{eq:drift}. If $r_z\ge m+k$: both jumps are $\ge-1$, and $u_k(z)=\Cr _z-k\le m-k\le r_z-2k\le r_z-2$ (using $\Cr _z\le \nu _z\le m$).
+\item \emph{$z$ private.} $u_k(z)=-1$. If $r_z\ge1$ the right side is $\ge r_z-2\ge-1$. If $r_z=0$ and $C(z)\ne0$, the right side
+is $\jump_z(C_kC)\ge-1$. If $r_z=0$ and $C(z)=0$, then $C'(z)=aC_k(z)+R(z)=R(z)\ne0$, so $\jump_z(CR)=1$ and the right side is
+$\ge0$.
+\item \emph{$C_k(z)\ne0$.} $u_k(z)=0$. If $C(z)\ne0$: $\jump_z(C_kC)=0$ and $r_z+\jump_z(CR)\ge0$. If $C(z)=0$ and $r_z\ge2$: the right
+side is $\ge r_z-2\ge0$. If $C(z)=0$ and $r_z=1$: the orders of $C_kC$ and $CR$ at $z$ differ by one, so one of the two jumps
+is $0$ and the right side is $\ge0$. If $C(z)=0$ and $r_z=0$: if $C_k(z)$ and $R(z)$ have opposite signs, the two jumps
+cancel; if they have the same sign, then $C'(z)=aC_k(z)+R(z)$ has that sign too, $C$ has a simple zero, and both jumps
+equal $+1$.
+\end{enumerate}
+Summing \eqref{eq:drift} and using $\sum_{z\in\R}r_z\le r_0$:
+\[
+\Cr _a\le k+\jump_\infty(C_kC)+r_0+\jump_\infty(CR).
+\]
+If $a>0$ and $\deg C_k>r_0$, then $C'$ has the degree and the leading sign of $aC_k$, so $\deg C=\deg C_k+1$,
+$\sgn\lc C=\gamma$, $\jump_\infty(C_kC)=1$ (J4), and $\jump_\infty(CR)=\one_{\deg P+k+1+r_0\ \mathrm{odd}}\gamma\sgn\lc R$. If
+$a=0$, then $C'=R$, so $\jump_\infty(CR)=1$ (J3), $\deg C=r_0+1$, $\sgn\lc C=\sgn\lc R$, and
+$\jump_\infty(C_kC)=\one_{\deg P+k+r_0+1\ \mathrm{odd}}\gamma\sgn\lc R$. In both cases
+\[
+\Cr _a\le k+1+r_0+\one_{\deg P+k+r_0\ \mathrm{even}}\,\gamma\sgn\lc R .
+\]
+If $r_0=L-k-1$, this is $\Cr _a\le L+\one_{\deg P+L\ \mathrm{odd}}\gamma c_0$, i.e.\ \eqref{eq:signed}. If $r_0\le L-k-2$, it gives
+$\Cr _a\le L$, and \eqref{eq:signed} follows by parity as in Case (K).
+
+\smallskip
+Each passage through Case (T) increases $k$, and Step 5 is reached at $k=L$ at the latest; so the procedure ends, in each
+branch with \eqref{eq:signed}. Every use of \eqref{eq:IH} concerns a point $z$ over which fewer than $\nu $ crossing arcs lie,
+so the induction is legitimate.
+\end{proof}
+
+%======================================================================
+\section{Proof of the local estimate}\label{sec:R1}
+%======================================================================
+
+\subsection{\texorpdfstring{Groups of roots of $U$}{Groups of roots of U}}
+
+Recall the roots $\eta_1,\dots,\eta_m$ of $U$ near the ray (see \eqref{eq:Ufact}). We consider lists $\mathcal G$ of these
+roots (with their repetitions) of the following two types:
+\begin{itemize}
+\item[(G1)] the whole list $\eta_1,\dots,\eta_m$;
+\item[(G2)] the roots lying over a real point $a$ of the separation chart of a list of type (G1) or (G2), provided there are
+more than $d$ of them.
+\end{itemize}
+
+\begin{lemma}\label{lem:group}
+Let $\mathcal G$ be of type \textup{(G1)} or \textup{(G2)}, with $s=|\mathcal G|>d$ elements. Then $\mathcal G$ is invariant under
+conjugation and has at least two distinct elements, so its separation chart $(b,p)$ is defined; in case \textup{(G2)},
+$(b,p)\in\mathrm{Ch}(b',p';a)$ where $(b',p')$ is the chart in the definition. The roots of $U$ lying over finite points of
+$(b,p)$ are exactly the elements of $\mathcal G$. On $(b,p)$
+\[
+U=x^{h+dp}\bigl(g(v)+o(1)\bigr),\qquad g(v)=C\prod_{\eta\in\mathcal G}(v-a_\eta),\qquad C\in\R\setminus\{0\},
+\]
+where $a_\eta=\lim(\eta-b)x^{-p}$, and $H=x^h(g^{(d)}+o(1))$; in particular $h\ge d-1$, and exactly $s-d$ roots of $H$ lie
+over finite points of $(b,p)$.
+\end{lemma}
+\begin{proof}
+For (G1), invariance is part of \cref{prop:Ufactor}; for (G2), conjugation maps roots over $a$ to roots over $\bar a=a$
+(the center $b'$ is real). If all elements of $\mathcal G$ were the same series, it would be real and occur $s>d$ times,
+contradicting \cref{lem:nohighrealarc}. \Cref{lem:sepchart} gives the separation chart and the inclusion of chart sets. A
+root $\eta\notin\mathcal G$ (only in case (G2)) lies over a point $a'\ne a$ of $(b',p')$ or tends to $\infty$; then
+$(\eta-b)x^{-p}=\bigl((\eta-b')x^{-p'}-a+o(1)\bigr)x^{p'-p}\to\infty$.
+
+In \eqref{eq:Ufact} put $y=b+x^pv$. For $\eta\in\mathcal G$, $y-\eta=x^p(v-a_\eta+o(1))$, where $o(1)$ is a Puiseux series in $x$
+tending to $0$. For $\eta\notin\mathcal G$, $y-\eta=(b-\eta)(1+x^pv/(b-\eta))$ and $x^p/(b-\eta)\to0$, so
+$y-\eta=(b-\eta)(1+o(1))$ with $b-\eta=c_\eta x^{q_\eta}(1+o(1))$, $c_\eta\ne0$. Finally $E(x,y/x)=E(0,0)+o(1)$ since $y/x\to0$.
+Multiplying, the leading coefficient of $U$ on $(b,p)$ is a nonzero constant times $\prod_{\eta\in\mathcal G}(v-a_\eta)$; it is a
+real polynomial because $U(x,b+x^pv)$ is real for real $v$, and $\prod(v-a_\eta)$ is real because the $a_\eta$ form a
+conjugation-invariant list; so $C$ is real. Denote the leading exponent by $h+dp$. Since $\deg g=s>d$, $g^{(d)}\ne0$ and
+\cref{cor:Hlead} gives $H=x^h(g^{(d)}+o(1))$; so $h$ is also the leading exponent of $H$, and $h\ge d-1$ and the count of roots
+of $H$ follow from \cref{lem:Hchart}.
+\end{proof}
+
+For such $\mathcal G$ let $\Cr (\mathcal G)$ be the sum of the crossing signs of the crossing arcs lying over finite points of its
+separation chart, and $r(\mathcal G)$ the number of real elements of $\mathcal G$ (with repetition).
+
+\subsection{\texorpdfstring{The zeros of $g^{(d)}$}{The zeros of the d-th derivative of g}}
+
+Fix $\mathcal G$, its chart $(b,p)$ and $g$ as in \cref{lem:group}. For real $a$ let $\Cr _a$ be the sum of the crossing signs of
+the crossing arcs over $a$ (on $(b,p)$), and $\gamma_a$ the right sign of $g^{(d)}$ at $a$. Let $a$ be a real zero of
+$g^{(d)}$. Then $\ord_ag\ne d$ (a zero of order exactly $d$ would give $g^{(d)}(a)\ne0$). So either $\ord_ag>d$, or
+$\ord_ag<d$; in the latter case $g^{(\ord_ag)}(a)\ne0$ with $\ord_ag\le d-1$, so there is a least $j\in\{1,\dots,d\}$ with
+$g^{(d-j)}(a)\ne0$.
+
+\begin{lemma}[Level one]\label{lem:levelone}
+If $g^{(d)}(a)=0\ne g^{(d-1)}(a)$, then every crossing arc $\zeta$ over $a$ has $\sgn Y(x,\zeta(x))=\sgn g^{(d-1)}(a)$, and
+$\Cr _a=\jump_a\bigl(g^{(d)}g^{(d-1)}\bigr)$.
+\end{lemma}
+\begin{proof}
+Apply \cref{lem:cofactor} with $A=U$: $Y=\sum_iw_ie_iSV_iU-b'H\sum_iw_ie_i$. By \cref{cor:Hlead,lem:leadderiv},
+$SV_iU=x^{h+p-1}\bigl((h+p)g^{(d-1)}-pvg^{(d)}+o(1)\bigr)$. At a crossing arc $\zeta$ over $a$, $H=0$ and the scaled coordinate
+tends to $a$, so $Y(x,\zeta(x))=x^{h+p-1}\bigl((h+p)g^{(d-1)}(a)+o(1)\bigr)$, and $h+p>0$. By \cref{lem:Hchart}(iv) the right signs
+of the crossing arcs over $a$ add up to $\jump_ag^{(d)}$, so $\Cr _a=\sgn g^{(d-1)}(a)\,\jump_ag^{(d)}=\jump_a(g^{(d)}g^{(d-1)})$.
+\end{proof}
+
+\begin{lemma}[Higher levels]\label{lem:higherlevel}
+If $j\ge2$ is least with $g^{(d-j)}(a)\ne0$, then $(j-1,\sgn g^{(d-j)}(a))$ is a rank condition at $(b,p;a)$, and therefore
+\[
+\Cr _a\le(j-1)+\one_{l\ \mathrm{odd}}\,\gamma_a\sgn g^{(d-j)}(a),\qquad l=\ord_ag^{(d-j+1)} .
+\]
+\end{lemma}
+\begin{proof}
+Apply \cref{lem:transport} and \cref{cor:rank}(a) with $K=0$ (so $A=U$, $F=g$, $\omega=+\infty$) and $k=j-1$: then
+$\lambda=\mu_{j-1}$ and $C=c_{j-1}g^{(d-j)}$, with $C(a)\ne0$. Then \cref{thm:signed} applies at $(b,p;a)$, with $P_0=g^{(d)}$.
+The number $\nu $ of crossing arcs over $a$ satisfies $\nu \equiv\ord_ag^{(d)}=l-(j-1)$, so $\nu \equiv(j-1)+1$ if and only if $l$ is odd.
+\end{proof}
+
+\subsection{The derivative sum}
+
+\begin{proposition}\label{prop:groups}
+For every $\mathcal G$ of type \textup{(G1)} or \textup{(G2)}, $\Cr (\mathcal G)\le d-r(\mathcal G)$.
+\end{proposition}
+\begin{proof}
+Induction on $s=|\mathcal G|$, the number of roots of $U$ in the list, counted with repetition. Let $(b,p)$ and $g$ be as in
+\cref{lem:group}, and for $0\le i\le d$ put $A_i=g^{(d-i)}$; so
+$A_0=g^{(d)}$, $A_d=g$, $A_i=A_{i+1}'$, and $\deg A_i=s-d+i\ge1$. For real $a$ define
+\[
+W_i(a)=\begin{cases}0,&A_i(a)\ne0,\\-l,&A_i\text{ has a zero of order }l\le i\text{ at }a,\\\Cr_a-i,&A_i\text{ has a zero of order }l>i\text{ at }a.\end{cases}
+\]
+(In the last case $A_0=A_i^{(i)}$ vanishes at $a$.) We claim that for $0\le i\le d-1$ and real $a$
+\begin{equation}\label{eq:R2}
+W_i(a)-W_{i+1}(a)\le\jump_a(A_iA_{i+1}).
+\end{equation}
+\begin{itemize}
+\item If $A_{i+1}$ has a zero of order $l\ge1$ at $a$: $A_i=A_{i+1}'$ has order $l-1$. If $l\le i+1$, $W_{i+1}=-l$ and
+$W_i=-(l-1)$ (also when $l=1$, where $W_i=0$). If $l>i+1$, $W_{i+1}=\Cr _a-i-1$ and $W_i=\Cr _a-i$. In both cases the left side
+of \eqref{eq:R2} is $1$, and so is the right side by (J3).
+\item If $A_{i+1}(a)\ne0$ and $A_i$ has a zero of order $l\le i$ at $a$: the left side is $-l\le-1\le$ the right side.
+\item If $A_{i+1}(a)\ne0$ and $A_i$ has a zero of order $l>i$ at $a$: then $A_0,\dots,A_i$ vanish at $a$ and $A_{i+1}(a)\ne0$, so
+$j=i+1$ is least with $g^{(d-j)}(a)\ne0$. For $i=0$, \cref{lem:levelone} gives $W_0(a)=\Cr _a=\jump_a(A_0A_1)$. For $i\ge1$,
+\cref{lem:higherlevel} gives $W_i(a)=\Cr _a-i\le\one_{l\ \mathrm{odd}}\gamma_a\sgn A_{i+1}(a)$; the right sign of $A_i$ at $a$
+equals that of $A_0=A_i^{(i)}$, namely $\gamma_a$, so the right side is $\jump_a(A_iA_{i+1})$ by (J2).
+\item If neither vanishes at $a$, both sides are $0$.
+\end{itemize}
+Summing \eqref{eq:R2} over $a\in\R$ and using $\sum_a\jump_a(A_{i+1}'A_{i+1})=1$ (J3), then summing over $i=0,\dots,d-1$:
+\[
+\sum_aW_0(a)-\sum_aW_d(a)\le d .
+\]
+Every crossing arc over a finite point of $(b,p)$ lies over a real zero of $A_0=g^{(d)}$, and $W_0(a)=\Cr _a$ there, so
+$\sum_aW_0(a)=\Cr (\mathcal G)$. With $l_a=\ord_ag$,
+\[
+\Cr (\mathcal G)\le d-\sum_{0<l_a\le d}l_a+\sum_{l_a>d}(\Cr _a-d),
+\]
+the sums over the distinct real roots $a$ of $g$. Let $\mathcal G_a$ be the list of elements of $\mathcal G$ lying over $a$; it has
+$l_a$ elements, and $r(\mathcal G)=\sum_{a\in\R}r(\mathcal G_a)$, because elements over non-real points are non-real series. If
+$l_a\le d$, trivially $r(\mathcal G_a)\le l_a$. If $l_a>d$, then $\mathcal G_a$ is of type (G2), it has fewer than $s$ elements
+(at least two different $a_\eta$ occur, by \cref{lem:group}), and $\Cr _a=\Cr (\mathcal G_a)$. Indeed, exactly
+$\ord_ag^{(d)}=l_a-d$ roots of $H$ lie over $a$ on $(b,p)$ (\cref{lem:Hchart}(ii)); on the separation chart of $\mathcal G_a$ the
+leading polynomial has degree $l_a$ and exactly $l_a-d$ roots of $H$ lie over its finite points (\cref{lem:group}); and every
+such root lies over $a$ on $(b,p)$, because the separation chart of $\mathcal G_a$ belongs to $\mathrm{Ch}(b,p;a)$. Both lists are
+counted with multiplicity, so they coincide, and hence so do their crossing sums. (A real series occurring more than $d$
+times, which would prevent the separation, is excluded by \cref{lem:nohighrealarc}.) By induction $\Cr _a\le d-r(\mathcal G_a)$. Hence
+\[
+\Cr (\mathcal G)\le d-\sum_{l_a\le d}l_a-\sum_{l_a>d}r(\mathcal G_a)\le d-r(\mathcal G).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:R1}]
+Apply \cref{prop:groups} to the list (G1). Its $m-d$ roots of $H$ over finite points of the separation chart are all roots of
+$H$ near the ray, so $\Cr (\mathcal G)=\Cr $, and $r(\mathcal G)=r$.
+\end{proof}

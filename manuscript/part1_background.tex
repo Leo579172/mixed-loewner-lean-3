@@ -1,0 +1,425 @@
+%======================================================================
+\part*{Part I. Background}
+\addcontentsline{toc}{part}{Part I. Background}
+%======================================================================
+
+\section{Winding numbers, indices and the argument principle}\label{sec:winding}
+
+In this section we recall winding numbers, the index of an isolated zero of a planar vector field, and the argument
+principle; see \cite[Ch.~4]{Ahlfors1979}, \cite{Roe2015,Fulton1995} and \cite{Milnor1965} for background.
+
+\subsection{Continuous arguments and winding numbers}
+
+\begin{lemma}[Continuous argument]\label{lem:arg}
+Let $v:[\alpha,\beta]\to\C\setminus\{0\}$ be continuous. There is a continuous $\varphi:[\alpha,\beta]\to\R$
+with $v(t)=|v(t)|e^{i\varphi(t)}$ for all $t$; any two such functions differ by a constant in $2\pi\Z$
+\textup{(}see \cite[Ch.~3]{Roe2015}\textup{)}.
+\end{lemma}
+\begin{proof}
+The function $v/|v|$ is uniformly continuous with values on the unit circle, so there is $\delta>0$ such
+that $|t-t'|\le\delta$ implies $|v(t)/|v(t)|-v(t')/|v(t')||<1$; in particular $v(t)/v(t')$ then lies in
+the open right half-plane. Subdivide $\alpha=t_0<\dots<t_N=\beta$ with mesh $\le\delta$, choose
+$\varphi(t_0)$ with $v(t_0)=|v(t_0)|e^{i\varphi(t_0)}$, and on $[t_{k},t_{k+1}]$ put
+$\varphi(t)=\varphi(t_k)+\operatorname{Arg}(v(t)/v(t_k))$, where $\operatorname{Arg}$ is the principal
+argument (continuous on the right half-plane). This is continuous and has the required property.
+If $\varphi_1,\varphi_2$ both work, $(\varphi_1-\varphi_2)/2\pi$ is a continuous integer-valued function on
+an interval, hence constant.
+\end{proof}
+
+The number $\varphi(\beta)-\varphi(\alpha)$ does not depend on the choice of $\varphi$; we call it the
+\emph{increment of the argument} of $v$ along $[\alpha,\beta]$. If $v(\alpha)=v(\beta)$ (a closed curve), the
+increment is an integer multiple of $2\pi$ and
+\[
+\wind(v)=\frac{\varphi(\beta)-\varphi(\alpha)}{2\pi}\in\Z
+\]
+is the \emph{winding number} of $v$ about $0$. For instance $t\mapsto e^{ikt}$, $t\in[0,2\pi]$, has
+winding number $k$. We shall constantly use the following rules.
+
+\begin{lemma}\label{lem:windrules}
+Let $v,w:[\alpha,\beta]\to\C\setminus\{0\}$ be continuous closed curves.
+\begin{enumerate}[label=\textup{(W\arabic*)}]
+\item $\wind(vw)=\wind(v)+\wind(w)$, and $\wind(1/v)=\wind(\bar v)=-\wind(v)$.
+\item If $c:[\alpha,\beta]\to(0,\infty)$ is continuous with $c(\alpha)=c(\beta)$, then $\wind(cv)=\wind(v)$;
+multiplying by a nonzero complex constant does not change the winding number either.
+\item \textup{(Homotopy)} If $v_s(t)$ is continuous in $(s,t)\in[0,1]\times[\alpha,\beta]$, never zero, and
+$v_s(\alpha)=v_s(\beta)$ for every $s$, then $\wind(v_0)=\wind(v_1)$.
+\item \textup{(Dog on a leash)} If $|v(t)-w(t)|<|w(t)|$ for all $t$, then $\wind(v)=\wind(w)$.
+\item If $v$ omits a closed half-line $\{re^{i\theta_0}:r\ge0\}$, then $\wind(v)=0$.
+\item If $v$ takes values in an open half-plane $\{\Re(e^{-i\theta_0}u)>0\}$ on an interval $I$, then the
+increment of the argument along $I$ has absolute value $<\pi$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(W1) Add (or negate) continuous arguments. (W2) A continuous argument of $v$ is one of $cv$.
+(W5) On the plane slit along the half-line there is a continuous branch of the argument with values in
+$(\theta_0,\theta_0+2\pi)$; composed with $v$ it is a continuous argument of $v$, and its values at $\alpha$ and
+$\beta$ agree. (W6) is proved in the same way, with a branch of the argument on the half-plane taking
+values in $(\theta_0-\pi/2,\theta_0+\pi/2)$.
+(W4) The quotient $v/w$ takes values in the disc $|u-1|<1$, which misses the half-line
+$(-\infty,0]$, so $\wind(v/w)=0$ by (W5), and $\wind v=\wind w+\wind(v/w)=\wind w$ by (W1).
+(W3) The set $[0,1]\times[\alpha,\beta]$ is compact, so $|v_s(t)|\ge c>0$ and $v$ is uniformly continuous there.
+Choose $0=s_0<s_1<\dots<s_K=1$ so finely that $|v_{s_{k+1}}(t)-v_{s_k}(t)|<c$ for all $k$ and $t$. Then
+(W4) gives $\wind v_{s_{k+1}}=\wind v_{s_k}$ for each $k$.
+\end{proof}
+
+\subsection{The index of an isolated zero}
+
+\begin{definition}\label{def:index}
+Let $F$ be continuous and nonvanishing on $\{0<x^2+y^2<\rho_0^2\}$. For $0<\rho<\rho_0$ put
+$v_\rho(\theta)=F(\rho\cos\theta,\rho\sin\theta)$, $\theta\in[0,2\pi]$. The number $\wind(v_\rho)$ does not
+depend on $\rho$ (apply (W3) to $s\mapsto v_{(1-s)\rho+s\rho'}$); it is called the \emph{index} of $F$ at
+$0$ and written $\ind_0F$.
+\end{definition}
+
+For example $\ind_0z^k=k$ and $\ind_0\bar z^{\,k}=-k$, since $z^k=\rho^ke^{ik\theta}$. By (W1),
+$\ind_0\bar F=-\ind_0F$. In the language of vector fields, $\ind_0F$ is the Poincar\'e index of the planar vector
+field $(\Re F,\Im F)$ at its isolated singular point $0$ \cite{Milnor1965}.
+
+\subsection{The argument principle and Rouch\'e's theorem}
+
+We use the following facts from undergraduate complex analysis; see \cite[Ch.~4]{Ahlfors1979}.
+
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Isolated zeros.} If $f$ is holomorphic on a connected open set $\Omega\subset\C$ and
+$f\not\equiv0$, then every zero $a$ of $f$ has a finite order $\ord_af\ge1$, i.e.\
+$f(\zeta)=(\zeta-a)^k g(\zeta)$ with $g$ holomorphic and $g(a)\neq0$; zeros do not accumulate in
+$\Omega$, so a compact subset of $\Omega$ contains only finitely many zeros.
+\item \textbf{Argument principle} \cite[Ch.~4, \S5.2]{Ahlfors1979}. Let $\Gamma$ be a piecewise smooth simple closed curve, positively
+oriented, bounding a region $G$, and let $f$ be holomorphic on a neighbourhood of $G\cup\Gamma$ with no
+zero on $\Gamma$. Then the number of zeros of $f$ in $G$, counted with their orders, equals
+$\wind(f\circ\Gamma)$.
+\item \textbf{Rouch\'e's theorem.} In the situation of (b), if $g$ is also holomorphic near
+$G\cup\Gamma$ and $|f-g|<|g|$ on $\Gamma$, then $f$ and $g$ have the same number of zeros in $G$ (this
+follows from (b) and (W4)).
+\item \textbf{Cauchy estimates.} If $f_i\to f$ uniformly on a closed disc, then all derivatives
+$f_i^{(k)}\to f^{(k)}$ uniformly on every smaller concentric closed disc.
+\end{enumerate}
+
+We shall often use (b) for regions that are not discs: a rectangle, a half-disc, or a region bounded
+by a horizontal segment and a line parallel to it. For a strip region with periodic vertical sides we
+use the following form.
+
+\begin{lemma}\label{lem:periodicAP}
+Let $f$ be holomorphic and $2\pi$-periodic on a neighbourhood of the closed strip
+$\{a\le\Im\theta\le c\}$, and suppose $f$ has no zeros on the lines $\Im\theta=a$ and $\Im\theta=c$.
+Then the number of zeros of $f$ with $a<\Im\theta<c$ and $\theta_0\le\Re\theta<\theta_0+2\pi$ (for any
+$\theta_0$) equals
+\[
+\wind\bigl(t\mapsto f(t+ia)\bigr)-\wind\bigl(t\mapsto f(t+ic)\bigr),\qquad t\in[\theta_0,\theta_0+2\pi].
+\]
+\end{lemma}
+\begin{proof}
+By (a) the zeros in the closed strip are finite in number modulo $2\pi$, so we may choose $\theta_0$ with
+no zero on the vertical line $\Re\theta=\theta_0$ (shifting $\theta_0$ does not change the windings, since they
+are increments over a full period of periodic functions). Apply (b) to the rectangle
+$[\theta_0,\theta_0+2\pi]\times[a,c]$: the increments of the argument along the two vertical sides cancel by
+periodicity, the bottom side is traversed from left to right and the top side from right to left.
+\end{proof}
+
+%======================================================================
+\section{Real analytic functions, the preparation theorem and Puiseux series}\label{sec:analytic}
+%======================================================================
+
+\subsection{Real analytic functions}
+
+For background on real analytic functions we refer to \cite{KrantzParks2002}.
+Let $U(x,y)=\sum u_{ab}x^ay^b$ converge absolutely for $|x|,|y|\le r_0$. Then the same series converges
+absolutely and uniformly for complex $(x,y)$ with $|x|,|y|\le r_0$ and defines a holomorphic function of
+two complex variables there (i.e.\ continuous and holomorphic in each variable separately). We use the
+same letter $U$ for this \emph{holomorphic extension}. Derivatives of all orders exist and are obtained
+by termwise differentiation, so $\partial_x$, $\partial_y$ and any constant-coefficient operator map real
+analytic functions to real analytic functions. If all $u_{ab}$ are real, $U$ is real on real points
+and $U(\bar x,\bar y)=\overline{U(x,y)}$; we call such functions \emph{real}.
+
+Compositions are again analytic: if $x(s),y(s)$ are given by convergent power series in a complex
+variable $s$ with $x(0)=y(0)=0$, then $U(x(s),y(s))$ is a holomorphic function of $s$ near $0$, and its
+Taylor coefficients are obtained by substituting and expanding.
+
+A real analytic function $f(\theta)$ of one real variable on all of $\R$ (that is, near every point it
+is given by a convergent power series) which is $2\pi$-periodic extends to a holomorphic $2\pi$-periodic
+function on a strip $\{|\Im\theta|<\eps_0\}$: near each real point use the power series; the extensions
+agree on overlaps by the identity theorem, and a finite number of them covers a period. Every
+trigonometric polynomial, and every function $\theta\mapsto G(\cos\theta,\sin\theta)$ with $G$ a polynomial,
+is entire in $\theta$.
+
+\subsection{The Weierstrass preparation theorem}
+
+\begin{theorem}[Weierstrass preparation]\label{thm:WPT}
+Let $f(x,t)$ be holomorphic near $(0,0)\in\C^2$, and suppose that $t\mapsto f(0,t)$ has a zero of order
+exactly $m\ge1$ at $t=0$. Then there are $\delta,\eta>0$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every $x$ with $|x|<\eta$, the function $t\mapsto f(x,t)$ has exactly $m$ zeros in $|t|<\delta$,
+counted with multiplicity, and none on $|t|=\delta$;
+\item there are holomorphic functions $a_1,\dots,a_m$ on $|x|<\eta$ with $a_k(0)=0$ such that
+\[
+W(x,t):=t^m+a_1(x)t^{m-1}+\dots+a_m(x)=\prod_{j=1}^m\bigl(t-t_j(x)\bigr),
+\]
+where $t_1(x),\dots,t_m(x)$ are the zeros in (i);
+\item $f=E\cdot W$ on $\{|x|<\eta,|t|<\delta\}$, with $E$ holomorphic and nowhere zero there.
+\end{enumerate}
+If $f$ is real, the $a_k$ and $E$ are real.
+\end{theorem}
+\begin{proof}
+Choose $\delta>0$ such that $f(0,t)\ne0$ for $0<|t|\le\delta$ and $f$ is holomorphic near
+$\{|x|\le\eta_0\}\times\{|t|\le\delta\}$. By continuity and compactness there is $\eta\in(0,\eta_0]$ with
+$f(x,t)\ne0$ for $|x|<\eta$, $|t|=\delta$. For such $x$ the number of zeros of $f(x,\cdot)$ in $|t|<\delta$ is
+\[
+\frac1{2\pi i}\oint_{|t|=\delta}\frac{\partial_tf(x,t)}{f(x,t)}\,dt ,
+\]
+a continuous integer-valued function of $x$, equal to $m$ at $x=0$; this proves (i). More generally, for
+$k\ge1$,
+\[
+s_k(x):=\sum_{j=1}^mt_j(x)^k=\frac1{2\pi i}\oint_{|t|=\delta}t^k\frac{\partial_tf(x,t)}{f(x,t)}\,dt
+\]
+(residue theorem), and the right side is holomorphic in $x$ (differentiate under the integral). Newton's
+identities $ke_k=\sum_{i=1}^k(-1)^{i-1}e_{k-i}s_i$ express the elementary symmetric functions
+$e_k$ of the $t_j$ as polynomials in $s_1,\dots,s_k$, so $a_k=(-1)^ke_k$ is holomorphic. At $x=0$ all
+$t_j(0)=0$, so $a_k(0)=0$. This proves (ii). For (iii), for fixed $x$ the quotient $f(x,\cdot)/W(x,\cdot)$
+has only removable singularities in $|t|<\delta$ and no zeros there, and by Cauchy's formula
+\[
+E(x,t)=\frac1{2\pi i}\oint_{|s|=\delta}\frac{f(x,s)}{W(x,s)(s-t)}\,ds\qquad(|t|<\delta),
+\]
+which is holomorphic in $(x,t)$ because $W(x,s)\ne0$ on $|s|=\delta$. If $f$ is real, then for real $x$ the
+zeros of $f(x,\cdot)$ in the disc are symmetric under conjugation (with multiplicities), so the $a_k(x)$ are
+real for real $x$; a holomorphic function real on a real interval has real Taylor coefficients. The
+same then holds for $E=f/W$.
+\end{proof}
+
+A polynomial $W$ as in (ii) (monic in $t$, coefficients holomorphic in $x$ and vanishing at $x=0$) is called
+a \emph{Weierstrass polynomial} of degree $m$. For the preparation theorem in several variables and its real analytic
+version see \cite{GunningRossi1965,KrantzParks2002}.
+
+\subsection{Convergent Puiseux series}
+
+\begin{definition}\label{def:puiseux}
+A \emph{convergent Puiseux series} (in $x$, at $0^+$) is a function on some interval $0<x<x_0$ of the form
+\[
+\varphi(x)=\sum_{k\ge k_0}\varphi_k\,x^{k/N}\qquad(k_0\in\Z),
+\]
+where $N\ge1$ is an integer and the power series $\sum_k\varphi_k\tau^{k}$ converges for small $|\tau|$;
+here $x^{k/N}=\tau^k$ with $\tau=x^{1/N}>0$. It is \emph{real} if all $\varphi_k$ are real. If
+$\varphi\not\equiv0$, its \emph{order} $\ord\varphi$ is the smallest exponent $k/N$ with $\varphi_k\neq0$, and
+$\varphi_k$ is its \emph{leading coefficient}; we put $\ord 0=+\infty$.
+\end{definition}
+
+Any finitely many Puiseux series can be written with a common $N$ (take a common multiple). Sums,
+products, derivatives $d/dx$ (termwise; this lowers exponents by $1$), and quotients by series that are
+not identically zero, are again convergent Puiseux series. A nonzero real Puiseux series
+$\varphi=\varphi_kx^{k/N}(1+o(1))$ has the sign of $\varphi_k$ for all small $x>0$. Two different series
+differ for all small $x>0$: their difference is nonzero and has a leading term. If $\varphi$ is not real,
+$\Im\varphi(x)\ne0$ for small $x>0$ (the first non-real coefficient dominates the imaginary part). Hence
+\emph{a Puiseux series takes real values for all small $x>0$ if and only if it is real}.
+
+We write $\varphi=O(x^\lambda)$ if all exponents of $\varphi$ are $\ge\lambda$, $\varphi=o(x^\lambda)$ if
+they are $>\lambda$, and
+\[
+\varphi=x^\lambda\bigl[c+o(1)\bigr]\qquad\text{if}\qquad \varphi-cx^\lambda=o(x^\lambda);
+\]
+here $c=0$ is allowed. If $U$ is real analytic near $0$ and $y=\eta(x)$ is a convergent Puiseux series with
+$\eta(x)\to0$, then $U(x,\eta(x))$ is a convergent Puiseux series (substitute $x=\tau^N$; this is a
+composition of analytic functions of $\tau$).
+
+\subsection{Puiseux's theorem}
+
+The following theorem goes back to Newton and Puiseux; the proof below is the classical Newton--Puiseux algorithm. See
+\cite{BrieskornKnorrer1986,CasasAlvero2000,WallCTC2004} for other proofs and for the geometry of plane curve singularities.
+
+\begin{theorem}[Puiseux]\label{thm:puiseux}
+Let $W(x,t)=t^m+a_1(x)t^{m-1}+\dots+a_m(x)$ be a Weierstrass polynomial. There are an integer $N\ge1$,
+$\sigma_0>0$ and holomorphic functions $\theta_1,\dots,\theta_m$ on $|s|<\sigma_0$ with $\theta_j(0)=0$ such that
+\[
+W(s^N,t)=\prod_{j=1}^m\bigl(t-\theta_j(s)\bigr)\qquad(|s|<\sigma_0,\ t\in\C).
+\]
+\end{theorem}
+\begin{proof}
+Induction on $m$. For $m=1$, $W=t+a_1(x)$ and $\theta_1(s)=-a_1(s)$, $N=1$.
+
+Let $m\ge2$. First remove the $t^{m-1}$ term: with $t=\tilde t-a_1(x)/m$ we get
+$W=\tilde W(x,\tilde t)=\tilde t^{\,m}+\tilde a_2(x)\tilde t^{\,m-2}+\dots+\tilde a_m(x)$, a Weierstrass polynomial
+without $\tilde t^{\,m-1}$ term. If all $\tilde a_k\equiv0$, then $W=(t+a_1/m)^m$ and we are done with $N=1$.
+Otherwise let
+\[
+\nu=\min\Bigl\{\frac{\ord_0\tilde a_k}{k}:\ 2\le k\le m,\ \tilde a_k\not\equiv0\Bigr\}=\frac{p}{q}>0
+\]
+in lowest terms. Substitute $x=s^q$ and $\tilde t=s^pt'$:
+\[
+\tilde W(s^q,s^pt')=s^{mp}\Bigl(t'^{\,m}+\sum_{k\ge2}\tilde a_k(s^q)s^{-kp}\,t'^{\,m-k}\Bigr)=:s^{mp}W_1(s,t').
+\]
+Since $q\ord_0\tilde a_k\ge kp$, each $b_k(s):=\tilde a_k(s^q)s^{-kp}$ is holomorphic, and $b_k(0)\ne0$
+exactly for the indices with $\ord_0\tilde a_k/k=\nu$; so $W_1(0,t')$ is a monic polynomial of degree $m$,
+different from $t'^{\,m}$, without $t'^{\,m-1}$ term. Consequently no root $c$ of $W_1(0,\cdot)$ has
+multiplicity $m$: if $W_1(0,t')=(t'-c)^m$, the $t'^{\,m-1}$ coefficient $-mc$ forces $c=0$, which is
+excluded. Let $c_1,\dots,c_k$ be the distinct roots, with multiplicities $m_1,\dots,m_k<m$,
+$\sum m_\nu=m$. By \cref{thm:WPT} applied to $W_1(s,c_\nu+t'')$ at $(0,0)$, for small $|s|$ the polynomial
+$W_1(s,\cdot)$ has exactly $m_\nu$ roots near $c_\nu$, and they are the roots of a Weierstrass polynomial
+$W^{(\nu)}(s,t'')$ of degree $m_\nu$ in $t''=t'-c_\nu$. As $W_1(s,\cdot)$ has $m$ roots in total, all of
+them near the $c_\nu$ for small $s$, we get $W_1(s,t')=\prod_\nu W^{(\nu)}(s,t'-c_\nu)$. By induction,
+$W^{(\nu)}(\sigma^{N_\nu},t'')=\prod_i(t''-\theta_{\nu,i}(\sigma))$ with holomorphic $\theta_{\nu,i}$
+vanishing at $0$. Let $N'$ be a common multiple of the $N_\nu$ and $N=qN'$. Then for $s=\sigma^{N'}$,
+i.e.\ $x=\sigma^N$, the roots of $W(\sigma^N,\cdot)$ are
+\[
+-\frac{a_1(\sigma^N)}{m}+\sigma^{N'p}\Bigl(c_\nu+\theta_{\nu,i}\bigl(\sigma^{N'/N_\nu}\bigr)\Bigr),
+\]
+which are holomorphic in $\sigma$ and vanish at $\sigma=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:puiseuxroots}
+In the situation of \cref{thm:WPT}, for small real $x>0$ the $m$ zeros of $f(x,\cdot)$ in $|t|<\delta$ are
+the values $\theta_j(x^{1/N})$ of $m$ convergent Puiseux series $t_j(x)=\theta_j(x^{1/N})$ with
+$t_j(x)\to0$. If $f$ is real, the list $t_1,\dots,t_m$ (with repetitions) is invariant under complex
+conjugation of the coefficients, and the real zeros of $f(x,\cdot)$ in $(-\delta,\delta)$ are exactly the
+values of the real series in the list; a real series occurring $\mu$ times in the list is a zero of
+$f(x,\cdot)$ of multiplicity exactly $\mu$ for all small $x>0$.
+\end{corollary}
+\begin{proof}
+The first statement is \cref{thm:WPT,thm:puiseux}. Group the list into distinct series
+$\psi_1,\dots,\psi_q$ occurring $\mu_1,\dots,\mu_q$ times. Distinct series take distinct values for all small
+$x>0$, so for such $x$ the value $\psi_k(x)$ is a zero of multiplicity exactly $\mu_k$. Now let $f$ be real.
+For real $x>0$ the zeros of $f(x,\cdot)$ in the disc are symmetric under conjugation, with multiplicities,
+and $\overline{\psi_k(x)}=\bar\psi_k(x)$, where $\bar\psi_k$ has the conjugate coefficients. Hence for each
+small $x>0$ the value $\bar\psi_k(x)$ equals some $\psi_{k'}(x)$ with $\mu_{k'}=\mu_k$. Some index $k'$ occurs
+for a sequence $x_i\to0$; then $\bar\psi_k$ and $\psi_{k'}$ agree at all $x_i$, so they are the same series
+(otherwise their difference would have a leading term and be nonzero for all small $x$). Thus conjugation
+permutes the $\psi_k$ preserving multiplicities. Finally a series takes real values for small $x>0$ if and
+only if it is real (see the discussion after \cref{def:puiseux}).
+\end{proof}
+
+\subsection{\texorpdfstring{Real zeros of $U$ near a direction, half-branches and $b(U)$}{Real zeros of U near a direction, half-branches and b(U)}}\label{sec:halfbranches}
+
+Let $U=\sum_{j\ge n}U_j$ be real analytic and real, with $U_n\not\equiv0$. A real line through $0$ on which
+$U_n$ vanishes is spanned by a real root direction of $U_n$; since $U_n$ is a real homogeneous polynomial,
+it factors as a product of real linear forms (one for each such line, with a multiplicity) and a
+homogeneous polynomial without real linear factors. For a line $\ell$ we write $m_\ell\ge1$ for its
+multiplicity. Put $g(\theta)=U_n(\cos\theta,\sin\theta)$; its real zeros are exactly the angles of the
+$2\cdot\#\{\ell\}$ rays of these lines, and at the angle of a ray of $\ell$, $g$ vanishes to order
+$m_\ell$.
+
+\medskip\noindent\emph{Coordinates adapted to a ray.} A rotation of coordinates maps a given ray to
+$\{y=0,\ x>0\}$; it maps real analytic functions to real analytic functions and homogeneous parts to
+homogeneous parts. So consider the ray $\{y=0,x>0\}$, let $\ell$ be the line $y=0$ and $m=m_\ell$
+(possibly $m=0$ if $U_n(1,0)\ne0$). The function
+\[
+\tilde U(x,t)=x^{-n}U(x,xt)=\sum_{j\ge n}x^{j-n}U_j(1,t)
+\]
+is real analytic near $(0,0)$ and $\tilde U(0,t)=U_n(1,t)$ has a zero of order exactly $m$ at $t=0$.
+
+\begin{proposition}\label{prop:Ufactor}
+Suppose $m\ge1$. There are $\delta>0$, a list of $m$ convergent Puiseux series $\eta_1,\dots,\eta_m$
+with $\eta_j(x)=o(x)$, invariant under conjugation of coefficients, and a real analytic function $E$ near
+$(0,0)$ with $E(0,0)\ne0$, such that for all small $x>0$ and $|y|<\delta x$
+\[
+U(x,y)=x^{n-m}E(x,y/x)\prod_{j=1}^m\bigl(y-\eta_j(x)\bigr).
+\]
+In particular the real zeros of $U(x,\cdot)$ in $|y|<\delta x$ are the values of the real series in the list,
+and a real series occurring $\mu$ times is a zero of multiplicity exactly $\mu$.
+\end{proposition}
+\begin{proof}
+Apply \cref{thm:WPT} and \cref{cor:puiseuxroots} to $\tilde U$: $\tilde U=EW$ with
+$W(x,t)=\prod_j(t-t_j(x))$ for small $x>0$; put $\eta_j=xt_j$ and multiply by $x^n$.
+\end{proof}
+
+The real series in the list are the \emph{real half-branches} of the zero set of $U$ tangent to the ray:
+the curves $x\mapsto(x,\eta(x))$, $0<x<x_0$. A real series occurring $\mu$ times has
+\emph{multiplicity} $\mu$; at each point $(x,\eta(x))$, $x>0$ small, $U$ vanishes to order exactly $\mu$
+(by the factorization, $U=(y-\eta(x))^\mu\times$ a function not vanishing there). Away from the
+directions of the lines $\ell$, $U$ has no zeros near $0$: if $|g(\theta)|\ge c>0$ on a closed set of angles,
+then $|U(\rho\cos\theta,\rho\sin\theta)|\ge\rho^n(c-C\rho)>0$ there for small $\rho>0$.
+
+\begin{definition}\label{def:bU}
+For each ray $R$ of a line $\ell$ on which $U_n$ vanishes, let $r_R$ be the number of real series in the
+list of \cref{prop:Ufactor} (for the coordinates adapted to $R$), counted with repetition; equivalently,
+the number of real zeros of $U$ on a short segment $\{x=\rho,\ |y|<\delta\rho\}$ (in adapted coordinates),
+counted with multiplicity, for small $\rho>0$. Put
+\[
+b(U)=\frac12\sum_{R}r_R ,
+\]
+the sum running over the rays of all such lines. If $U_n$ has no real linear factor, $b(U)=0$.
+\end{definition}
+
+Clearly $0\le r_R\le m_\ell$ for each ray $R$ of $\ell$.
+
+\begin{lemma}\label{lem:nohighrealarc}
+Suppose $\B U$ has an isolated zero at $0$. Then no real series occurs more than $d$ times in the list of
+\cref{prop:Ufactor}.
+\end{lemma}
+\begin{proof}
+If a real series $\eta$ occurs $\mu>d$ times, then near the arc $\{(x,\eta(x))\}$ we have
+$U=(y-\eta(x))^{\mu}G$ with $G$ smooth for $x>0$. Every derivative $\partial_x^a\partial_y^bU$ with $a+b\le d$
+is a sum of terms each containing a factor $(y-\eta(x))^{\mu-a-b}$ with $\mu-a-b\ge1$, so it vanishes on
+the arc. Hence $\B U$ vanishes at the points $(x,\eta(x))$, $x>0$ small, which accumulate at $0$: a
+contradiction.
+\end{proof}
+
+\subsection{Real zero sets in general}
+
+The same reasoning describes the zeros of any real analytic real $C\not\equiv0$ near $0$: if $C_k$ is its
+lowest nonzero homogeneous part, the zeros of $C$ in a small punctured disc lie near the finitely many
+rays on which $C_k$ vanishes, and near each such ray (in adapted coordinates) they are the arcs
+$x\mapsto(x,\eta(x))$ given by the real series of \cref{prop:Ufactor} applied to $C$. We record this.
+
+\begin{lemma}\label{lem:zeroset}
+Let $C\not\equiv0$ be real analytic and real near $0$. There is $\rho_0>0$ such that the zero set of $C$
+in $\{0<x^2+y^2<\rho_0^2\}$ is the union of finitely many arcs, each of the form
+$\{\mathcal O(x,\eta(x)):0<x<x_0\}$ with $\mathcal O$ a rotation and $\eta=o(x)$ a real convergent Puiseux series.
+Along each arc, $x^2+\eta(x)^2$ is strictly increasing for small $x>0$.
+\end{lemma}
+\begin{proof}
+Everything but the last sentence was explained above. For the last, $x^2+\eta^2=x^2(1+o(1))$ and its
+derivative is $2x(1+o(1))>0$ (differentiate the Puiseux series termwise).
+\end{proof}
+
+%======================================================================
+\section{Sign changes and half-jumps}\label{sec:jumps}
+%======================================================================
+
+Counting the sign changes of a real function, weighted by signs of another one, is the basis of the theory of Cauchy
+indices and of Sturm's theorem \cite{Henrici1974}, \cite[Ch.~XV]{Gantmacher1959}, \cite{BasuPollackRoy2006}. We record
+the elementary facts we need.
+
+\begin{definition}\label{def:jump}
+Let $\Phi$ be a real function on an interval around $a\in\R$ which is real analytic and not identically
+zero (for instance a nonzero real polynomial). Put
+\[
+\jump_a\Phi=\tfrac12\bigl(\sgn\Phi(a^+)-\sgn\Phi(a^-)\bigr),
+\]
+where $\sgn\Phi(a^\pm)$ is the sign of $\Phi$ immediately to the right/left of $a$. For a nonzero real
+polynomial $P$ put $\jump_\infty P=\tfrac12\bigl(\sgn P(+\infty)-\sgn P(-\infty)\bigr)$, the signs of $P(x)$
+for $x\to\pm\infty$. We call $\sgn\Phi(a^+)$ the \emph{right sign} of $\Phi$ at $a$.
+\end{definition}
+
+If $\Phi=c(x-a)^k(1+O(x-a))$ with $c\neq0$, then $\jump_a\Phi=\sgn(c)$ if $k$ is odd and $\jump_a\Phi=0$
+if $k$ is even; in particular $\jump_a\Phi=0$ if $\Phi(a)\ne0$, and $\jump_a\Phi\in\{-1,0,1\}$. The right sign
+of $\Phi$ at $a$ is $\sgn c$. The following facts are used repeatedly.
+
+\begin{lemma}\label{lem:jumps}
+Let $P,Q\ne0$ be real polynomials.
+\begin{enumerate}[label=\textup{(J\arabic*)}]
+\item $\sum_{a\in\R}\jump_aP=\jump_\infty P$, and $\jump_\infty P=\one_{\deg P\ \mathrm{odd}}\sgn\lc P$.
+\item If $Q(a)\ne0$ then $\jump_a(PQ)=\sgn Q(a)\,\jump_aP$.
+\item If $G$ is a nonconstant real polynomial, then $\jump_a(G'G)=1$ at every real zero $a$ of $G$, and
+$\jump_\infty(G'G)=1$.
+\item If $\deg P=\deg Q+1$ and $\sgn\lc P=\sgn\lc Q$, then $\jump_\infty(PQ)=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(J1) The sign of $P$ changes only at its real zeros, so the half-jumps telescope from $-\infty$ to $+\infty$.
+For large $|x|$, $P(x)$ has the sign of $\lc P\cdot x^{\deg P}$. (J2) is clear from the definition. (J3)
+$G'G=\frac12(G^2)'$; at a zero of order $k$, $G^2=c^2(x-a)^{2k}(1+\dots)$ and
+$(G^2)'=2kc^2(x-a)^{2k-1}(1+\dots)$, an odd power with positive coefficient; and $(G^2)'$ has odd degree
+and positive leading coefficient. (J4) $PQ$ has odd degree and positive leading coefficient.
+\end{proof}
+
+\begin{lemma}[Alternation]\label{lem:alternation}
+Let $\Phi$ be a real analytic real function on a neighbourhood of $[\alpha,\beta]$, $\Phi\not\equiv0$, with
+$\Phi(\alpha)\Phi(\beta)\ne0$. Let $z_1<\dots<z_k$ be the zeros of $\Phi$ in $(\alpha,\beta)$ at which $\Phi$ changes
+sign (the zeros of odd order). Then the right signs of $\Phi$ at $z_1,\dots,z_k$ alternate, and
+\[
+\sum_{i=1}^k\bigl(\text{right sign of }\Phi\text{ at }z_i\bigr)=\tfrac12\bigl(\sgn\Phi(\beta)-\sgn\Phi(\alpha)\bigr).
+\]
+In particular the sum is $0$ or $\pm1$, and it equals the right sign at $z_k$ if $k$ is odd.
+\end{lemma}
+\begin{proof}
+Between consecutive sign changes the sign of $\Phi$ is constant (zeros of even order do not change it),
+so the right sign at $z_i$ is the left sign at $z_{i+1}$, i.e.\ minus the right sign at $z_{i+1}$. The sum
+of an alternating sequence of $\pm1$ telescopes to the stated value.
+\end{proof}

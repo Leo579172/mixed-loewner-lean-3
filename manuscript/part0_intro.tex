@@ -1,0 +1,260 @@
+%======================================================================
+\section{Introduction, statement and plan of the proof}\label{sec:statement}
+%======================================================================
+
+\subsection{Loewner's conjecture}\label{sec:loewnerconj}
+
+Points of the plane are written $(x,y)\in\R^2$ or $z=x+iy\in\C$. For functions of $(x,y)$ we use the Wirtinger
+derivatives
+\[
+\dz=\tfrac12(\partial_x-i\partial_y),\qquad \dzb=\tfrac12(\partial_x+i\partial_y).
+\]
+They are constant-coefficient first-order differential operators; any two constant-coefficient operators commute. On
+polynomials in $z$ and $\bar z$ they act as if $z$ and $\bar z$ were independent variables: $\dz z=1$, $\dz\bar z=0$,
+$\dzb z=0$, $\dzb\bar z=1$.
+
+Let $u$ be a real valued real analytic function near the origin of $\R^2$, and let $d\ge1$. The complex valued function
+$\dzb^du$ can be regarded as a vector field on a neighbourhood of $0$ in $\R^2\cong\C$. If it has an isolated zero at
+$0$, its \emph{index} at $0$ is the winding number of the closed curve $\theta\mapsto(\dzb^du)(\rho e^{i\theta})$,
+$0\le\theta\le2\pi$, for any sufficiently small $\rho>0$ (\cref{def:index}). The following conjecture is due to
+C.~Loewner (around 1950); its statement is recorded by Titus \cite{Titus1973}.
+
+\begin{conjecture*}[Loewner]
+If $\dzb^du$ has an isolated zero at $0$, then its index at $0$ is at most $d$.
+\end{conjecture*}
+
+For $d=1$, $\dzb u=\frac12(u_x+iu_y)$ is the gradient of $u$, and the conjecture says that an isolated critical point of
+a real analytic function of two variables has index at most $1$; this follows from standard techniques of the
+qualitative theory of differential equations \cite{Lefschetz1963} (see \cite{Titus1973}). For $d=2$ the conjecture is
+the local statement behind \emph{Carath\'eodory's conjecture}, which asserts that every sufficiently smooth closed convex
+surface in $\R^3$ has at least two umbilic points. Away from the umbilic points, the principal directions of such a
+surface form two line fields, whose singularities are the umbilics, and by the Poincar\'e--Hopf index theorem for line
+fields the indices of the umbilics add up to the Euler characteristic $2$ of the sphere
+\cite{GutierrezSanchezBringas1997,SotomayorGarcia2008}. Hence the bound $1$ for the index of an isolated umbilic implies
+that there are at least two umbilics. For real analytic surfaces such a bound was proved by Hamburger
+\cite{Hamburger1940,Hamburger1941}, and other proofs were proposed by Bol \cite{Bol1944}, Klotz \cite{Klotz1959} and
+Titus \cite{Titus1973}. Gaps have been reported in several of these arguments \cite{GutierrezSanchezBringas1997}, and
+Ivanov \cite{Ivanov2002} gave a detailed account of Hamburger's approach. In the smooth category the situation is different:
+Guilfoyle and Klingenberg announced a proof of Carath\'eodory's conjecture by different methods
+\cite{GuilfoyleKlingenberg2008} (see \cite{GuilfoyleKlingenberg2025} for an overview), while Ando and Umehara have recently
+reported smooth, non-real-analytic counterexamples to both conjectures, built from functions that are flat at the origin
+\cite{AndoUmehara2026}. Such functions lie outside the real analytic setting of the present text, in which real analyticity
+enters through the Puiseux analysis of Part~I. Some regularity is needed in any case: there are surfaces of class $C^1$ with
+isolated umbilics of arbitrarily high index \cite{AndoFujiyamaUmehara2017}. We refer to
+\cite{GhomiHoward2012,SmythXavier1998,SotomayorGarcia2008} for more background on umbilic points. For general $d$, Titus
+\cite{Titus1973} published a proof of the conjecture, but gaps have been reported in this argument as well
+\cite{GutierrezSanchezBringas1997}, and Gasull formulates the analytic question as Problem~25 of his list of open problems
+(\cite{Gasull2021}, numbering of the arXiv version; see also \cite{AlbersTabachnikov2022}). Related index formulas can be found in \cite{Broad2010,FukuiNunoBallesteros2012}; for
+general methods to compute the index of a real analytic planar vector field see Bendixson's formula in terms of elliptic
+and hyperbolic sectors \cite{Bendixson1901} and the signature formula of Eisenbud, Levine and Khimshiashvili
+\cite{EisenbudLevine1977}, \cite[Ch.~5]{ArnoldGuseinZadeVarchenko1985}.
+
+Since $u$ is real, $\dz u=\overline{\dzb u}$, and hence $\dz^du=\overline{\dzb^du}$. Complex conjugation reverses the
+orientation of closed curves around $0$, so the conjecture can be restated as follows: \emph{if $\dz^du$ has an isolated
+zero at $0$, then its index at $0$ is at least $-d$.}
+
+\subsection{\texorpdfstring{Mixed operators}{Mixed operators}}
+
+Throughout, $d\ge 1$ is an integer, $\beta_1,\dots,\beta_d$ are complex numbers with $|\beta_j|<1$, and
+\begin{equation}\label{eq:B}
+\B=\prod_{j=1}^{d}\bigl(\dz+\beta_j\dzb\bigr).
+\end{equation}
+When $\beta_1=\dots=\beta_d=0$ we have $\B=\dz^d$. The condition $|\beta_j|<1$ means that each factor is an elliptic
+operator: up to complex conjugation, $\dz+\beta_j\dzb$ is the Beltrami operator $\dzb-\mu\dz$, with $\mu=-\bar\beta_j$ and
+$|\mu|<1$, of the theory of quasiconformal mappings \cite{Ahlfors2006}. An operator $\prod_j(a_j\dz+b_j\dzb)$ with
+$|a_j|>|b_j|$ is a nonzero constant multiple of an operator \eqref{eq:B} (divide by $\prod_ja_j$), and multiplying the output
+by a nonzero constant does not change any of the quantities studied below; so such operators are covered as well. It is
+natural to ask whether the second form of Loewner's conjecture holds for $\B$: if $\B u$ has an isolated zero at $0$, is its
+index at least $-d$? This is Theorem~A below.
+
+A function $U$ defined near $0\in\R^2$ is \emph{real analytic} at $0$ if it is given near $0$ by a power series
+$\sum_{a,b\ge0}u_{ab}x^ay^b$ that converges absolutely in some neighbourhood of $0$; see \cref{sec:analytic} for the facts we
+use, and \cite{KrantzParks2002} for background. Collecting terms of equal total degree we write
+\[
+U=\sum_{j\ge 0}U_j,\qquad U_j(x,y)=\sum_{a+b=j}u_{ab}x^ay^b ,
+\]
+so $U_j$ is a homogeneous polynomial of degree $j$. Since $\B$ has constant coefficients and is homogeneous of order $d$,
+$\B U_j$ is a homogeneous polynomial of degree $j-d$ (and $\B U_j=0$ if $j<d$), and $\B U=\sum_j\B U_j$ near $0$ (power series
+may be differentiated term by term).
+
+\subsection{The index}
+
+Let $F$ be a continuous complex-valued function on a punctured neighbourhood of $0\in\R^2$ that does not vanish there
+(we say $F$ has an \emph{isolated zero} at $0$ if moreover $F(0)=0$, but the value at $0$ plays no role). For small
+$\rho>0$ the closed curve $\theta\mapsto F(\rho\cos\theta,\rho\sin\theta)$, $0\le\theta\le2\pi$, does not pass through $0$; its
+winding number about $0$ does not depend on $\rho$ and is called the \emph{index} $\ind_0F$ (\cref{def:index};
+see also \cite{Milnor1965,Roe2015}). For example $\ind_0 z^k=k$ and $\ind_0\bar z^{\,k}=-k$.
+
+\subsection{\texorpdfstring{The degree $n$ and the number $b(U)$}{The degree n and the number b(U)}}
+
+\begin{lemma}\label{lem:Mexists}
+Let $U$ be real analytic and real valued near $0$, and suppose $\B U$ has an isolated zero at $0$. Then there is a
+smallest integer $n$ with $\B U_n\neq0$; it satisfies $n\ge d$. With $U^{\mathrm{eff}}:=\sum_{j\ge n}U_j$ we have
+$\B U^{\mathrm{eff}}=\B U$.
+\end{lemma}
+\begin{proof}
+If $\B U_j=0$ for all $j$, then $\B U=\sum_j\B U_j$ vanishes identically near $0$, which contradicts the isolation of the
+zero. So the set of $j$ with $\B U_j\ne0$ is nonempty and has a least element $n$; since $\B U_j=0$ for $j<d$, $n\ge d$.
+Finally $\B U-\B U^{\mathrm{eff}}=\sum_{j<n}\B U_j=0$.
+\end{proof}
+
+Since only $\B U$ matters for the index, \emph{from now on we replace $U$ by $U^{\mathrm{eff}}$}; in other words we assume
+\begin{equation}\label{eq:effective}
+U=\sum_{j\ge n}U_j,\qquad \B U_n\ne 0 .
+\end{equation}
+In particular $U_n\neq0$, so $U_n$ is the lowest-degree nonzero homogeneous part of $U$.
+
+The second quantity in the main theorem is the number $b(U)$, which we shall evaluate on the normalized function
+$U=U^{\mathrm{eff}}$ (see \cref{rem:normalization} for why this matters). Informally, the zero set of a real analytic function
+$U\not\equiv0$ near $0$ consists of the origin and finitely many curves emanating from the origin (``half-branches'');
+along each of them $U$ vanishes to some order $\mu\ge1$ (its multiplicity). Then
+\[
+b(U)=\tfrac12\sum_{\text{real half-branches}}\mu ,
+\]
+and $b(U)=0$ if $0$ is an isolated point of the zero set of $U$. The precise definition, which uses Puiseux's theorem, is
+\cref{def:bU}. For a homogeneous polynomial $U=U_n$ the zero set is a union of real lines through $0$, a line on which $U$
+vanishes to order $m$ contributes two half-branches of multiplicity $m$, and $b(U)$ is the number of real linear factors
+of $U$ counted with multiplicity.
+
+\subsection{The theorems}
+
+\begin{theoremA}
+Let $U$ be real valued and real analytic near $0\in\R^2$ and suppose that $\B U$ has an isolated zero at $0$. Then
+\[
+\ind_0 \B U\ \ge\ -d .
+\]
+\end{theoremA}
+
+\begin{theoremB}
+In the situation of Theorem~A, let $n$ and $U^{\mathrm{eff}}=\sum_{j\ge n}U_j$ be as in \cref{lem:Mexists}. If $n\ge 2d-1$, then
+\[
+\ind_0 \B U\ \ge\ b(U^{\mathrm{eff}})-d .
+\]
+\end{theoremB}
+
+After the normalization \eqref{eq:effective} the conclusion reads $\ind_0\B U\ge b(U)-d$; this is the form proved in
+\cref{sec:assembly}.
+
+\begin{remark}[The pure power]\label{rem:purepower}
+Taking all $\beta_j=0$, Theorem A says $\ind_0(\dz^dU)\ge-d$. For real $U$ one has $\dzb U=\overline{\dz U}$, hence
+$\dzb^dU=\overline{\dz^dU}$; complex conjugation reverses winding numbers, so Theorem A for $\B=\dz^d$ is equivalent to
+Loewner's conjecture $\ind_0(\dzb^dU)\le d$ of \cref{sec:loewnerconj}.
+\end{remark}
+
+\begin{remark}[The normalization is necessary]\label{rem:normalization}
+Discarding the homogeneous parts of degree $<n$ does not change $\B U$, but it can change the zero set of $U$ and hence the
+branch count. For $d\ge2$ let $\B=\dz^d$ and $U=x+(x^2+y^2)^d=x+z^d\bar z^{\,d}$. Then $\dz^dx=0$, so $n=2d$ and
+$\B U=d!\,\bar z^{\,d}$, which has an isolated zero of index $-d$. Since $U_x(0)=1$, the zero set of $U$ is a smooth simple curve
+through $0$, whose two half-branches give $b(U)=1$; the inequality $\ind_0\B U\ge b(U)-d$ would read $-d\ge1-d$, which is false.
+For $U^{\mathrm{eff}}=|z|^{2d}$ we have $b(U^{\mathrm{eff}})=0$, in accordance with Theorem~B.
+\end{remark}
+
+\begin{remark}[Sharpness]\label{rem:sharp}
+Both inequalities are attained: (i) and (ii) give equality in Theorem~B, and (iii) gives equality in Theorem~A.
+(i) Let $n>d$ and $U=\Re(z^n)=\frac12(z^n+\bar z^{n})$. Each factor $\dz+\beta\dzb$ sends $z^k$ to $kz^{k-1}$ and $\bar
+z^{\,k}$ to $\beta k\bar z^{\,k-1}$, so
+\[
+\B U=\frac{n!}{2(n-d)!}\Bigl(z^{n-d}+\Bigl(\prod_j\beta_j\Bigr)\bar z^{\,n-d}\Bigr).
+\]
+On every circle $|z|=\rho$ the first term has the larger modulus because $|\prod_j\beta_j|<1$, so the straight-line
+homotopy to $z^{n-d}$ never vanishes and $\ind_0\B U=n-d$. The zero set of $U$ consists of $n$ lines, so $b(U)=n$ and
+$\ind_0\B U=b(U)-d$.
+(ii) Let $d<n<2d$, $\B=\dz^d$ and $U=|z|^{2(n-d)}\Re(z^{2d-n})=\frac12\bigl(z^d\bar z^{\,n-d}+z^{n-d}\bar z^{\,d}\bigr)$. Since
+$n-d<d$, $\dz^d z^{n-d}=0$ and $\B U=\frac{d!}{2}\bar z^{\,n-d}$, whose index is $-(n-d)$. The zero set of $U$ is the union of
+the $2d-n$ lines where $\Re(z^{2d-n})=0$, so $b(U)=2d-n$ and again $\ind_0\B U=b(U)-d$. In particular, for $d<n<2d-1$ the
+lower bound $-(n-d)$ proved in \cref{prop:lowM} below cannot be improved.
+(iii) Let $\B=\dz^d$ and $U=|z|^{2d}=(x^2+y^2)^d=z^d\bar z^{\,d}$. Then $n=2d$, $\B U=d!\,\bar z^{\,d}$ and $\ind_0\B U=-d$, while $U$
+has no real zeros besides $0$, so $b(U)=0$. Thus equality holds in Theorem~A, and also in Theorem~B. (In (i) the index is
+$n-d>-d$, and in (ii) it is $-(n-d)>-d$.)
+\end{remark}
+
+\begin{remark}[Homogeneous polynomials]\label{rem:homogeneous}
+Let $U=U_n$ be a real homogeneous polynomial of degree $n\ge d$ with $\B U\ne0$. Then $\B U$ is homogeneous of degree
+$n-d$, so $\B U(\rho e^{i\theta})=\rho^{n-d}\,\B U(e^{i\theta})$. If $n=d$, then $\B U$ is a nonzero constant and has no zero at
+all. If $n>d$, then $\B U(0)=0$, so $0$ is an isolated zero of $\B U$ if and only if $\B U$ has no zero on the unit circle,
+and then $\ind_0\B U$ is the winding number of $\theta\mapsto\B U(e^{i\theta})$. If $d<n\le2d-1$, the inequality
+$\ind_0\B U\ge-d$ is elementary: with $z=e^{i\theta}$,
+$x=\frac12(z+z^{-1})$ and $y=\frac1{2i}(z-z^{-1})$ on the unit circle, $\B U(e^{i\theta})=z^{-(n-d)}Q(z)$ for a polynomial $Q$ of
+degree $\le2(n-d)$, and by the argument principle $\ind_0\B U$ is the number of zeros of $Q$ in the unit disc minus $n-d$.
+The same computation shows that Theorem~B for homogeneous $U$ is a statement about zeros of polynomials in the unit disc:
+$Q$ has at least $n-2d+b(U)$ zeros there. Relations between the number of zeros of a polynomial in the unit disc and the
+index of an umbilic point are studied in \cite{GuilfoyleKlingenberg2023}. For $\B=\dz^d$ and homogeneous $U$ of degree
+$n\ge2d-1$, the inequality $\ind_0\B U\ge-d$ also follows from a theorem of Loewner on winding numbers \cite{Loewner1948}, see
+\cite{AlbersTabachnikov2022} and \cref{rem:loewner1948}; Part~II below extends that argument to variable coefficients.
+\end{remark}
+
+\subsection{The plan of the proof}\label{sec:plan}
+
+Put, for small $\rho>0$ and real $\theta$,
+\[
+\Phi_\rho(\theta)=\rho^{-(n-d)}(\B U)(\rho\cos\theta,\rho\sin\theta),\qquad
+\Phi_0(\theta)=(\B U_n)(\cos\theta,\sin\theta).
+\]
+Since $\B U=\sum_{j\ge n}\B U_j$ and $\B U_j$ is homogeneous of degree $j-d$, $\Phi_\rho\to\Phi_0$ as $\rho\to0$, and
+$\ind_0\B U$ is the winding number of $\Phi_\rho$ on $[0,2\pi]$. The functions $\Phi_\rho$ and $\Phi_0$ extend
+holomorphically to complex $\theta$ in a strip. The proof has four steps.
+
+\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=*]
+\item \emph{Angular argument principle} (\cref{sec:angularAP}). Let $\Wd(\Phi_0)$ be the winding number of
+$\theta\mapsto\Phi_0(\theta+i\eps)$, $0\le\theta\le2\pi$, for small $\eps>0$. Then
+\[
+\ind_0\B U=\Wd(\Phi_0)+\sum_{\vartheta}\nu_\vartheta ,
+\]
+where $\vartheta$ runs over the real zeros of $\Phi_0$ in one period and $\nu_\vartheta\ge0$ is the number of zeros of
+$\Phi_\rho$ in the upper half of a small disc around $\vartheta$.
+
+\item \emph{The homogeneous estimate} (\cref{sec:operator,sec:euclid,sec:determinants,sec:circle,sec:displaced}). If
+$n\ge2d-1$, then
+\[
+\Wd(\Phi_0)\ \ge\ -d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}(2d-m_\ell),
+\]
+where $\ell$ runs over the real lines through $0$ on which $U_n$ vanishes and $m_\ell$ is the multiplicity of $\ell$. The
+tool is a factorization of the angular form of $\B$ into a euclidean chain of real operators linked by recurrences with
+\emph{positive} coefficients. The positivity comes from Hankel determinants of a Pick function attached to the stable
+polynomial $s(t)=b(-t,1)$, where $b$ is the symbol of $\B$, and ultimately from sums of squares.
+
+\item \emph{The local estimate near a direction of high multiplicity}
+(\cref{sec:ray,sec:charts,sec:traces,sec:firstcomparison,sec:transport,sec:signed,sec:R1}). Let $\ell$ be a line with
+$m=m_\ell>d$ and fix one of its two rays. After a rotation the ray is $\{y=0,x>0\}$, and after dividing $\B$ by a
+constant, $\B U=H+i\kappa Y$ with real analytic real functions $H,Y$ and a constant $\kappa>0$. On a short segment
+$x=\rho$, $|y|<\delta\rho$, consider the real zeros of $H$ at which $H$ changes sign; give each the sign (sign of $H$ just
+to its right)$\times$(sign of $Y$ there), and let $\Cr$ be the sum (the \emph{crossing sum}). Let $r$ be the number of real
+zeros of $U$ on the segment, with multiplicity. Then
+\[
+2\nu_\vartheta=(m-d)-\Cr\qquad\text{and}\qquad \Cr\le d-r .
+\]
+\item \emph{Assembly} (\cref{sec:assembly}). Combining the three steps gives Theorem B. Since $b(U)\ge0$, Theorem B contains
+Theorem A when $n\ge2d-1$. When $d\le n\le2d-2$, Theorem A follows from Step 1, $\nu_\vartheta\ge0$, and the elementary
+estimate $\Wd(\Phi_0)\ge-(n-d)$ (\cref{prop:lowM}).
+\end{enumerate}
+Note that Step 3 is needed even for Theorem A when some line has multiplicity $m_\ell>2d$: then the terms $2d-m_\ell$ in
+Step 2 are negative, and they are compensated only by the zeros $\nu_\vartheta$ counted in Step 1.
+
+The second inequality of Step 3 is the heart of the matter. Its proof follows the real zeros of $H$ through the successive
+scales at which they separate, in the spirit of the Newton--Puiseux method \cite{BrieskornKnorrer1986,WallCTC2004}, and
+compares at each scale the sign of $Y$ with iterated primitives of the leading part of $H$. The comparison is made
+possible by subtracting from $U$ functions that $\Hop$ annihilates, namely sums of functions $\phi(x+cy)$ along the $d$ real
+characteristic directions of $\Hop$; the positivity of certain sums of squares (norms of orthogonal polynomials) again
+fixes the signs.
+
+\medskip
+\noindent\textbf{How the text is organized.}
+Part~I (\cref{sec:winding,sec:analytic,sec:jumps}) collects background: winding numbers, the argument principle and
+Rouch\'e's theorem, real analytic functions, the Weierstrass preparation theorem, Puiseux series and Puiseux's theorem
+(with proofs), and an elementary calculus of sign changes. Part~II
+(\cref{sec:operator,sec:euclid,sec:determinants,sec:circle,sec:displaced,sec:angularAP}) treats the homogeneous part
+$U_n$: stable polynomials and the Hermite--Biehler theorem, the Euclidean algorithm for differential operators and its
+determinants, the positivity of the remainders, the chain on the circle, the pair index and the comparison lemma, the
+angular argument principle, and the proof of Theorem A for $n\le2d-2$. Part~III
+(\cref{sec:ray,sec:charts,sec:traces,sec:firstcomparison,sec:transport,sec:signed,sec:R1}) proves the local estimate.
+Part~IV (\cref{sec:assembly,sec:examples}) proves Theorem B and discusses examples.
+
+\medskip
+\noindent\textbf{General conventions.}
+$\sgn(x)\in\{-1,0,1\}$ is the sign of a real number $x$. For a polynomial $P\ne0$, $\lc P$ is its leading coefficient,
+$\deg P$ its degree, and $\ord_aP$ the order of vanishing of $P$ at $a$ ($\ord_aP=0$ if $P(a)\ne0$). The same notation
+$\ord_a$ is used for analytic functions of one variable. $\one_{S}$ is $1$ if the statement $S$ is true and $0$ otherwise.
+``For all small $x>0$'' means ``for all $x$ in some interval $(0,x_0)$, $x_0>0$''. Falling and rising factorials are
+\[
+\ff{u}{j}=u(u-1)\cdots(u-j+1),\qquad \rf{u}{j}=u(u+1)\cdots(u+j-1),\qquad \ff u0=\rf u0=1 .
+\]

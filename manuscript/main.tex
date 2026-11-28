@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{conjecture*}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{notation}{Notation}
+
+% The environments above share the theorem counter. LaTeX releases from late 2024
+% to 2025 (e.g. TeX Live 2025) make cleveref name such a reference after the
+% counter, so that \cref to a definition prints "Theorem" (latex3/latex2e#1690).
+% Inside each environment, tell cleveref that the theorem counter stands for that
+% environment. This is harmless with older and newer LaTeX releases.
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+
+\crefname{equation}{}{}
+\Crefname{equation}{}{}
+
+% ---------- macros ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\wind}{wind}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\Disc}{Disc}
+\newcommand{\dz}{\partial_z}
+\newcommand{\dzb}{\partial_{\bar z}}
+\newcommand{\Hop}{H_{\mathrm{op}}}
+\newcommand{\Yop}{Y_{\mathrm{op}}}
+\newcommand{\jump}{J}                 % half jump of a sign
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Top}{\mathcal T}         % normalized operator
+\newcommand{\B}{\mathcal B}           % the operator prod(d_z+beta_j d_zbar)
+\newcommand{\pW}{\mathcal W}          % pair index
+\newcommand{\Disk}{\mathbb D}
+\DeclareMathOperator{\coeff}{coeff}
+\DeclareMathOperator{\Cr}{cr}            % crossing sum
+\newcommand{\ff}[2]{(#1)_{#2}}          % falling factorial
+\newcommand{\rf}[2]{(#1)^{(#2)}}        % rising factorial
+\newcommand{\rest}[1]{\big|_{#1}}
+\newcommand{\Wd}{W}                    % displaced winding
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\blfootnote}[1]{%
+    \begingroup
+    \renewcommand{\thefootnote}{}%
+    \footnotetext{#1}%
+    \endgroup
+}
+
+\title{The mixed Loewner inequality for real analytic functions\\[4pt]
+\large A detailed and self-contained proof}
+\author{
+    \textbf{AI Contributors}\\[4pt]
+    GPT-6.2 Astra (OpenAI)\\
+    Claude Opus 5.5 (Anthropic)\\[10pt]
+    \textbf{Human Contributors}\\[4pt]
+   Hristo Sendov\thanks{
+        Department of Statistical and Actuarial Sciences, Department of Mathematics, Western University, 1151 Richmond Str. London, ON, N6A 5B7 Canada
+        Email: \texttt{hsendov@uwo.ca}.}
+    \quad
+    Ao Shen\thanks{
+        Department of Mathematics, Western University, 1151 Richmond Str. London, ON, N6A 5B7 Canada
+        Email: \texttt{ashen33@uwo.ca}.
+}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\blfootnote{%
+    \textbf{2020 Mathematics Subject Classification:}
+    Primary 58K45;
+    Secondary 26E05, 14P15, 30C15, 53A05.
+
+    \textbf{Keywords and phrases:}
+    Loewner's conjecture, Carath\'eodory's conjecture,winding number, 
+    umbilic points, Poincar\'e index, real-analytic functions,
+    elliptic differential operators, real-analytic plane curves,
+    Newton--Puiseux expansions, stable polynomials,
+    Sturm-type comparison.
+}
+
+\begin{abstract}
+\noindent
+Let $U$ be a real-valued real analytic function near the origin of $\R^2$ and let
+$\B=\prod_{j=1}^{d}(\partial_z+\beta_j\partial_{\bar z})$ with complex constants $|\beta_j|<1$.
+If the complex-valued function $\B U$ has an isolated zero at the origin, then its index there is at
+least $-d$. For $\B=\partial_z^d$ this inequality is equivalent to a conjecture of Loewner on the index of
+$\partial_{\bar z}^du$, which for $d=2$ is the local statement behind Carath\'eodory's conjecture on umbilic
+points. If moreover the lowest-degree homogeneous part of $U$ that is not annihilated by $\B$ has degree
+$n\ge2d-1$, the index is at least $b(U^{\mathrm{eff}})-d$. Here $U^{\mathrm{eff}}$ is obtained from $U$ by discarding
+its homogeneous parts of degree $<n$ (which $\B$ annihilates), and $b(U^{\mathrm{eff}})$ is half the number of real
+half-branches of the zero set of $U^{\mathrm{eff}}$ through the origin, counted with multiplicity; the truncation cannot
+be omitted. This text gives a complete proof of both
+statements. 
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\section*{Disclosure of AI Contributions and Formal Verification}
+
+The mathematical proof presented in this paper was developed
+by OpenAI's GPT-6.2 Astra, while the manuscript was written
+and organized by Anthropic's Claude Opus 5.5. 
+
+A Lean 4 formalization of the mathematical results was also
+generated by GPT-6.2 Astra and is publicly available in the
+following GitHub repository:
+
+\begin{center}
+    \url{https://github.com/USERNAME/REPOSITORY}
+\end{center}
+
+Given the AI-generated nature of this work, readers are
+encouraged to independently verify the mathematical arguments,
+the correctness of the formalized statements, and their
+correspondence with the results stated in this paper.
+
+\section*{Acknowledgement}
+The second human contributor thanks Daxing Li for his support on this project.
+
+\newpage
+
+\input{part0_intro}
+\input{part1_background}
+\input{part2_homogeneous}
+\input{part3a_local}
+\input{part3b_local}
+\input{part4_end}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+
+\end{document}

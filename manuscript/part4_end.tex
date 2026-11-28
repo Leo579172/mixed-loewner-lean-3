@@ -1,0 +1,185 @@
+%======================================================================
+\part*{Part IV. Conclusion}
+\addcontentsline{toc}{part}{Part IV. Conclusion}
+%======================================================================
+
+\section{\texorpdfstring{Proof of Theorem B (and of Theorem A for $n\ge2d-1$)}{Proof of Theorem B (and of Theorem A for n >= 2d-1)}}\label{sec:assembly}
+
+Let $U$ be normalized as in \eqref{eq:effective} (so $U=U^{\mathrm{eff}}$) with $n\ge2d-1$, and let $\B U$ have an isolated zero at $0$. By
+\cref{prop:angularAP},
+\[
+\ind_0\B U=\Wd(\Phi_0)+\sum_k\nu_k ,
+\]
+where $k$ runs over the real zeros $\vartheta_k$ of $\Phi_0$ in a period and $\nu _k\ge0$. Let $\ell$ be a real line on which
+$U_n$ vanishes with multiplicity $m_\ell>d$, and let $R^\pm$ be its two rays, with angles $\vartheta^\pm$. By
+\cref{lem:orderPhi0}, $\vartheta^\pm$ are zeros of $\Phi_0$. Rotating coordinates so that $R^+$ (resp.\ $R^-$) becomes
+$\{y=0,x>0\}$, \cref{prop:I4} and \cref{thm:R1} give
+\[
+2\nu _{\vartheta^\pm}=(m_\ell-d)-\Cr _{R^\pm}\ \ge\ m_\ell-2d+r_{R^\pm}.
+\]
+(A rotation multiplies $\Phi_\rho$ by a nonzero constant and shifts $\theta$, so the counts $\nu _k$ are the same in the
+rotated coordinates.) Discarding all other $\nu _k\ge0$ and using \cref{prop:boundary},
+\begin{align*}
+\ind_0\B U\ &\ge\ -d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}(2d-m_\ell)+\sum_{m_\ell>d}\Bigl(m_\ell-2d+\frac{r_{R^+}+r_{R^-}}2\Bigr)\\
+&=\ -d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}\frac{r_{R^+}+r_{R^-}}2 .
+\end{align*}
+Since $r_{R^\pm}\le m_\ell$ for every line, the right side is at least $-d+\frac12\sum_\ell(r_{R^+}+r_{R^-})=b(U)-d$
+(\cref{def:bU}). This proves Theorem B. Since $b(U)\ge0$, it also proves Theorem A when $n\ge2d-1$; the case $d\le n\le2d-2$
+was treated in \cref{sec:angularAP}. \qed
+
+\begin{remark}[What was used where]
+The hypothesis $n\ge2d-1$ was used in two places: in \cref{thm:slopechain} (through $N=n-d+1\ge d$, which makes the
+coefficients $N^2-k^2$ of the chain positive), and in Part III to make the restrictions $(T^lU)|_b$ admissible data for the
+restriction problem (\cref{def:Kb}) and to have $h\ge d-1$ for the leading exponent of $H$ on every chart (which makes the
+factorials $\ff{h+(r+1)p}{2r+1}$ positive). The real analyticity of $U$ was used through the Weierstrass preparation theorem
+and Puiseux's theorem: they provide the factorizations \eqref{eq:Ufact}, \eqref{eq:Hfact}, the finitely many arcs along which
+signs are constant, and the convergent expansions on charts. Some hypothesis of this kind is necessary: the smooth
+counterexamples to Loewner's conjecture reported by Ando and Umehara \cite{AndoUmehara2026} are built from functions that are
+flat at the origin, for which no such expansions exist.
+\end{remark}
+
+%======================================================================
+\section{Examples and complements}\label{sec:examples}
+%======================================================================
+
+\subsection{An example illustrating the local analysis}
+
+Let $T=\partial_y$, $X=\partial_x$ and
+\[
+\B _0=\bigl(T+\tfrac i2X\bigr)\bigl(T+\tfrac i4X\bigr),\qquad U=y^4-x^8-4x^6y^2+2x^9y .
+\]
+By \cref{sec:ray}, $T+\alpha X$ with $\alpha=i\frac{1+\beta}{1-\beta}$ is a constant multiple of $\dz+\beta\dzb$; $\alpha=\frac i2$
+and $\alpha=\frac i4$ correspond to $\beta=-\frac13$ and $\beta=-\frac35$. So $\B _0$ is a constant multiple of an operator
+\eqref{eq:B} with $d=2$. Since $\B _0=T^2+\frac{3i}4TX-\frac18X^2$, direct differentiation gives $\B _0U=H+iY$ with
+\[
+H=(T^2-\tfrac18X^2)U=(12+15x^4)y^2-18x^7y-x^6,\qquad Y=\tfrac34TXU=\tfrac34x^5(18x^3-48y).
+\]
+\emph{The index.} If $H=0$ and $(x,y)\ne0$ is small, then $x\ne0$ and $y=\pm|x|^3/\sqrt{12}+O(x^7)$, so
+$18x^3-48y=x^3\bigl(18\mp48\,\sgn(x)/\sqrt{12}\bigr)+O(x^7)$ and $Y=\frac34x^8\bigl(18\mp48\sgn(x)/\sqrt{12}+O(x^4)\bigr)>0$
+because $48/\sqrt{12}<14<18$. Hence on a small circle the curve $H+iY$ never meets the closed negative imaginary half-axis
+$\{H=0,Y\le0\}$, and by (W5) its winding number is $0$: $\ind_0\B _0U=0$.
+
+\emph{The branches.} $U_4=y^4$, so $n=4=2d$ and the only line is $y=0$, with $m=4>d$. On the chart $(0,2)$, i.e.\
+$y=x^2v$, $U=x^8(v^4-1-4x^2v^2+2x^3v)$, so $g=v^4-1$ with the four simple roots $\pm1,\pm i$. Each ray carries two real
+half-branches ($v\approx\pm1$; for $x<0$ one uses the same formula since $x^2>0$), so $b(U)=2$ and Theorem B gives
+$\ind_0\B _0U\ge0$: equality holds.
+
+\emph{The local analysis on the ray $x>0$.} Here $\Hop=T^2-\frac18X^2$ and $H=x^4(g''+o(1))=x^4(12v^2+o(1))$ on the chart, so
+$h=4$. The point $a=0$ is a double zero of $g''$ with $g'(0)=0$ and $g(0)=-1$: it is a ``level two'' point in the sense of
+\cref{lem:higherlevel} (with $j=2$), which yields the rank condition $(1,-1)$ at $(0,2;0)$ and the bound
+$\Cr _0\le1+\one_{l\ \mathrm{odd}}\cdot(+1)\cdot(-1)=0$; here $l=\ord_0g'=3$, and $+1$ is the right sign of $g''=12v^2$ at $0$.
+Let us confirm this directly. On the finer chart $y=x^3w$, $H=x^6(12w^2-1+O(x^4))$, so there are $\nu =2$ crossing arcs
+$w\approx\pm1/\sqrt{12}$. At both of them $Y>0$, and their right signs are $-1,+1$, so $\Cr =\Cr _0=0=d-r$ (here $r=2$), as \cref{thm:R1}
+allows. By \cref{lem:orderPhi0}, $\Phi_0$ has a zero of order $m-d=2$ at $\vartheta=0$, so $\Phi_\rho$ has two zeros near
+$0$, none of them real; by \cref{prop:I4}, $2\nu _0=(m-d)-\Cr =2$, so exactly one of them lies in the upper half-plane.
+
+\subsection{A two-scale example with equality}
+
+The following example, communicated by an expert reader, has crossing arcs on two different scales and gives equality in
+\cref{thm:R1} and in Theorem~B. Let $T=\partial_y$, $X=\partial_x$ and $\B_0=(T+iX)^2=-4\dz^2$. Here
+$\mathfrak p(\tau)=(\tau+i)^2$, so in \cref{lem:projection} $\pi(\tau)=\tau^2-1$, $c_{1,2}=\mp1$, $\varpi(\tau)=2\tau$, $\rho_1=\rho_2=1$,
+$\kappa=2$ and $w_1=w_2=\frac12$; thus $\Hop=T^2-X^2$, $\Yop=XT$ and $\B_0U=H+2iY$ with $H=(T^2-X^2)U$ and $Y=XTU$. Let
+\[
+U=(y-x^2)\bigl((y-x^2)^2-x^6\bigr)(y+x^2).
+\]
+Its lowest homogeneous part is $U_4=y^4$, so $n=4=2d$ and the only line is $y=0$, with $m=4$. For $x>0$ the four roots of $U$
+near the ray are $-x^2$, $x^2$ and $x^2\pm x^3$, all real, so $r=4$; by the symmetry $x\mapsto-x$ the same holds on the other
+ray, and $b(U)=4$. On the chart $y=x^2v$ the leading polynomial of $x^{-8}U$ is $(v-1)^3(v+1)$, and direct differentiation gives
+\[
+x^{-4}H=12v(v-1)+O(x^2),\qquad x^{-5}Y=12(1-v^2)+O(x^2).
+\]
+The crossing arc over $v=0$ has right sign $-1$, and $Y>0$ there, so it contributes $-1$. The three roots of $U$ over $v=1$
+separate on the chart $y=x^2+x^3w$, where
+\[
+x^{-5}H=12w+x(12w^2-2)+O(x^2),\qquad Y=-24w\,x^6-(12w^2+12)\,x^7+O(x^8).
+\]
+The crossing arc is at $w=x/6+O(x^2)$; it has right sign $+1$, and $Y=-16x^7+O(x^8)<0$ there, so it contributes $-1$. Hence
+$\Cr=-2=d-r$, with equality in \cref{thm:R1}. The leading homogeneous part of $H$ is $12y^2$, so all zeros of $H$ near the
+origin lie near the two horizontal rays, and on the ray $x>0$ the expansions above account for its $m-d=2$ roots, at which
+$Y\ne0$. The reflection $x\mapsto-x$ preserves $U$ and $H$ and changes the sign of $Y$, so the zeros of $H$ near the other ray
+are the reflections of these, $Y\ne0$ there, and the zero of $\B_0U$ at $0$ is isolated. For the other ray, the rotation by
+$\pi$ (which preserves $\B_0$) replaces $U$ by $U(x,-y)$, and the reflection $y\mapsto-y$ reverses both the right signs of $H$
+and the sign of $Y$; so $\Cr=-2$ on that ray as well. By \cref{prop:I4}, $2\nu_\vartheta=(m-d)-\Cr=4$ on each of the two rays. Finally
+$\Phi_0(\theta)=(\B_0U_4)(\cos\theta,\sin\theta)=12\sin^2\theta$, and $\theta\mapsto\sin(\theta+i\eps)=\sin\theta\cosh\eps+i\cos\theta\sinh\eps$ winds
+once clockwise, so $\Wd(\Phi_0)=-2$. By \cref{prop:angularAP},
+\[
+\ind_0\B_0U=-2+2+2=2=b(U)-d ,
+\]
+so Theorem~B is attained; a direct numerical computation of the winding number of $H+2iY$ on small circles confirms the
+value $2$.
+
+\subsection{A computational check of the transport lemma}
+
+The transport lemma (\cref{lem:transport}) predicts the leading coefficient of $Z_{r,b_*}$ on a finer center from data on the
+coarser chart. Here is an example in which the two terms of the lemma have the same exponent, and the prediction was
+verified by solving the restriction problems directly with exact rational arithmetic.
+
+Take $d=4$, nodes $c_i=-3,-1,1,3$ and weights $w_i=\frac14$. They arise from \cref{lem:projection}: with $\pi(t)=\prod(t-c_i)$,
+the polynomial $\mathfrak p=\pi+\frac i4\pi'$ has all its roots strictly below the real axis (on the closed upper half-plane
+$\Im(\pi'/\pi)\le0$ and $\pi,\pi'$ have no common zero, so $\pi'/\pi=4i$ is impossible), and
+$\varpi(c_i)/\pi'(c_i)=\frac14$ gives $\kappa=1$, $w_i=\frac14$. The monic orthogonal polynomials are $p_2=t^2-5$,
+$p_3=t^3-\frac{41}5t$, with $\|p_2\|^2=16$, $\|p_3\|^2=\frac{144}5$.
+
+On the center $b=x^2$ and chart $(x^2,3)$ let $A_f=x^{36}F\bigl((y-x^2)/x^3\bigr)$, where $F''(v)=132(v^2-1)^5$ and
+$F(0)=F'(0)=0$ (a polynomial of degree $12$), and let $K$ be the solution of the rank-$3$ restriction problem on $b$ with
+$K|_b=-x^{32}$ and $(\Yop K)|_b=(T\Yop K)|_b=(T^2\Yop K)|_b=0$. Put $U=A_f+K$; it is real analytic, $U_{12}=y^{12}$, $d=4$, and
+$\Hop U=\Hop A_f=x^{24}\bigl(F^{(4)}+o(1)\bigr)$ with $F^{(4)}=1320(v^2-1)^3(9v^2-1)$, so $h=24$. By
+\cref{prop:components}(ii), $(T^3\Yop K)|_b=-\frac{144}5\ff{32}7x^{25}(1+o(1))=-488560730112\,x^{25}(1+o(1))$, so by
+\cref{prop:components}(iii) on the chart $\Yop K=x^{34}(Q+o(1))$ with $Q=-\frac{144}5\ff{32}7\,v^3/3!$; thus $\omega=34$. For $r=2$ the two exponents in
+\cref{lem:transport} are $\mu_2=24+9-5=28$ and $\omega-2p=34-6=28$. At the finer centers $b_a=x^2+ax^3$, $a=\pm1$ (triple zeros of
+$F^{(4)}$), the lemma predicts that the coefficient of $x^{28}$ in $Z_{2,b_a}(K_{b_a})$ is
+\[
+c_2F'(a)+Q''(a)=16\ff{33}5\Bigl(-\frac{1024a}{21}\Bigr)-\frac{144}5\ff{32}7a=-\frac{3575465631744}{7}\,a ,
+\]
+using $F'(\pm1)=\int_0^{\pm1}132(s^2-1)^5ds=\mp\frac{1024}{21}$. To check this directly, write
+$\phi_i(\xi)=\sum_qu_{i,q}\xi^q$; an equation of differential order $s$ with numerical coefficients $m_i$, evaluated on
+$y=x^2+ax^3$, gives at the power $x^{N-s}$
+\[
+\sum_im_i\sum_{q\le N}u_{i,q}\ff qs\,[x^{N-q}]\bigl(1+c_ix+c_iax^2\bigr)^{q-s}=[x^{N-s}](\text{datum}),
+\]
+which is solved for $N=7,8,\dots,34$. On $b$ (with $a=0$) the four equations are those of $K$ above; this yields
+$u_{i,32}=-p_3(c_i)$ and all $u_{i,q}=0$ for $q<32$, and confirms the value of $(T^3\Yop K)|_b$. On $b_a$, by \eqref{eq:Z} the
+functional $Z_{2,b_a}(K_{b_a})$ is the value of $T^2\Yop$ on the solution of the rank-$2$ problem with input data
+$U|_{b_a}=F(a)x^{36}+K|_{b_a}$ and $(TU)|_{b_a}=F'(a)x^{33}+(TK)|_{b_a}$ and zero output data. The computation gives
+
+\begin{center}
+\begin{tabular}{c|ccc}
+$a$ & coefficient of $x^{26}$ & of $x^{27}$ & of $x^{28}$ in $Z_{2,b_a}$\\\hline
+$-1$ & $0$ & $0$ & $\phantom{-}3575465631744/7$\\
+$+1$ & $0$ & $0$ & $-3575465631744/7$
+\end{tabular}
+\end{center}
+in agreement with the prediction. The vanishing of the lower coefficients is not obvious from the data: for instance
+$(TK)|_{b_a}$ already contains the term $-522\,x^{32}$; the cancellations are those guaranteed by \cref{lem:transport}. This
+example tests a tie in which the two contributions of \cref{lem:transport} have a nonzero sum. When the sum vanishes, the
+alternatives of \cref{cor:rank}(b) and the Cases (T), (K), (R) in the proof of \cref{thm:signed} take over
+(\cref{rem:ties}).
+
+\subsection{Reduction of the index to polynomials}
+
+The following complement shows that $\ind_0\B U$ is determined by a Taylor polynomial of $U$; it is not used in the proofs.
+
+\begin{proposition}
+Let $F$ be real analytic (complex-valued) near $0$ with an isolated zero at $0$. There are $c,a>0$ such that
+$|F(x,y)|\ge c\rho^a$ for $\rho=(x^2+y^2)^{1/2}$ small \textup{(}a \L{}ojasiewicz inequality \cite{Lojasiewicz1959}\textup{)}. Consequently, if $U_{\le k}=\sum_{j\le k}U_j$ denotes the Taylor polynomial of $U$ of degree
+$k$, then for all large $k$ the field $\B U_{\le k}$ has an isolated zero at $0$ and $\ind_0\B U_{\le k}=\ind_0\B U$.
+\end{proposition}
+\begin{proof}
+Put $S=|F|^2=(\Re F)^2+(\Im F)^2$, real analytic and real, positive off $0$. On each circle $|z|=\rho$ the minimum of $S$ is attained
+at a point where the angular derivative $\Lambda=xS_y-yS_x$ vanishes. If $\Lambda\equiv0$, $S$ is constant on circles, and
+$S(\rho,0)$ is a real analytic function of $\rho$ which is positive for $\rho>0$; its lowest-order term $c_0\rho^v$ has $c_0>0$,
+so $\min_{|z|=\rho}S=S(\rho,0)\ge\frac{c_0}2\rho^v$ for small $\rho>0$. Otherwise, by \cref{lem:zeroset}, near $0$ the zero set of
+$\Lambda$ minus the origin consists of finitely many arcs $x\mapsto\mathcal O(x,\eta(x))$; along each, $\rho$ is increasing and
+$\rho=x(1+o(1))$, so each small circle meets each arc, and $S$ restricted to an arc is a positive convergent Puiseux series in
+$x$, hence $\ge c'x^{v'}\ge c''\rho^{v'}$ for small $x$. Taking the largest exponent and the smallest constant over the finitely
+many arcs bounds $\min_{|z|=\rho}S$ from below in the same way. In both cases there are $c,a>0$ with
+$\min_{|z|=\rho}S\ge c^2\rho^{2a}$ for small $\rho$, i.e.\ $|F|\ge c\rho^a$.
+
+For the second statement apply this to $F=\B U$. Since $U-U_{\le k}$ vanishes to order $k+1$, $|\B (U-U_{\le k})|\le C\rho^{k+1-d}$, and for
+$k+1-d>a$ this is $<c\rho^a\le|\B U|$ on a punctured disc. By (W4) the windings of $\B U_{\le k}=\B U-\B (U-U_{\le k})$ and $\B U$ on small circles
+agree, and $\B U_{\le k}\ne0$ on the punctured disc.
+\end{proof}
+
+Thus Theorem A for real polynomials implies Theorem A for real analytic functions. For Theorem B such a reduction is not
+immediate, since $b(U_{\le k})$ may differ from $b(U)$; the proof above works directly with the real roots of the analytic $U$,
+keeping track of repeated branches throughout.

@@ -1,0 +1,990 @@
+%======================================================================
+\part*{Part II. The homogeneous part}
+\addcontentsline{toc}{part}{Part II. The homogeneous part}
+%======================================================================
+
+In this part we study the operator $\B$ on homogeneous polynomials, and in particular on the lowest-degree part
+$U_n$ of $U$ in \eqref{eq:effective}. The strategy is modelled on Loewner's theorem on winding numbers
+\cite{Loewner1948,AlbersTabachnikov2022} (see \cref{rem:loewner1948}): in the angular variable $\theta$ the operator $\B$
+becomes a linear differential operator of order $d$, which we split as $R^\theta_0+iC^\theta R^\theta_1$ with real
+operators $R^\theta_0,R^\theta_1$ and a positive function $C^\theta$; a Euclidean algorithm for differential operators
+then produces a chain of real operators linked by recurrences with positive coefficients, and a count of sign changes in
+the spirit of Sturm's theorem goes down the chain. When all $\beta_j$ vanish, the coefficients are constant and the
+Euclidean algorithm is the one for polynomials. For general $\beta_j$ the coefficients depend on $\theta$; the
+positivity of the coefficients then comes from Hankel determinants attached to a stable polynomial
+(\cref{sec:determinants}).
+
+Throughout this part $n\ge d$ is an integer and
+\[
+N=n-d+1 .
+\]
+
+%======================================================================
+\section{\texorpdfstring{The operator $\B$ in the affine coordinate}{The operator B in the affine coordinate}}\label{sec:operator}
+%======================================================================
+
+\subsection{Stable polynomials}\label{sec:stable}
+
+A polynomial $s\in\C[t]$ of degree $d\ge1$ is called \emph{stable} if all its zeros lie strictly below the real axis.
+Conventions differ in the literature: often a polynomial is called stable if it has no zeros in the open upper
+half-plane \cite{Wagner2011}, and in control theory if all its zeros lie in the open left half-plane (Hurwitz
+stability) \cite{Gantmacher1959,HoltzTyaglov2012}. Our condition also excludes real zeros; it is the one that corresponds
+to the operators $\B$ (\cref{sec:symbol}). For background on the location of zeros of polynomials we refer to
+\cite{Marden1966,RahmanSchmeisser2002}.
+
+Let the zeros of the stable polynomial $s$ be $a_j-ib_j$, $j=1,\dots,d$, with $a_j,b_j\in\R$ and $b_j>0$. For real $t$,
+\begin{equation}\label{eq:ImA'A}
+\Im\frac{s'(t)}{s(t)}=\sum_{j=1}^d\Im\frac1{t-a_j+ib_j}=-\sum_{j=1}^d\frac{b_j}{(t-a_j)^2+b_j^2}<0 .
+\end{equation}
+Consequently a continuous argument of $s(t)$, $t\in\R$, is strictly decreasing (its derivative is $\Im(s'/s)$). Each
+factor $t-a_j+ib_j$ lies in the upper half-plane and its argument decreases from $\pi$ (as $t\to-\infty$) to $0$ (as
+$t\to+\infty$); hence the argument of $s$ decreases by exactly $d\pi$ along the real line.
+
+Write $s=s_1+is_2$, where $s_1$ and $s_2$ are the real polynomials formed by the real and imaginary parts of the
+coefficients of $s$. Replacing $s$ by $e^{i\varphi}s$ with a suitable $\varphi\in\R$ we can achieve that the leading
+coefficient of $s$ is not real, that is, that $s_2$ has degree $d$. The following lemma is a form of the
+\emph{Hermite--Biehler theorem}, which characterizes the polynomials with all zeros in a half-plane through the
+interlacing of the zeros of their real and imaginary parts \cite{RahmanSchmeisser2002,Levin1980,HoltzTyaglov2012}.
+
+\begin{lemma}[Hermite--Biehler]\label{lem:HB}
+Let $s=s_1+is_2$ be a stable polynomial of degree $d$ such that $s_2$ has degree $d$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the zeros of $s_2$ are real and simple; we denote them by $\rho_1,\dots,\rho_d$;
+\item there are $\omega_0\in\R$ and $\omega_1,\dots,\omega_d>0$ such that
+\begin{equation}\label{eq:pickform}
+\frac{s_1(t)}{s_2(t)}=\omega_0+\sum_{j=1}^d\frac{\omega_j}{\rho_j-t}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\phi(t)$ be a continuous argument of $s(t)$, $t\in\R$. It is strictly decreasing and its total decrease is
+$d\pi$. Its limits as $t\to+\infty$ and $t\to-\infty$ are $\arg c$ and $\arg c+d\pi$ (modulo $2\pi$), where $c$ is the
+leading coefficient of $s$; they are not in $\pi\Z$, because $c$ is not real. The zeros of $s_2=|s|\sin\phi$ are the
+points where $\phi$ lies in $\pi\Z$, and a strictly decreasing function running through an open interval of length
+$d\pi$ whose endpoints are not in $\pi\Z$ takes exactly $d$ values in $\pi\Z$, each once. So $s_2$ has exactly $d$ real
+zeros $\rho_j$, and since $\deg s_2=d$ these are all its zeros. At $\rho_j$ we have $s(\rho_j)=s_1(\rho_j)\ne0$ ($s$ has no
+real zeros), and by \eqref{eq:ImA'A}
+\[
+0>\Im\frac{s'}{s}(\rho_j)=\frac{s_1s_2'-s_2s_1'}{s_1^2+s_2^2}(\rho_j)=\frac{s_2'(\rho_j)}{s_1(\rho_j)} ,
+\]
+so the zeros are simple and the residue $s_1(\rho_j)/s_2'(\rho_j)$ of $s_1/s_2$ at $\rho_j$ is negative. Since
+$\deg s_1\le\deg s_2$, partial fractions give \eqref{eq:pickform} with $\omega_j=-s_1(\rho_j)/s_2'(\rho_j)>0$ and
+$\omega_0=[t^d]s_1/[t^d]s_2$, the quotient of the coefficients of $t^d$ in $s_1$ and $s_2$ (it vanishes if
+$\deg s_1<d$; for instance $s=i(t+i)$ gives $s_1/s_2=-1/t$ and $\omega_0=0$).
+\end{proof}
+
+In the situation of \cref{lem:HB} put
+\[
+h=\frac{s_1}{s_2}.
+\]
+By \eqref{eq:pickform}, $h'(t)=\sum_j\omega_j(\rho_j-t)^{-2}>0$ wherever $h(t)$ is finite, and
+$\Im h(t)=\sum_j\omega_j\Im t/|\rho_j-t|^2>0$ if $\Im t>0$. Thus $h$ maps the upper half-plane into itself: it is a real
+rational \emph{Pick function} (or Nevanlinna function) of degree $d$ \cite{Simon2019}. Between two consecutive poles $h$
+increases from $-\infty$ to $+\infty$, so the zeros of $s_1$ and $s_2$ interlace.
+
+For $1\le k\le d$ and real $t$ with $s_2(t)\ne0$ let $H_k(t)$ be the $k\times k$ real symmetric (Hankel) matrix
+\begin{equation}\label{eq:Hk}
+\bigl(H_k(t)\bigr)_{i,l}=\frac{h^{(i+l-1)}(t)}{(i+l-1)!}\qquad(1\le i,l\le k),
+\end{equation}
+and put $\tau_k(t)=\det H_k(t)$ and $\tau_0=1$.
+
+\begin{lemma}\label{lem:tau}
+Let $s$ be as in \cref{lem:HB}, and let $t\in\R$ with $s_2(t)\ne0$. For $1\le k\le d$ the matrix $H_k(t)$ is positive
+definite, and
+\begin{equation}\label{eq:tauformula}
+\tau_k(t)=\sum_{\substack{I\subseteq\{1,\dots,d\}\\|I|=k}}\frac{c_I}{\prod_{j\in I}(\rho_j-t)^{2k}},\qquad
+c_I=\prod_{j\in I}\omega_j\prod_{\substack{j<l\\j,l\in I}}(\rho_j-\rho_l)^2>0 .
+\end{equation}
+In particular $\tau_k(t)>0$.
+\end{lemma}
+\begin{proof}
+For $m\ge1$, \eqref{eq:pickform} gives $h^{(m)}(t)/m!=\sum_j\omega_j(\rho_j-t)^{-m-1}$. Hence $H_k(t)=VV^{\mathsf T}$,
+where $V$ is the $k\times d$ matrix with entries $V_{ij}=\sqrt{\omega_j}\,(\rho_j-t)^{-i}$. For a real vector $x\ne0$,
+$x^{\mathsf T}H_kx=\sum_j\omega_j(\rho_j-t)^{-2}\bigl(\sum_ix_i(\rho_j-t)^{-(i-1)}\bigr)^2$, and this is positive: otherwise
+the nonzero polynomial $\sum_ix_iX^{i-1}$ of degree $<k\le d$ would vanish at the $d$ distinct numbers $(\rho_j-t)^{-1}$.
+By the Cauchy--Binet formula \cite{HornJohnson2013}, $\tau_k=\sum_{|I|=k}\det(V_I)^2$, where $V_I$ consists of the columns of
+$V$ with indices in $I$. Taking the factor $\sqrt{\omega_j}(\rho_j-t)^{-1}$ out of the column $j$ of $V_I$ leaves a
+Vandermonde matrix in the numbers $x_j=(\rho_j-t)^{-1}$, $j\in I$, and $x_l-x_j=(\rho_j-\rho_l)(\rho_j-t)^{-1}(\rho_l-t)^{-1}$.
+Since each $j\in I$ occurs in $k-1$ pairs, $\det(V_I)^2=c_I\prod_{j\in I}(\rho_j-t)^{-2k}$.
+\end{proof}
+
+\begin{remark}[Hankel determinants and Pad\'e approximation]\label{rem:pade}
+The numbers $h^{(m)}(t)/m!$ are the Taylor coefficients of $h$ at $t$, so $H_k(t)$ is the Hankel matrix of the Taylor
+coefficients of $h(t+v)-h(t)$ in the variable $v$. Hankel determinants of Taylor coefficients govern Pad\'e approximation
+\cite{BakerGravesMorris1996,Gragg1972}: for instance, the diagonal Pad\'e approximant of order $k$ of $h$ at $t$ has degree
+exactly $k$ if and only if $\tau_k(t)\ne0$ \cite[Corollary~2]{KozlovskiSands2008}. Kozlovski and Sands \cite{KozlovskiSands2008}
+used these approximants to define higher order Schwarzian derivatives $S_k(h)$, where
+$S_1(h)=h'''/h'-\frac32(h''/h')^2$ is the classical Schwarzian derivative. They showed that
+$S_k(h)=(2k+1)!\,\tau_{k+1}/(h'\tau_k)$ wherever $h'\tau_k\ne0$ \cite[Lemma~3]{KozlovskiSands2008}, and that $S_k(h)>0$ for
+$1\le k<d$ if $h$ is a real rational Pick function of degree $d$ \cite[Lemma~8]{KozlovskiSands2008}, which gives another proof of
+the positivity in \cref{lem:tau}. They also related this positivity to monotone matrix functions, and hence to another
+theorem of Loewner \cite{Loewner1934,Simon2019}. Finally, the identity $H_k=VV^{\mathsf T}$ shows that $H_k(t)$ is the moment
+matrix of the positive measure $\sum_j\omega_j(\rho_j-t)^{-2}\delta_{(\rho_j-t)^{-1}}$, as in the theory of the Hamburger
+moment problem \cite{Akhiezer1965,KreinNaimark1981}.
+\end{remark}
+
+\subsection{\texorpdfstring{The symbol of $\B$}{The symbol of B}}\label{sec:symbol}
+
+Since $\dz+\beta\dzb=\frac12\bigl((1+\beta)\partial_x-i(1-\beta)\partial_y\bigr)$, we have $\B=b(\partial_x,\partial_y)$, where
+\[
+b(x,y)=\frac1{2^d}\prod_{j=1}^d\bigl((x-iy)+\beta_j(x+iy)\bigr)
+\]
+is a homogeneous polynomial of degree $d$ (the \emph{symbol} of $\B$). Put
+\begin{equation}\label{eq:A}
+s(t)=b(-t,1)=\frac{(-1)^d}{2^d}\prod_{j=1}^d\bigl((1+\beta_j)t+i(1-\beta_j)\bigr).
+\end{equation}
+Its zeros are $-i(1-\beta_j)/(1+\beta_j)$ ($1+\beta_j\ne0$ because $|\beta_j|<1$, so $s$ has degree exactly $d$). The
+M\"obius map $z\mapsto-i(1-z)/(1+z)$ maps the open unit disc onto the open lower half-plane \cite[Ch.~3]{Ahlfors1979}
+(directly: $\Re\frac{1-\beta}{1+\beta}=\frac{1-|\beta|^2}{|1+\beta|^2}>0$). Hence \emph{$s$ is a stable polynomial of degree
+$d$}. Conversely, every stable polynomial of degree $d$ is a nonzero constant multiple of the polynomial $s$ of some
+operator $\B$.
+
+\subsection{The affine formula}
+
+We write $D=d/dt$. For a polynomial $E(t)$ of degree $\le d$ with complex coefficients define the differential operator
+\begin{equation}\label{eq:LE}
+L_E=\sum_{j=0}^d(-1)^j\,\frac{\ff{n-d+j}{j}}{j!}\,E^{(j)}(t)\,D^{d-j}.
+\end{equation}
+It is linear in $E$, and since its numerical coefficients are real, $L_{E_1+iE_2}=L_{E_1}+iL_{E_2}$. Note that
+$\ff{n-d+j}j=\rf Nj=N(N+1)\cdots(N+j-1)$.
+
+\begin{lemma}[Affine formula]\label{lem:slope}
+Let $f$ be a smooth function on an open interval $I\subseteq\R$. At the points $(x,y)$ with $x\ne0$ and $y/x\in I$,
+\[
+\B\bigl[x^nf(y/x)\bigr]=x^{n-d}\,(L_sf)(y/x).
+\]
+\end{lemma}
+\begin{proof}
+Since $\partial_y[x^kG(y/x)]=x^{k-1}G'(y/x)$ and $\partial_x[x^kG(y/x)]=x^{k-1}(kG-tG')(y/x)$, each of
+$\partial_x,\partial_y$ maps a function $x^kG(y/x)$ to $x^{k-1}$ times a first-order differential expression in $G$
+evaluated at $t=y/x$. Hence $\B[x^nf(y/x)]=x^{n-d}(\mathcal Lf)(y/x)$ for a differential operator
+$\mathcal L=\sum_{k\le d}l_k(t)D^k$ with polynomial coefficients, independent of $f$. We show $\mathcal L=L_s$.
+
+For real $\lambda$ let $f_\lambda(t)=(t-\lambda)^n$, so that $x^nf_\lambda(y/x)=(y-\lambda x)^n$. A constant-coefficient
+operator $a\partial_x+c\partial_y$ maps $(y-\lambda x)^k$ to $(c-\lambda a)k(y-\lambda x)^{k-1}$; applying the $d$ factors of
+$\B=b(\partial_x,\partial_y)$ gives
+\[
+\B(y-\lambda x)^n=b(-\lambda,1)\frac{n!}{(n-d)!}(y-\lambda x)^{n-d},\quad\text{i.e.}\quad
+\mathcal Lf_\lambda(t)=s(\lambda)\frac{n!}{(n-d)!}(t-\lambda)^{n-d}.
+\]
+On the other hand $D^{d-j}f_\lambda=\frac{n!}{(n-d+j)!}(t-\lambda)^{n-d+j}$ and $\ff{n-d+j}j=\frac{(n-d+j)!}{(n-d)!}$, so
+\[
+L_sf_\lambda(t)=\frac{n!}{(n-d)!}(t-\lambda)^{n-d}\sum_{j=0}^d\frac{s^{(j)}(t)}{j!}(\lambda-t)^j
+=\frac{n!}{(n-d)!}(t-\lambda)^{n-d}s(\lambda)
+\]
+by Taylor's formula for the polynomial $s$ of degree $d$. Thus $\mathcal Lf_\lambda=L_sf_\lambda$ for all real $\lambda$. The
+polynomials $(t-\lambda)^n$ for $n+1$ distinct values of $\lambda$ span all polynomials of degree $\le n$ (their coefficient
+matrix is a Vandermonde matrix times nonzero binomial coefficients). So $(\mathcal L-L_s)p=0$ for every polynomial $p$ of
+degree $\le n$. Writing $\mathcal L-L_s=\sum_{k\le d}c_k(t)D^k$ and applying it to $p=(t-t_0)^k$ ($k\le d\le n$) at $t=t_0$
+gives $k!\,c_k(t_0)=0$. Hence $\mathcal L=L_s$.
+\end{proof}
+
+\subsection{The normalized operator}
+
+Since $s$ has no real zeros we may divide by it. For real $t$ put
+\begin{equation}\label{eq:Top}
+\Top=s^{-1}L_s=\sum_{j=0}^d(-1)^j\frac{\ff{n-d+j}j}{j!}\,\frac{s^{(j)}}{s}\,D^{d-j}
+=D^d-N\frac{s'}{s}D^{d-1}+\dots .
+\end{equation}
+Its coefficients are rational functions of $t$ without real poles, hence real analytic on $\R$, and $\Top$ does not
+change if $s$ is multiplied by a nonzero constant. Let $R_0=\Re\Top$ be the operator whose coefficients are the real parts
+of those of $\Top$, and $\Im\Top$ the operator of the imaginary parts. By \eqref{eq:ImA'A}
+\[
+C=-N\,\Im\frac{s'}{s}>0
+\]
+is the coefficient of $D^{d-1}$ in $\Im\Top$, so $R_1=C^{-1}\Im\Top$ is an operator with real coefficients and leading
+term $D^{d-1}$. Thus
+\begin{equation}\label{eq:PQ}
+\Top=R_0+iC R_1,\qquad R_0=D^d+\dots,\quad R_1=D^{d-1}+\dots,
+\end{equation}
+and for every real function $f$, $R_0f$ and $CR_1f$ are the real and imaginary parts of $\Top f$. By \cref{lem:slope},
+\[
+\B\bigl[x^nf(y/x)\bigr]=x^{n-d}s(y/x)\,\bigl(R_0f+iCR_1f\bigr)(y/x).
+\]
+
+%======================================================================
+\section{A ring of differential operators and the Euclidean algorithm}\label{sec:euclid}
+%======================================================================
+
+\subsection{Operators}
+
+In this section $I\subseteq\R$ is an open interval and $\mathcal F$ is the ring of real analytic (possibly
+complex-valued) functions on $I$. An \emph{operator} is an element $P=\sum_{j=0}^e p_jD^j$ of
+\[
+\mathcal F[D]=\Bigl\{\sum_{j=0}^ep_j(t)D^j:\ e\ge0,\ p_j\in\mathcal F\Bigr\};
+\]
+it acts on functions by $Pf=\sum_jp_jf^{(j)}$. We write $\coeff_lP$ for the coefficient of $D^l$ in $P$ ($\coeff_lP=0$ for
+$l<0$ and for $l>e$). The \emph{degree} of $P$ is the largest $l$ with $\coeff_lP\not\equiv0$, and $P$ is \emph{monic} of
+degree $e$ if $\coeff_eP=1$ and $\coeff_lP=0$ for $l>e$. A function $c$ also denotes the operator of multiplication by $c$.
+The product in $\mathcal F[D]$ is composition; by Leibniz' rule
+\begin{equation}\label{eq:leibniz}
+D^j\cdot c=\sum_{i=0}^j\binom ji c^{(j-i)}D^i ,
+\end{equation}
+so the product is associative but not commutative: $D\cdot c=cD+c'$, while $c\cdot D=cD$. The ring $\mathcal F[D]$ is a ring
+of linear differential operators; it is an example of the non-commutative polynomial rings introduced by Ore
+\cite{Ore1933}, in which division with remainder by a monic element is possible, as for ordinary polynomials
+\cite[Ch.~2]{vanderPutSinger2003}, \cite{BronsteinPetkovsek1996}. All statements below are pointwise identities between
+functions on $I$.
+
+\begin{lemma}[Division]\label{lem:division}
+Let $P_1,P_2$ be monic of degrees $e+1$ and $e$. The function $\alpha=\coeff_eP_1-\coeff_{e-1}P_2$ is the unique function
+such that
+\[
+X=(D+\alpha)P_2-P_1
+\]
+has degree $\le e-1$ \textup{(}$X=0$ if $e=0$\textup{)}. Thus $P_1=(D+\alpha)P_2-X$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:leibniz}, $D\cdot P_2=D^{e+1}+(\coeff_{e-1}P_2)D^e+\dots$ (the derivative of the leading coefficient $1$ is
+$0$). So $\coeff_{e+1}X=0$ and $\coeff_eX=\coeff_{e-1}P_2+\alpha-\coeff_eP_1$.
+\end{proof}
+
+\subsection{Euclidean chains}\label{sec:chains}
+
+Let $R_0,R_1\in\mathcal F[D]$ be monic of degrees $d$ and $d-1$ with real coefficients. By \cref{lem:division} there are a
+unique $\alpha_1$ and a unique $X_1$ of degree $\le d-2$ with $R_0=(D+\alpha_1)R_1-X_1$. If $r_1=\coeff_{d-2}X_1$ has no
+zero on $I$, then $R_2=X_1/r_1$ is monic of degree $d-2$ and
+\[
+R_0=(D+\alpha_1)R_1-r_1R_2 .
+\]
+Since $R_1$ and $R_2$ are monic of degrees $d-1$ and $d-2$, we can apply the same argument to them, and so on. If at each
+step the coefficient $r_j=\coeff_{d-j-1}X_j$ has no zero on $I$, we obtain monic operators $R_0,R_1,\dots,R_d$ with
+$\deg R_j=d-j$, real functions $\alpha_1,\dots,\alpha_d$ and nowhere vanishing real functions $r_1,\dots,r_{d-1}$ with
+\begin{equation}\label{eq:chainrec}
+R_{j-1}=(D+\alpha_j)R_j-r_jR_{j+1}\quad(1\le j\le d-1),\qquad R_d=1,\qquad R_{d-1}=D+\alpha_d
+\end{equation}
+($R_d$ is monic of degree $0$, and dividing $R_{d-1}$ by $R_d=1$ leaves the remainder $0$). We call $R_0,\dots,R_d$ the
+\emph{euclidean chain} produced by $R_0$ and $R_1$; when the process runs to the end as above we say that $R_0$ and $R_1$
+produce a \emph{complete chain}, and we call $r_j$ the \emph{$j$-th remainder}. All functions obtained are real analytic
+and real, being obtained from the coefficients of $R_0,R_1$ by additions, multiplications, derivatives and divisions by
+the nowhere vanishing $r_i$. This is the analogue in $\mathcal F[D]$ of the Euclidean algorithm for polynomials; for real
+polynomials, a remainder sequence of this form with positive $r_j$ is a Sturm sequence
+\cite{BasuPollackRoy2006,Gantmacher1959}, and the recurrence \eqref{eq:chainrec} is the three-term recurrence behind the
+Jacobi continued fraction (J-fraction) expansion of $R_1/R_0$ \cite{Wall1948,Chihara1978}.
+
+\subsection{Determinants}
+
+The following determinants decide whether each remainder has the largest possible degree.
+
+\begin{definition}\label{def:Theta}
+Let $P_1,P_2$ be operators of degree $\le e$ and $1\le k\le e$. Let $E_{k,e}(P)$ be the column vector
+\[
+E_{k,e}(P)=\bigl(\coeff_{e+k-1}P,\ \coeff_{e+k-2}P,\ \dots,\ \coeff_{e-k}P\bigr)^{\mathsf T}
+\]
+of length $2k$, and let $\Delta_{k,e}(P_1,P_2)$ be the determinant of the $2k\times2k$ matrix
+\[
+\Bigl(E_{k,e}(D^{k-1}P_1)\ \big|\ \cdots\ \big|\ E_{k,e}(P_1)\ \big|\ E_{k,e}(D^{k-1}P_2)\ \big|\ \cdots\ \big|\ E_{k,e}(P_2)\Bigr).
+\]
+Put $\Delta_{0,e}(P_1,P_2)=1$. When $e=d$ we simply write $\Delta_k(P_1,P_2)=\Delta_{k,d}(P_1,P_2)$.
+\end{definition}
+
+These are functions on $I$. Determinants of this type are the analogues, for differential operators, of the
+subresultants of two polynomials \cite{Collins1967,BrownTraub1971}; subresultants of differential operators and of Ore
+polynomials are studied in \cite{Chardin1991,Li1998}. \Cref{lem:Thetarec} below is the analogue of the classical relation
+between the subresultants of consecutive terms of a polynomial remainder sequence \cite{BrownTraub1971}.
+
+\begin{lemma}[Changing the pair]\label{lem:changepair}
+Let $P_1,P_2$ have degree $\le e$, let $M=(M_{kl})_{k,l=1,2}$ be a $2\times2$ matrix of functions, and put
+$\tilde P_1=M_{11}P_1+M_{12}P_2$ and $\tilde P_2=M_{21}P_1+M_{22}P_2$. Then
+$\Delta_{k,e}(\tilde P_1,\tilde P_2)=(\det M)^k\,\Delta_{k,e}(P_1,P_2)$.
+\end{lemma}
+\begin{proof}
+Reorder the columns of both determinants in the same way, namely as
+\[
+D^{k-1}P_1,\ D^{k-1}P_2,\ D^{k-2}P_1,\ D^{k-2}P_2,\ \dots,\ P_1,\ P_2
+\]
+(and the same with tildes); this does not change the ratio of the two determinants. By \eqref{eq:leibniz},
+$D^j\tilde P_1=M_{11}D^jP_1+M_{12}D^jP_2+(\text{combination of }D^iP_1,D^iP_2,\ i<j)$, and similarly for $\tilde P_2$. So
+the new columns are obtained from the old ones by multiplication with a block triangular matrix whose diagonal blocks all
+equal $M^{\mathsf T}$; its determinant is $(\det M)^k$.
+\end{proof}
+
+\begin{lemma}[One step of the algorithm]\label{lem:Thetarec}
+Let $P_1,P_2$ be monic of degrees $e+1\ge1$ and $e$, and let $\alpha,X$ be as in \cref{lem:division}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Delta_{1,e+1}(P_1,P_2)=1$, and if $e\ge1$, $\Delta_{2,e+1}(P_1,P_2)=-\coeff_{e-1}X$.
+\item Suppose $e\ge1$ and $r=\coeff_{e-1}X$ has no zero on $I$, and put $P_3=X/r$ \textup{(}monic of degree
+$e-1$\textup{)}. Then for $2\le k\le e+1$
+\[
+\Delta_{k,e+1}(P_1,P_2)=(-r)^{k-1}\,\Delta_{k-1,e}(P_2,P_3).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The determinant $\Delta_{1,e+1}(P_1,P_2)$ is formed by the columns of $P_1$ and $P_2$ in the rows $\coeff_{e+1}$
+and $\coeff_e$, so it equals $\det\begin{psmallmatrix}1&0\\ *&1\end{psmallmatrix}=1$. For $\Delta_{2,e+1}$ the columns are $DP_1,P_1,DP_2,P_2$ in the rows
+$\coeff_{e+2},\dots,\coeff_{e-1}$. Only the column $DP_1$ has a nonzero entry (namely $1$) in the first row; expanding along
+it leaves the columns $P_1,DP_2,P_2$ in the rows $\coeff_{e+1},\coeff_e,\coeff_{e-1}$. Subtracting the column $DP_2$ and
+$\alpha$ times the column $P_2$ from the column $P_1$ replaces it by the column of $-X$, which is $(0,0,-\coeff_{e-1}X)^{\mathsf T}$;
+the columns $DP_2$ and $P_2$ are $(1,*,*)^{\mathsf T}$ and $(0,1,*)^{\mathsf T}$. The determinant is $-\coeff_{e-1}X$.
+
+(ii) The column of $D^{k-1}P_1$ is the only column with a nonzero entry in the first row $\coeff_{e+k}$ (its entry is
+$1$; every other column comes from an operator of degree $\le e+k-1$). Expanding along that row leaves the columns
+$D^jP_1$ ($j\le k-2$) and $D^jP_2$ ($j\le k-1$) in the rows $\coeff_{e+k-1},\dots,\coeff_{e+1-k}$. For $j\le k-2$,
+\[
+D^jP_1=D^{j+1}P_2+\sum_{i\le j}\binom ji\alpha^{(j-i)}D^iP_2-D^j(rP_3)
+\]
+by \eqref{eq:leibniz}, and all the columns $D^{j+1}P_2,\dots,P_2$ are present ($j+1\le k-1$). Subtracting them, the column
+$D^jP_1$ is replaced by the column of $-D^j(rP_3)$, which has degree $\le e+j-1\le e+k-3$. Now only the column $D^{k-1}P_2$
+has a nonzero entry (equal to $1$) in the row $\coeff_{e+k-1}$; it is the $k$-th column, so expanding gives the sign
+$(-1)^{k+1}$. The remaining columns are $-D^{j}(rP_3)$ ($j=k-2,\dots,0$) followed by $D^jP_2$ ($j=k-2,\dots,0$), in the
+rows $\coeff_{e+k-2},\dots,\coeff_{e+1-k}$. Exchanging the two blocks of $k-1$ columns gives the sign $(-1)^{(k-1)^2}$, and
+$(-1)^{k+1+(k-1)^2}=1$. Finally, by \eqref{eq:leibniz}, $-D^j(rP_3)=\sum_{i\le j}\binom ji(-r^{(j-i)})D^iP_3$; the passage from
+the columns $D^jP_3$ to the columns $-D^j(rP_3)$ is triangular with diagonal entries $-r$, which multiplies the determinant
+by $(-r)^{k-1}$. What remains is the determinant of the columns $D^{k-2}P_2,\dots,P_2,D^{k-2}P_3,\dots,P_3$ in the rows
+$\coeff_{e+(k-1)-1},\dots,\coeff_{e-(k-1)}$, which is $\Delta_{k-1,e}(P_2,P_3)$.
+\end{proof}
+
+\begin{proposition}[Complete chains]\label{prop:chain}
+Let $R_0,R_1\in\mathcal F[D]$ be monic of degrees $d$ and $d-1$ with real coefficients, and suppose that
+$\Delta_k(R_0,R_1)$ has no zero on $I$ for $k=1,\dots,d$. Then $R_0$ and $R_1$ produce a complete chain
+\eqref{eq:chainrec}, and
+\begin{gather}
+\Delta_k(R_0,R_1)=\prod_{i=1}^{k-1}(-r_i)^{k-i}\qquad(1\le k\le d),\notag\\
+r_k=-\frac{\Delta_{k+1}(R_0,R_1)\,\Delta_{k-1}(R_0,R_1)}{\Delta_k(R_0,R_1)^2}\qquad(1\le k\le d-1).\label{eq:rk}
+\end{gather}
+In particular, all remainders $r_k$ are positive on $I$ if and only if $(-1)^{k(k-1)/2}\Delta_k(R_0,R_1)>0$ on $I$ for
+$1\le k\le d$.
+\end{proposition}
+\begin{proof}
+Run the algorithm of \cref{sec:chains}. Applying \cref{lem:Thetarec}(ii) repeatedly (with $e=d-1,d-2,\dots$) gives, as
+long as $r_1,\dots,r_{j-1}$ have no zeros,
+\[
+\Delta_{j+1}(R_0,R_1)=\prod_{i=1}^{j-1}(-r_i)^{j+1-i}\;\Delta_{2,d-j+1}(R_{j-1},R_j)
+=\prod_{i=1}^{j-1}(-r_i)^{j+1-i}\cdot(-r_j),
+\]
+using \cref{lem:Thetarec}(i) for the last factor. Since $\Delta_{j+1}$ has no zero, neither has $r_j$, and the
+induction continues up to $j=d-1$. The product formula for $\Delta_k$ was just shown (for $k=1$ it is
+\cref{lem:Thetarec}(i)), and dividing the formulas for $\Delta_{k+1}\Delta_{k-1}$ and $\Delta_k^2$ gives the formula for
+$r_k$. Finally $\prod_{i=1}^{k-1}(-1)^{k-i}=(-1)^{k(k-1)/2}$; so if all $r_i>0$ then $(-1)^{k(k-1)/2}\Delta_k>0$, and
+conversely the formula for $r_k$ and $(-1)^{1+k(k+1)/2+(k-1)(k-2)/2}=1$ give $r_k>0$.
+\end{proof}
+
+%======================================================================
+\section{Evaluation of the determinants and positivity}\label{sec:determinants}
+%======================================================================
+
+We return to the operators $R_0,R_1$ of \eqref{eq:PQ}. Throughout this section
+\[
+n\ge2d-1,\qquad\text{i.e.}\qquad N=n-d+1\ge d .
+\]
+
+\subsection{\texorpdfstring{The determinants of a pair $L_{E_1},L_{E_2}$}{The determinants of a pair L(E1), L(E2)}}
+
+For a polynomial $E$ of degree $\le d$ put $\hat E_\ell=E^{(\ell)}/\ell!$ (a function of $t$), with $\hat E_\ell=0$ for
+$\ell<0$ and $\ell>d$.
+
+\begin{lemma}\label{lem:DqLE}
+For $q\ge0$ and every integer $\ell$, $\coeff_{d+q-\ell}(D^q\cdot L_E)=(-1)^\ell\ff{n-d+\ell-q}{\ell}\,\hat E_\ell$
+\textup{(}which is $0$ for $\ell<0$\textup{)}.
+\end{lemma}
+\begin{proof}
+For $q=0$ this is the definition \eqref{eq:LE}. If it holds for $q$: since $D\cdot(cD^j)=cD^{j+1}+c'D^j$, the coefficient of
+$D^{d+q+1-\ell}$ in $D\cdot(D^qL_E)$ is the coefficient of $D^{d+q-\ell}$ in $D^qL_E$ plus the derivative of the coefficient of
+$D^{d+q-(\ell-1)}$ in $D^qL_E$, that is, with $u=n-d+\ell-q$,
+\[
+(-1)^{\ell-1}\ff{u-1}{\ell-1}\hat E_{\ell-1}'+(-1)^\ell\ff u\ell\hat E_\ell
+=(-1)^\ell\hat E_\ell\bigl(\ff u\ell-\ell\,\ff{u-1}{\ell-1}\bigr)=(-1)^\ell\ff{u-1}{\ell}\hat E_\ell ,
+\]
+because $\hat E_{\ell-1}'=\ell\hat E_\ell$ and $\ff u\ell-\ell\ff{u-1}{\ell-1}=\ff{u-1}{\ell-1}\bigl(u-\ell\bigr)=\ff{u-1}\ell$.
+\end{proof}
+
+For $k\ge1$ and a polynomial $E$ of degree $\le d$ let $\mathsf S_k(E)$ be the $2k\times k$ matrix with entries
+\[
+\bigl(\mathsf S_k(E)\bigr)_{i,l}=\hat E_{i-l}\qquad(1\le i\le2k,\ 1\le l\le k);
+\]
+since $E(t+v)=\sum_\ell\hat E_\ell(t)v^\ell$, its $l$-th column is the vector of coefficients of $v^0,\dots,v^{2k-1}$ in
+$v^{l-1}E(t+v)$.
+
+\begin{proposition}\label{prop:ThetaLL}
+For $1\le k\le d$ and polynomials $E_1,E_2$ of degree $\le d$, at every point $t$,
+\begin{gather*}
+\Delta_k(L_{E_1},L_{E_2})=(-1)^k\,\Omega_k(N)\,\det\bigl(\mathsf S_k(E_1)\ \big|\ \mathsf S_k(E_2)\bigr),\qquad\text{where}\\
+\Omega_k(N)=\frac{\prod_{j=0}^{2k-1}(N-k+j)!}{\prod_{r=0}^{k-1}\bigl((N-k+r)!\bigr)^2}
+=N^k\prod_{j=1}^{k-1}(N^2-j^2)^{k-j}.
+\end{gather*}
+\end{proposition}
+\begin{proof}
+In each block number the columns by $l=1,\dots,k$, column $l$ being $E_{k,d}(D^{q}L_E)$ with $q=k-l$, and number the rows
+by $i=1,\dots,2k$, row $i$ being $\coeff_{d+k-i}$. Then $d+k-i=d+q-\ell$ with $\ell=i-l$, so by \cref{lem:DqLE} the entry is
+\[
+(-1)^{i-l}\ff{N-1+i-k}{i-l}\,\hat E_{i-l}=\Bigl[(-1)^i(N-k+i-1)!\Bigr]\cdot\Bigl[\frac{(-1)^l}{(N-k+l-1)!}\Bigr]\cdot\hat E_{i-l},
+\]
+using $\ff{N-1+i-k}{i-l}=(N-k+i-1)!/(N-k+l-1)!$ for $i\ge l$ (for $i<l$ both sides vanish since $\hat E_{i-l}=0$; all
+factorials are defined because $N\ge d\ge k$). Taking the first bracket out of each row and the second out of each
+column of both blocks multiplies the determinant by
+$\prod_{i}(-1)^i(N-k+i-1)!\cdot\prod_l\bigl((N-k+l-1)!\bigr)^{-2}$, and $\prod_{i=1}^{2k}(-1)^i=(-1)^{k(2k+1)}=(-1)^k$. The
+remaining matrix is $\bigl(\mathsf S_k(E_1)\,|\,\mathsf S_k(E_2)\bigr)$.
+
+For the product formula: $\prod_{j=0}^{2k-1}(N-k+j)!=\prod_{r=0}^{k-1}(N-k+r)!\cdot\prod_{r=0}^{k-1}(N+r)!$, so
+$\Omega_k(N)=\prod_{r=0}^{k-1}\frac{(N+r)!}{(N-k+r)!}=\prod_{r=0}^{k-1}\prod_{i=1}^k(N-k+r+i)$. Writing $N-k+r+i=N+m$, the value
+$m$ ranges over $-(k-1),\dots,k-1$ and is attained $k-|m|$ times. Hence $\Omega_k(N)=N^k\prod_{j=1}^{k-1}\bigl((N+j)(N-j)\bigr)^{k-j}$.
+\end{proof}
+
+\begin{lemma}[From Taylor to Hankel determinants]\label{lem:hankel}
+Let $s_1,s_2$ be real polynomials of degree $\le d$ and $t$ a real number with $s_2(t)\ne0$; put $h=s_1/s_2$ and let
+$\tau_k(t)$ be the determinant of the matrix \eqref{eq:Hk}. Then
+\[
+\det\bigl(\mathsf S_k(s_2)\ \big|\ \mathsf S_k(s_1)\bigr)=(-1)^{k(k-1)/2}\,s_2(t)^{2k}\,\tau_k(t).
+\]
+\end{lemma}
+\begin{proof}
+Let $1/s_2(t+v)=\sum_{m\ge0}y_mv^m$ near $v=0$, with $y_0=1/s_2(t)$. Multiplying a polynomial in $v$ by this series and
+keeping the terms up to $v^{2k-1}$ maps a coefficient (column) vector $(a_0,\dots,a_{2k-1})^{\mathsf T}$ to
+$(\sum_{m\le i}y_ma_{i-m})_i$, i.e.\ multiplies it on the left by a lower triangular matrix $Y$ with diagonal entries $y_0$.
+Doing this to all $2k$ columns multiplies the determinant by $y_0^{2k}=s_2(t)^{-2k}$. The columns of the first block
+become the coefficient vectors of $v^{l-1}$, i.e.\ the first $k$ unit vectors, and those of the second block become the
+coefficients of $v^{l-1}h(t+v)=\sum_m\frac{h^{(m)}(t)}{m!}v^{m+l-1}$. The first block is $\bigl(\begin{smallmatrix}I_k\\0\end{smallmatrix}\bigr)$, so the
+determinant equals that of the $k\times k$ matrix formed by the second block in the rows $v^k,\dots,v^{2k-1}$, whose entry
+in the row $v^{k+i-1}$ and the column $l$ is $h^{(k+i-l)}(t)/(k+i-l)!$. Reversing the order of its columns ($l\mapsto k+1-l$)
+gives the matrix $H_k(t)$ and the sign $(-1)^{k(k-1)/2}$.
+\end{proof}
+
+\subsection{The determinant identity}
+
+\begin{proposition}\label{prop:ThetaPQ}
+Fix a real point $t$, and replace $s$ by $e^{i\varphi}s$ with $\varphi\in\R$ chosen so that both the leading coefficient
+of $s$ and the number $s(t)$ have nonzero imaginary parts \textup{(}this excludes finitely many $\varphi$ modulo $2\pi$,
+and it changes neither $\Top$ nor $R_0,R_1,C$\textup{)}. Write $s=s_1+is_2$ and $h=s_1/s_2$ as in \cref{sec:stable}; thus
+$\deg s_2=d$ and $s_2(t)\ne0$. Then for $1\le k\le d$, at the point $t$,
+\[
+\Delta_k(R_0,R_1)=(-1)^{k(k-1)/2}\,K_k\,\frac{\tau_k}{(h')^k},\qquad K_k=\frac{\Omega_k(N)}{N^k}=\prod_{j=1}^{k-1}(N^2-j^2)^{k-j}.
+\]
+\end{proposition}
+\begin{proof}
+On the real line $L_{s_1}+iL_{s_2}=L_s=s\Top=(s_1+is_2)(R_0+iCR_1)$, and comparing operators with real coefficients,
+\[
+L_{s_2}=s_2R_0+Cs_1R_1,\qquad L_{s_1}=s_1R_0-Cs_2R_1 .
+\]
+By \cref{lem:changepair} with $\det M=-Cs_2^2-Cs_1^2=-C|s|^2$, $\Delta_k(L_{s_2},L_{s_1})=(-C|s|^2)^k\Delta_k(R_0,R_1)$. By
+\cref{prop:ThetaLL,lem:hankel}, $\Delta_k(L_{s_2},L_{s_1})=(-1)^k\Omega_k(N)(-1)^{k(k-1)/2}s_2^{2k}\tau_k$. Hence
+$\Delta_k(R_0,R_1)=(-1)^{k(k-1)/2}\Omega_k(N)\bigl(s_2^2/(C|s|^2)\bigr)^k\tau_k$. Finally
+\[
+C|s|^2=-N\,\Im\bigl(s'\bar s\bigr)=N\bigl(s_1's_2-s_1s_2'\bigr)=N\,s_2^2\,h' ,
+\]
+so $s_2^2/(C|s|^2)=1/(Nh')$.
+\end{proof}
+
+\subsection{Positivity}
+
+\begin{theorem}[Complete chain in the affine coordinate]\label{thm:slopechain}
+Assume $n\ge2d-1$. The operators $R_0,R_1$ of \eqref{eq:PQ} produce a complete chain \eqref{eq:chainrec} on $I=\R$, and
+its remainders are, at every real $t$,
+\[
+r_k=(N^2-k^2)\,\frac{\tau_{k+1}\tau_{k-1}}{\tau_k^2}>0\qquad(1\le k\le d-1),
+\]
+with $\tau_k$ formed with a phase chosen at $t$ as in \cref{prop:ThetaPQ}.
+\end{theorem}
+\begin{proof}
+At each real $t$, \cref{prop:ThetaPQ,lem:tau}, $h'(t)>0$ (\cref{sec:stable}) and $K_k>0$ (as $N\ge d\ge k$) show that
+$\Delta_k(R_0,R_1)(t)\ne0$ with sign $(-1)^{k(k-1)/2}$ for $1\le k\le d$. So \cref{prop:chain} applies. Insert the formula
+of \cref{prop:ThetaPQ} into \eqref{eq:rk}: the powers of $h'$ cancel because $(k+1)+(k-1)-2k=0$, the signs give
+$-(-1)^{[(k+1)k+(k-1)(k-2)-2k(k-1)]/2}=-(-1)^{1}=1$, and $K_{k+1}K_{k-1}/K_k^2=N^2-k^2$ (directly from the product formula).
+Since $k<d\le N$, $N^2-k^2>0$, and the $\tau$'s are positive.
+\end{proof}
+
+\begin{remark}\label{rem:schwarzian}
+(a) By \cref{rem:pade}, the remainders can be written with the higher Schwarzian derivatives of Kozlovski and Sands: with
+$S_0(h)=1$,
+\[
+r_k=\frac{N^2-k^2}{2k(2k+1)}\,\frac{S_k(h)}{S_{k-1}(h)}\qquad(1\le k\le d-1);
+\]
+in particular $r_1=\frac{(n-d)(n-d+2)}6\,S_1(h)$. The Schwarzian derivative is invariant under M\"obius transformations of
+$h$, which is why $r_k$ does not depend on the phase chosen in \cref{prop:ThetaPQ}.
+
+(b) For $d=1$ there are no remainders: $R_0=D+\alpha_1$ and $R_1=1$. For $\B=\dz^2$ one finds (in the angular form of
+\cref{sec:circle}) $R^\theta_0=D_\theta^2-n(n-2)$, $C^\theta=2(n-1)$ and $R^\theta_1=D_\theta$, so
+$R^\theta_0=D_\theta R^\theta_1-n(n-2)\cdot1$ and $r^\theta_1=n(n-2)>0$.
+\end{remark}
+
+%======================================================================
+\section{The chain on the circle}\label{sec:circle}
+%======================================================================
+
+\subsection{\texorpdfstring{The angular form of $\B$}{The angular form of B}}
+
+We write $D_\theta=d/d\theta$. For a smooth real $2\pi$-periodic function $g$ let $u_g$ be the function on
+$\R^2\setminus\{0\}$ given in polar coordinates by $u_g(\rho\cos\theta,\rho\sin\theta)=\rho^ng(\theta)$. If
+$g(\theta)=U_n(\cos\theta,\sin\theta)$ then $u_g=U_n$.
+
+\begin{lemma}\label{lem:atop}
+There are $2\pi$-periodic trigonometric polynomials $a_0,\dots,a_d$, independent of $g$, with
+\begin{gather*}
+(\B u_g)(\rho\cos\theta,\rho\sin\theta)=\rho^{n-d}\sum_{j=0}^da_j(\theta)g^{(j)}(\theta),\\
+a_d(\theta)=b(-\sin\theta,\cos\theta)=\Bigl(-\frac i2\Bigr)^de^{-id\theta}\prod_{j=1}^d\bigl(1-\beta_je^{2i\theta}\bigr).
+\end{gather*}
+The function $a_d$ never vanishes and $\wind(a_d|_{[0,2\pi]})=-d$.
+\end{lemma}
+\begin{proof}
+In polar coordinates $\partial_x=\cos\theta\,\partial_\rho-\frac{\sin\theta}{\rho}\partial_\theta$ and
+$\partial_y=\sin\theta\,\partial_\rho+\frac{\cos\theta}{\rho}\partial_\theta$ \cite[Exercise~7, p.~72]{BrownChurchill2009}. Hence each factor
+$\dz+\beta_j\dzb=\frac12\bigl((1+\beta_j)\partial_x-i(1-\beta_j)\partial_y\bigr)$ maps $\rho^kG(\theta)$ to $\rho^{k-1}$ times a
+first-order expression in $G$ whose coefficients are trigonometric polynomials independent of $G$. Applying the $d$
+factors of $\B$ to $\rho^ng(\theta)$ produces a finite sum of terms $\rho^{n-d}c(\theta)g^{(k)}(\theta)$; the only term with
+$k=d$ arises by taking the $\partial_\theta$-part of every factor, and equals
+$\prod_j\frac12\bigl((1+\beta_j)(-\sin\theta)-i(1-\beta_j)\cos\theta\bigr)g^{(d)}=b(-\sin\theta,\cos\theta)g^{(d)}$. Since
+$-\sin\theta-i\cos\theta=-ie^{-i\theta}$ and $-\beta\sin\theta+i\beta\cos\theta=i\beta e^{i\theta}$, each factor equals
+$-\frac i2(e^{-i\theta}-\beta_je^{i\theta})$, which gives the formula. Each number $1-\beta_je^{2i\theta}$ lies in the disc of
+radius $|\beta_j|<1$ about $1$, which misses $(-\infty,0]$, so it has winding number $0$ (W5); $e^{-id\theta}$ has winding
+number $-d$.
+\end{proof}
+
+Divide by $a_d$: the operator
+\[
+\Top^\theta=\sum_{j=0}^d\frac{a_j}{a_d}\,D_\theta^j
+\]
+is monic of degree $d$ with real analytic $2\pi$-periodic coefficients, and
+$(\B u_g)(\cos\theta,\sin\theta)=a_d(\theta)(\Top^\theta g)(\theta)$. As before let $R^\theta_0=\Re\Top^\theta$ and $\Im\Top^\theta$ be the
+operators of the real and imaginary parts of the coefficients.
+
+\subsection{Comparison with the affine coordinate}
+
+On $|\theta|<\pi/2$ put $t=\tan\theta$ and $q(\theta)=dt/d\theta=\cos^{-2}\theta$, so that $D=q^{-1}D_\theta$. Then
+$u_g=x^nf(y/x)$ with $f(\tan\theta)=\cos^{-n}\theta\,g(\theta)=q^{n/2}g(\theta)$, because
+$\rho^ng=(\rho\cos\theta)^n\cos^{-n}\theta\,g$. By \cref{lem:slope}, at $(\cos\theta,\sin\theta)$ we get
+$\B u_g=\cos^{n-d}\theta\,s(t)(\Top f)(t)$, and $a_d(\theta)=\cos^d\theta\,s(\tan\theta)$ by homogeneity of $b$. Therefore
+\begin{equation}\label{eq:gauge}
+\Top^\theta=q^{d-n/2}\,\Top\circ q^{n/2},\qquad\text{where }D=q^{-1}D_\theta,
+\end{equation}
+since $\cos^{n-2d}\theta=q^{d-n/2}$. More generally, for an operator $\mathcal O$ in $D$ which is monic of degree $e$, the
+operator
+\[
+\mathcal O^\theta=q^{e-n/2}\,\mathcal O\circ q^{n/2}
+\]
+is monic of degree $e$ in $D_\theta$: indeed $D^e=q^{-e}D_\theta^e+(\text{lower order})$ and
+$D_\theta^e\circ q^{n/2}=q^{n/2}D_\theta^e+(\text{lower order})$. Because $q$ is real and positive, \eqref{eq:gauge} gives
+\[
+R^\theta_0=(R_0)^\theta\quad\text{and}\quad \Im\Top^\theta=qC\cdot(R_1)^\theta,\qquad\text{so}\qquad
+\Top^\theta=R^\theta_0+iC^\theta R^\theta_1
+\]
+with $C^\theta=qC>0$ and $R^\theta_1=(R_1)^\theta$.
+In fact $C^\theta$ is given on the whole circle by
+\begin{equation}\label{eq:Ctheta}
+C^\theta(\theta)=-N\,\Im\frac{a_d'(\theta)}{a_d(\theta)}=N\sum_{j=1}^d\frac{1-|\beta_j|^2}{|1-\beta_je^{2i\theta}|^2}>0 :
+\end{equation}
+from $a_d=\cos^d\theta\,s(\tan\theta)$ we get $a_d'/a_d=-d\tan\theta+q\,(s'/s)(\tan\theta)$, so $\Im(a_d'/a_d)=q\,\Im(s'/s)$, which
+is $-C^\theta/N$; and $a_d'/a_d=-i\sum_j\frac{1+\beta_je^{2i\theta}}{1-\beta_je^{2i\theta}}$, whose imaginary part is
+$-\sum_j\Re\frac{1+\beta_je^{2i\theta}}{1-\beta_je^{2i\theta}}=-\sum_j\frac{1-|\beta_j|^2}{|1-\beta_je^{2i\theta}|^2}$.
+
+\begin{lemma}\label{lem:chaintransfer}
+Let $R_j$ be the chain of \cref{thm:slopechain} and $R^\theta_j=(R_j)^\theta=q^{d-j-n/2}R_j\circ q^{n/2}$. Then on
+$|\theta|<\pi/2$
+\[
+R^\theta_{j-1}=(D_\theta+\alpha^\theta_j)R^\theta_j-r^\theta_jR^\theta_{j+1},\qquad
+\alpha^\theta_j=\Bigl(\frac n2-(d-j)\Bigr)\frac{q'}{q}+q\,\alpha_j,\qquad r^\theta_j=q^2r_j>0 ,
+\]
+and $R^\theta_{d-1}=D_\theta+\alpha^\theta_d$ with $\alpha^\theta_d=\frac n2\frac{q'}q+q\alpha_d$. Explicitly, since $q'/q=2\tan\theta$,
+\[
+\alpha^\theta_j(\theta)=\bigl(n-2(d-j)\bigr)\tan\theta+\frac{\alpha_j(\tan\theta)}{\cos^2\theta},\qquad
+r^\theta_j(\theta)=\frac{r_j(\tan\theta)}{\cos^4\theta}.
+\]
+\end{lemma}
+\begin{proof}
+Let $e=d-j$. By definition $R_j\circ q^{n/2}=\lambda R^\theta_j$ with $\lambda=q^{n/2-e}$, and
+$R_{j+1}\circ q^{n/2}=q^{n/2-e+1}R^\theta_{j+1}$. Multiply the recurrence \eqref{eq:chainrec} on the right by $q^{n/2}$ and on
+the left by $q^{e+1-n/2}=q/\lambda$; the left side becomes $R^\theta_{j-1}$. The last term becomes
+$-q^{e+1-n/2}r_jq^{n/2-e+1}R^\theta_{j+1}=-q^2r_jR^\theta_{j+1}$. For the first term, with $D=q^{-1}D_\theta$,
+\[
+\frac q\lambda(D+\alpha_j)\circ\lambda R^\theta_j
+=\frac q\lambda\bigl(q^{-1}\lambda'+q^{-1}\lambda\,D_\theta+\alpha_j\lambda\bigr)R^\theta_j
+=\Bigl(D_\theta+\frac{\lambda'}{\lambda}+q\alpha_j\Bigr)R^\theta_j ,
+\]
+and $\lambda'/\lambda=(n/2-e)q'/q$. The last statement is the case $e=0$.
+\end{proof}
+
+\subsection{The global chain}
+
+\begin{theorem}[Angular chain]\label{thm:angularchain}
+Assume $n\ge2d-1$. The operators $R^\theta_0,R^\theta_1$ produce a complete chain $R^\theta_0,R^\theta_1,\dots,R^\theta_d$ of
+monic operators in $D_\theta$, $R^\theta_j$ of degree $d-j$, with real analytic $2\pi$-periodic real coefficients: there
+are real analytic $2\pi$-periodic real functions $\alpha^\theta_1,\dots,\alpha^\theta_d$ and $r^\theta_1,\dots,r^\theta_{d-1}>0$
+such that $R^\theta_d=1$, $R^\theta_{d-1}=D_\theta+\alpha^\theta_d$,
+\begin{equation}\label{eq:angularchain}
+R^\theta_{j-1}=(D_\theta+\alpha^\theta_j)R^\theta_j-r^\theta_jR^\theta_{j+1}\qquad(1\le j\le d-1),
+\end{equation}
+and, for every smooth real $2\pi$-periodic $g$,
+\[
+(\B u_g)(\cos\theta,\sin\theta)=a_d(\theta)\bigl(R^\theta_0g+iC^\theta R^\theta_1g\bigr)(\theta),
+\]
+with $C^\theta>0$ given by \eqref{eq:Ctheta}.
+\end{theorem}
+\begin{proof}
+The operators $R^\theta_0,R^\theta_1$ and the function $C^\theta$ are defined on the whole circle and do not depend on any
+choice of chart. On $|\theta|<\pi/2$, \cref{thm:slopechain,lem:chaintransfer} show that the Euclidean algorithm of
+\cref{sec:chains} applied to $R^\theta_0,R^\theta_1$ runs to the end with positive remainders. Now rotate: for $\psi\in\R$
+write $z=e^{i\psi}z'$. Then $\partial_{z'}=e^{i\psi}\dz$ and $\partial_{\bar z'}=e^{-i\psi}\dzb$, so
+\[
+\dz+\beta_j\dzb=e^{-i\psi}\bigl(\partial_{z'}+\beta_je^{2i\psi}\partial_{\bar z'}\bigr),
+\]
+and $\B$ is $e^{-id\psi}$ times an operator of the same type with parameters $\beta_je^{2i\psi}$, still of modulus $<1$. The
+angle in the new coordinates is $\theta-\psi$, so derivatives in $\theta$ are unchanged, and the operator
+$g\mapsto(\B u_g)(\cos\theta,\sin\theta)$ is multiplied by the constant $e^{-id\psi}$, which cancels in $\Top^\theta$.
+Applying the previous argument in the rotated coordinates shows that the Euclidean algorithm for $R^\theta_0,R^\theta_1$ runs
+with positive remainders on $|\theta-\psi|<\pi/2$. Each step of the algorithm is given by local formulas in the
+coefficients (\cref{lem:division}), so on overlaps the results coincide; four values of $\psi$ cover the circle. This
+defines the chain globally; its coefficients are real analytic and periodic.
+\end{proof}
+
+\begin{remark}[Constant coefficients and Loewner's theorem]\label{rem:loewner1948}
+Let $\B=\dz^d$. Since $\dz=\frac12e^{-i\theta}\bigl(\partial_\rho-\frac i\rho\partial_\theta\bigr)$, we have
+$\dz\bigl(\rho^ke^{-im\theta}G(\theta)\bigr)=-\frac i2\rho^{k-1}e^{-i(m+1)\theta}\bigl(G'+i(k-m)G\bigr)$, and hence
+\[
+\dz^d\bigl(\rho^ng(\theta)\bigr)=\rho^{n-d}\Bigl(-\frac i2\Bigr)^de^{-id\theta}\,p(D_\theta)g,\qquad p(X)=\prod_{l=0}^{d-1}\bigl(X+i(n-2l)\bigr).
+\]
+So $\Top^\theta=p(D_\theta)$ has constant coefficients, $R^\theta_0=p_0(D_\theta)$ and $C^\theta R^\theta_1=C^\theta p_1(D_\theta)$ with
+$p_0=\Re p$, $p_1=\Im p/C^\theta$ and $C^\theta=\sum_l(n-2l)=Nd$ (in agreement with \eqref{eq:Ctheta}), and the chain of
+\cref{thm:angularchain} is the Euclidean algorithm for the real polynomials $p_0$ and $p_1$. If $n\ge2d-1$, all roots
+$-i(n-2l)$ of $p$ lie in the open lower half-plane, and by the Hermite--Biehler theorem \cite{RahmanSchmeisser2002} the
+monic polynomials $p_0$ and $p_1$, of degrees $d$ and $d-1$, have real, simple and interlacing roots. This is the
+situation of Loewner's theorem on winding numbers \cite{Loewner1948}, \cite[Theorem~1]{AlbersTabachnikov2022}: for real
+monic polynomials $p_0,p_1$ of degrees $d$ and $d-1$ with real, simple and interlacing roots and a smooth $2\pi$-periodic real
+function $g$, the closed curve $p_0(D_\theta)g+ip_1(D_\theta)g$ winds non-negatively around every point not on it. Its proof is
+an induction on $d$ based on the division of $p_0$ by $p_1$. Applied to $g(\theta)=U(\cos\theta,\sin\theta)$ for a real homogeneous
+$U$ of degree $n\ge2d-1$, it gives $\ind_0\dz^dU\ge-d$ whenever $\dz^dU$ has an isolated zero. For general $\beta_j$ the
+operators have variable coefficients and Loewner's theorem does not apply; the argument of \cref{sec:displaced} below
+follows the same strategy for variable coefficients and, in addition, keeps track of the zeros of $g$.
+\end{remark}
+
+%======================================================================
+\section{Displaced winding numbers and the boundary estimate}\label{sec:displaced}
+%======================================================================
+
+\subsection{Definition and basic properties}
+
+Let $F$ be a real analytic $2\pi$-periodic complex-valued function of $\theta\in\R$, $F\not\equiv0$. It extends
+holomorphically to a strip $\{|\Im\theta|<\eps_0\}$ (\cref{sec:analytic}); by \S\ref{sec:winding}(a) it has only finitely
+many zeros in $\{0\le\Im\theta\le\eps_0/2,\ 0\le\Re\theta\le2\pi\}$, so there is $\eps_1\in(0,\eps_0/2]$ such that $F$ has no
+zero with $0<\Im\theta\le\eps_1$.
+
+\begin{definition}\label{def:displaced}
+The \emph{displaced winding number} $\Wd(F)$ is the winding number of $t\mapsto F(t+i\eps)$, $t\in[0,2\pi]$, for
+$0<\eps\le\eps_1$.
+\end{definition}
+
+By \cref{lem:periodicAP} (there are no zeros between two such lines) this does not depend on $\eps$.
+
+\begin{lemma}\label{lem:Wprops}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Wd(F_1F_2)=\Wd(F_1)+\Wd(F_2)$ and $\Wd(cF)=\Wd(F)$ for constants $c\ne0$.
+\item Let $\theta_0\in\R$ with $F(\theta_0)\ne0$, let $Z\subset(\theta_0,\theta_0+2\pi)$ be a finite set containing all real zeros
+of $F$ in that interval, and let $0<\delta<\eps'$ be such that the closed discs of radius $\delta$ about the points of $Z$ are disjoint and do not contain
+$\theta_0,\theta_0+2\pi$, and such that $F$ has no zero with $0<\Im\theta\le\eps'$. Let $\gamma_\delta$ be the path from
+$\theta_0$ to $\theta_0+2\pi$ along the real axis in which, for each $\vartheta\in Z$, the segment $[\vartheta-\delta,\vartheta+\delta]$ is
+replaced by the upper half circle $\{\vartheta+\delta e^{i\phi}:\ \phi\text{ from }\pi\text{ to }0\}$. Then $F\ne0$ on $\gamma_\delta$
+and $\Wd(F)$ is the winding number of $F$ along $\gamma_\delta$.
+\item If $F$ has no real zeros, $\Wd(F)=\wind(F|_{[0,2\pi]})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) follows from (W1), (W2). (ii) The points of $\gamma_\delta$ either have $0<\Im\theta\le\eps'$ or are real points not
+in $Z$; so $F\ne0$ on $\gamma_\delta$. The closed region between $\gamma_\delta$ and the segment
+$\{\Im\theta=\eps',\ \theta_0\le\Re\theta\le\theta_0+2\pi\}$ contains no zero of $F$ for the same reason. The argument
+principle for this region (the two vertical sides cancel by periodicity, as in \cref{lem:periodicAP}) shows that the
+winding number along $\gamma_\delta$ equals that along the line $\Im\theta=\eps'$, which is $\Wd(F)$ because there are no
+zeros with $0<\Im\theta\le\eps'$. (iii) is (ii) with $Z=\emptyset$.
+\end{proof}
+
+The condition $F(\theta_0)\ne0$ cannot be dropped: for $F=\sin\theta$, $\theta_0=0$ and $Z=\{\pi\}$ the path $\gamma_\delta$
+starts and ends at zeros of $F$. Since the real zeros of $F$ form a discrete periodic set, $\theta_0$ can always be chosen
+away from them, and then, for given $F$, $\theta_0$ and $Z$, the hypotheses of (ii) hold for all sufficiently small $\delta$
+(take $\eps'=\eps_1$).
+
+\subsection{The pair index and the local formula}
+
+In the rest of this section $u,v,w$ denote real analytic, real, $2\pi$-periodic functions on $\R$ which are not
+identically zero. Such a function has only finitely many zeros in a period, each of finite order. Recall from
+\cref{sec:jumps} the half-jump $\jump_a$ and the right sign; we also use $\ord_a$ (\cref{sec:statement}).
+
+\begin{definition}\label{def:pairindex}
+For $a\in\R$ put
+\[
+e_a(u,v)=\one_{\ord_au<\ord_av}\,\jump_a(uv)-\min(\ord_au,\ord_av),
+\]
+and define the \emph{pair index}
+\[
+\pW(u,v)=\frac12\sum_{a\in[0,2\pi)}e_a(u,v).
+\]
+\end{definition}
+
+If $v(a)\ne0$ then $\ord_av=0$ and $e_a(u,v)=0$, so only the finitely many zeros of $v$ contribute to the sum.
+
+\begin{lemma}[Local formula]\label{lem:localformula}
+$\Wd(u+iv)=\pW(u,v)$.
+\end{lemma}
+\begin{proof}
+Let $\Phi=u+iv$. If $v$ has no real zeros, $\Phi$ stays in an open half-plane, so $\Wd(\Phi)=0$ by \cref{lem:Wprops}(iii)
+and (W5), and $\pW(u,v)=0$. Otherwise choose $\theta_0$ with $v(\theta_0)\ne0$, let $a_1<\dots<a_K$ be the zeros of $v$ in
+$(\theta_0,\theta_0+2\pi)$ (the real zeros of $\Phi$ are among them) and use the path $\gamma_\delta$ of \cref{lem:Wprops}(ii)
+with $Z=\{a_1,\dots,a_K\}$ and small $\delta$.
+
+For real $\theta$ with $v(\theta)\ne0$ let $\mathsf A(\theta)$ be the argument of $\Phi(\theta)$ taken in $(0,\pi)$ if
+$v(\theta)>0$ and in $(-\pi,0)$ if $v(\theta)<0$. On each real segment of $\gamma_\delta$, $v\ne0$, so $\Phi$ stays in one open
+half-plane and the increment of its argument is the difference of the values of $\mathsf A$ at the endpoints. Along the
+$i$-th half circle the increment is $\mathsf A(a_i+\delta)-\mathsf A(a_i-\delta)+2\pi m_i(\delta)$ for some integer
+$m_i(\delta)$. Adding up along $\gamma_\delta$, the values of $\mathsf A$ telescope ($\mathsf A$ is periodic), so
+$\Wd(\Phi)=\sum_im_i(\delta)$. We compute $m_i$ for small $\delta$; drop the index $i$ and write $a=a_i$.
+
+Near $a$ write $u=(\theta-a)^k(u_0+O(\theta-a))$ and $v=(\theta-a)^l(v_0+O(\theta-a))$ with $k=\ord_au\ge0$, $l=\ord_av\ge1$
+and real $u_0,v_0\ne0$, and let $\mu=\min(k,l)$. Then $\Phi=(\theta-a)^\mu\Psi$ with $\Psi$ holomorphic near $a$ and
+$\Psi(a)\ne0$. Along the half circle the argument of $(\theta-a)^\mu$ increases by $-\mu\pi$ and that of $\Psi$ by $o(1)$ as
+$\delta\to0$. Let $\sigma_\pm=\sgn v(a\pm\delta)$ and $\phi_\pm=\sgn u(a\pm\delta)$ (for small $\delta$). Note that
+$\jump_av=\frac12(\sigma_+-\sigma_-)$.
+
+\emph{Case $k<l$.} Then $\Phi(a\pm\delta)$ is a real number of sign $\phi_\pm$ plus an imaginary part of sign $\sigma_\pm$
+that is small compared with it. Hence $\mathsf A(a\pm\delta)\to0$ if $\phi_\pm=1$ and $\to\pi\sigma_\pm$ if $\phi_\pm=-1$;
+in both cases $\mathsf A(a\pm\delta)\to\frac\pi2(1-\phi_\pm)\sigma_\pm$. Thus
+\[
+2m=\lim_{\delta\to0}\frac1\pi\Bigl(-\mu\pi-\mathsf A(a+\delta)+\mathsf A(a-\delta)\Bigr)
+=-\mu-\tfrac12(\sigma_+-\sigma_-)+\tfrac12(\phi_+\sigma_+-\phi_-\sigma_-)=e_a(u,v)-\jump_av,
+\]
+because $\phi_\pm\sigma_\pm$ is the sign of $uv$ on either side, so $\frac12(\phi_+\sigma_+-\phi_-\sigma_-)=\jump_a(uv)$.
+(Since $m(\delta)$ is an integer with a limit, it is eventually constant.)
+
+\emph{Case $k\ge l$.} Then $\mu=l$, $\Psi(a)=u_0\one_{k=l}+iv_0$ is not real, and $\Phi(a\pm\delta)=(\pm\delta)^l(\Psi(a)+o(1))$.
+Let $\alpha_0\in(-\pi,\pi)$ be the argument of $\Psi(a)$; its sign is $\sgn v_0=\sigma_+$. Then $\mathsf A(a+\delta)\to\alpha_0$,
+while $\mathsf A(a-\delta)\to\alpha_0$ if $l$ is even and $\to\alpha_0-\pi\sigma_+$ if $l$ is odd. Hence
+$2m=-l-\sigma_+\one_{l\ \mathrm{odd}}=e_a(u,v)-\jump_av$, since $e_a(u,v)=-l$ and $\jump_av=\sigma_+\one_{l\ \mathrm{odd}}$ in this
+case.
+
+Summing, $2\Wd(\Phi)=\sum_ae_a(u,v)-\sum_a\jump_av$, and the last sum is $0$: it is half the difference of the signs of $v$ at
+$\theta_0+2\pi$ and $\theta_0$ (the half-jumps telescope).
+\end{proof}
+
+Thus $\pW(u,v)$ is the winding number of the curve $u+iv$ pushed slightly into the upper half-plane of the complex
+variable $\theta$; it is defined also when $u$ and $v$ have common zeros, where the curve $u+iv$ passes through $0$.
+
+\begin{corollary}\label{cor:posscale}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $c>0$ is real analytic and periodic, then $\pW(cu,v)=\pW(u,cv)=\pW(u,v)$.
+\item $\pW(u,v)=\pW(v,-u)$.
+\item If $u$ and $v$ have no common zeros, then
+\[
+\pW(u,v)=\wind(u+iv)=\frac12\sum_{\substack{a\in[0,2\pi)\\ v(a)=0}}\sgn u(a)\,\jump_av .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) Multiplying by $c$ changes neither the orders nor the signs used in the half-jumps. (ii) $v-iu=-i(u+iv)$, so
+$\Wd(v-iu)=\Wd(u+iv)$ by \cref{lem:Wprops}(i); apply \cref{lem:localformula} to both sides. (iii) Then $u+iv$ has no real
+zeros, so $\Wd(u+iv)=\wind(u+iv)$ by \cref{lem:Wprops}(iii); and at a zero $a$ of $v$ we have $\ord_au=0<\ord_av$, so
+$e_a(u,v)=\jump_a(uv)=\sgn u(a)\jump_av$ by the definition of the half-jump.
+\end{proof}
+
+The right side of (iii) is one half of the Cauchy index of $u/v$ over a period. So (iii) is the classical relation between
+winding numbers and Cauchy indices, which underlies Sturm's theorem and the Routh--Hurwitz criterion
+\cite{Henrici1974}, \cite[Ch.~XV]{Gantmacher1959}, \cite{BasuPollackRoy2006,HoltzTyaglov2012}.
+
+\subsection{The comparison step}
+
+\begin{lemma}\label{lem:comparison}
+Suppose $u=v'+\alpha v-rw$ with real analytic periodic functions $\alpha$ and $r>0$. Then
+\[
+\pW(u,v)-\pW(v,w)\ \ge\ \#\bigl\{a\in[0,2\pi):\ v(a)=0,\ \ord_aw\ge\ord_av\bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+By \cref{cor:posscale}(ii), $\pW(v,w)=\pW(w,-v)$. So it suffices to show, at each zero $a$ of $v$, that
+$e_a(u,v)\ge e_a(w,-v)$, with $e_a(u,v)-e_a(w,-v)=2$ if $\ord_aw\ge\ord_av$ (if $v(a)\ne0$ both sides vanish). Put
+$l=\ord_av\ge1$ and $m=\ord_aw\ge0$, so that $e_a(w,-v)=-\one_{m<l}\jump_a(vw)-\min(m,l)$, and write
+$v=A(\theta-a)^l+\dots$ and $w=B(\theta-a)^m+\dots$ with real $A,B\ne0$. Then $v'=lA(\theta-a)^{l-1}+\dots$,
+$\alpha v=O((\theta-a)^l)$ and $rw=r(a)B(\theta-a)^m+\dots$ with $r(a)>0$.
+\begin{itemize}
+\item $m<l-1$: $u=-r(a)B(\theta-a)^m+\dots$, so $\ord_au=m<l$ and $\jump_a(uv)=-\jump_a(vw)$ (as $r(a)>0$); hence
+$e_a(u,v)=e_a(w,-v)$.
+\item $m\ge l$: $u=lA(\theta-a)^{l-1}+\dots$, so $\ord_au=l-1$ and $uv=lA^2(\theta-a)^{2l-1}+\dots$ has $\jump_a(uv)=1$. Thus
+$e_a(u,v)=1-(l-1)=2-l$ and $e_a(w,-v)=-l$.
+\item $m=l-1$ and $lA-r(a)B\ne0$: $\ord_au=l-1$, and $e_a(u,v)-e_a(w,-v)=\sgn\bigl(A(lA-r(a)B)\bigr)+\sgn(AB)$ (both products $uv$
+and $vw$ are odd powers $(\theta-a)^{2l-1}$ times these leading coefficients). If $AB<0$ then $A(lA-r(a)B)=lA^2-r(a)AB>0$ and
+the sum is $0$; if $AB>0$ the sum is $\ge0$.
+\item $m=l-1$ and $lA=r(a)B$: then $AB>0$ and $\ord_au\ge l$, so $e_a(u,v)=-l$ and $e_a(w,-v)=-\sgn(AB)-(l-1)=-l$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}\label{rem:sturm}
+If $u,v$ and $v,w$ have no common zeros, \cref{lem:comparison} says that $\wind(u+iv)\ge\wind(v+iw)$. This is the induction
+step in Loewner's theorem (\cref{rem:loewner1948}), where $u,v,w$ are obtained from one function by constant-coefficient
+operators \cite{Loewner1948,AlbersTabachnikov2022}. For polynomials instead of functions of $\theta$, inequalities of this kind
+between consecutive terms of a remainder sequence are the basis of Sturm's theorem \cite{BasuPollackRoy2006}. The point of
+\cref{lem:comparison} is that it allows variable coefficients $\alpha$ and $r$ and common zeros, and that it records the gain
+at the zeros of $v$.
+\end{remark}
+
+\subsection{The boundary estimate}
+
+Recall $\Phi_0(\theta)=(\B U_n)(\cos\theta,\sin\theta)$ and put $g(\theta)=U_n(\cos\theta,\sin\theta)$, so that $U_n=u_g$. By
+\cref{lem:Mexists}, $\Phi_0\not\equiv0$. The real zeros of $g$ in a period are the angles of the rays of the lines $\ell$
+on which $U_n$ vanishes, and $g$ vanishes to order $m_\ell$ at both angles of $\ell$ (\cref{sec:halfbranches}).
+
+\begin{proposition}[Boundary estimate]\label{prop:boundary}
+If $n\ge2d-1$, then
+\[
+\Wd(\Phi_0)\ \ge\ -d+\sum_{\ell:\ m_\ell\le d}m_\ell+\sum_{\ell:\ m_\ell>d}(2d-m_\ell).
+\]
+\end{proposition}
+\begin{proof}
+By \cref{thm:angularchain}, $\Phi_0=a_d\cdot(R^\theta_0g+iC^\theta R^\theta_1g)$, and by \cref{lem:atop,lem:Wprops}(i),(iii),
+$\Wd(\Phi_0)=-d+\Wd(R^\theta_0g+iC^\theta R^\theta_1g)$.
+
+\emph{Step 1: a perturbation making all $R^\theta_jg$ nonzero.} The functions $R^\theta_jg$ can vanish identically (for
+an example with $d=2$ and $U_n=(2x^2+y^2)^{n/2}$ see \cref{rem:degenerate}), so we perturb $g$. Let $Z$ be the finite set of
+real zeros (in a period) of $g$ and of $\Phi_0$, and let $N_0$ be an integer larger than $d$ plus all orders of these
+zeros. Choose $\theta_*\notin Z$. For each $j$, $(R^\theta_jP)(\theta_*)$ is a linear function of the vector
+$(P(\theta_*),\dots,P^{(d)}(\theta_*))\in\R^{d+1}$ whose coefficient of $P^{(d-j)}(\theta_*)$ is $1$; so the vectors on which some
+$(R^\theta_jP)(\theta_*)$ vanishes form a finite union of hyperplanes, and we may fix a vector $\mathbf c$ outside it. There is a
+real trigonometric polynomial $P$ with $(P(\theta_*),\dots,P^{(d)}(\theta_*))=\mathbf c$ and with a zero of order $\ge2N_0$ at every
+point of $Z$: take $P=P_0\cdot Q(\sin(\theta-\theta_*))$ with $P_0=\prod_{\vartheta\in Z}(1-\cos(\theta-\vartheta))^{N_0}$ and a real polynomial
+$Q$ of degree $\le d$. Indeed $1-\cos(\theta-\vartheta)$ has a double zero at $\vartheta$; $P_0(\theta_*)\ne0$, so multiplying by $P_0$ is an
+invertible (triangular) map on the vectors of derivatives of order $\le d$ at $\theta_*$; and since
+$\sin(\theta-\theta_*)=(\theta-\theta_*)+O((\theta-\theta_*)^3)$, these vectors for the functions $Q(\sin(\theta-\theta_*))$ fill $\R^{d+1}$. Then
+$R^\theta_jP\not\equiv0$ for all $j$. Put $g_\eta=g+\eta P$ ($\eta\in\R$). For each $j$, $R^\theta_jg_\eta=R^\theta_jg+\eta R^\theta_jP$
+vanishes identically for at most one value of $\eta$. So for all but finitely many $\eta$, all $R^\theta_jg_\eta\not\equiv0$
+($0\le j\le d$).
+
+\emph{Step 2: the perturbation changes nothing that matters.} (a) For small $|\eta|$, $g_\eta$ has exactly the zeros of $g$,
+with the same orders: near $\vartheta\in Z$ with $g=(\theta-\vartheta)^m\hat g$, $\hat g(\vartheta)\ne0$, we have
+$g_\eta=(\theta-\vartheta)^m(\hat g+\eta(\theta-\vartheta)^{2N_0-m}\hat P)$ with $\hat P$ smooth, and the bracket stays nonzero near $\vartheta$;
+away from small intervals around $Z$, $|g|$ has a positive minimum.
+
+(b) Let $\Psi_\eta=R^\theta_0g_\eta+iC^\theta R^\theta_1g_\eta$ (holomorphically extended to a strip), so $\Psi_\eta=\Psi_0+\eta\Xi$ with
+$\Xi=R^\theta_0P+iC^\theta R^\theta_1P$, and $\Psi_0=\Phi_0/a_d$. We show $\Wd(\Psi_\eta)=\Wd(\Psi_0)$ for small $|\eta|$. The real
+zeros of $\Psi_0$ are real zeros of $\Phi_0$, hence lie in $Z$ (modulo $2\pi$). Choose $\theta_0\in\R$ not congruent modulo $2\pi$
+to any point of $Z$, so that $\Psi_0(\theta_0)\ne0$, and regard $Z$ as a subset of $(\theta_0,\theta_0+2\pi)$. Fix $\delta>0$ and
+$\eps>\delta$ such that \cref{lem:Wprops}(ii) applies to $F=\Psi_0$ with these $\theta_0$, $Z$ and $\eps'=\eps$, and such that on each closed disc
+$\overline{\Disk}_\vartheta=\{|\theta-\vartheta|\le2\delta\}$, $\vartheta\in Z$, we can write $\Psi_0=(\theta-\vartheta)^{\mu}\Psi_0^\flat$ with $\Psi_0^\flat$
+zero-free on $\overline{\Disk}_\vartheta$ ($\mu=\ord_\vartheta\Psi_0\ge0$). Since $P$ vanishes to order $\ge2N_0$ at $\vartheta$ and
+$R^\theta_0,R^\theta_1$ have degree $\le d$, $\Xi=(\theta-\vartheta)^{2N_0-d}\Xi^\flat$ with $\Xi^\flat$ holomorphic, and $2N_0-d>\mu$. Hence
+$\Psi_\eta=(\theta-\vartheta)^\mu\bigl(\Psi_0^\flat+\eta(\theta-\vartheta)^{2N_0-d-\mu}\Xi^\flat\bigr)$ on $\overline{\Disk}_\vartheta$, and for small $|\eta|$ the
+bracket has no zero there. Let $\mathcal K$ be the compact set of $\theta$ with $0\le\Im\theta\le\eps$,
+$\theta_0\le\Re\theta\le\theta_0+2\pi$, outside the open discs $|\theta-\vartheta|<\delta$. Then $\Psi_0\ne0$ on $\mathcal K$, so
+$|\Psi_0|\ge c>0$ there, and for $|\eta|\sup_{\mathcal K}|\Xi|<c$ also $\Psi_\eta\ne0$ on $\mathcal K$. Together: $\Psi_\eta$ has no
+zeros with $0<\Im\theta\le\eps$, its real zeros lie in $Z$ (in particular $\Psi_\eta(\theta_0)\ne0$), and \cref{lem:Wprops}(ii) applies to $\Psi_\eta$ with
+the same $\theta_0,Z,\delta,\eps$. On $\gamma_\delta$ we have $|\Psi_\eta-\Psi_0|<|\Psi_0|$ for small $|\eta|$ (on the half circles use the
+factorizations above), so by (W4) the windings along $\gamma_\delta$ agree, and hence $\Wd(\Psi_\eta)=\Wd(\Psi_0)$.
+
+Fix such an $\eta$ with all $R^\theta_jg_\eta\not\equiv0$, and write $g$ for $g_\eta$ from now on; by (a) the right side of the
+proposition is unchanged. Put $G_j=R^\theta_jg$ for $0\le j\le d$; then $G_d=g$, $G_{d-1}=g'+\alpha^\theta_dg$, and by
+\cref{lem:localformula,cor:posscale}(i), $\Wd(G_0+iC^\theta G_1)=\pW(G_0,C^\theta G_1)=\pW(G_0,G_1)$.
+
+\emph{Step 3: going down the chain.} By \eqref{eq:angularchain}, $G_{j-1}=G_j'+\alpha^\theta_jG_j-r^\theta_jG_{j+1}$ with
+$r^\theta_j>0$, for $1\le j\le d-1$. Apply \cref{lem:comparison} to $(u,v,w)=(G_{j-1},G_j,G_{j+1})$. Let $\vartheta$ be a zero of
+$g$ of order $m$. A monic operator of degree $e<m$ maps $g$ to a function vanishing at $\vartheta$ to order exactly $m-e$ (the
+term $g^{(e)}$ dominates). Hence if $d-j\le m-1$, then $\ord_\vartheta G_j=m-(d-j)\ge1$ and $\ord_\vartheta G_{j+1}=m-(d-j)+1$, so
+$\vartheta$ is counted in \cref{lem:comparison}. The number of $j\in\{1,\dots,d-1\}$ with $d-j\le m-1$ is $\min(d-1,m-1)$.
+Summing the inequalities of \cref{lem:comparison} over $j$,
+\[
+\pW(G_0,G_1)\ge\pW(G_{d-1},G_d)+\sum_{\vartheta}\min(d-1,m_\vartheta-1),
+\]
+the sum over the zeros of $g$ in a period, $m_\vartheta$ denoting the order of $\vartheta$. At the bottom, $G_{d-1}=g'+\alpha^\theta_dg$ has
+order $m-1$ at a zero of order $m$, and $G_{d-1}g=mc^2(\theta-\vartheta)^{2m-1}+\dots$ ($c\ne0$) has half-jump $1$; so
+$e_\vartheta(G_{d-1},g)=1-(m-1)$ and $\pW(G_{d-1},G_d)=\frac12\sum_\vartheta(2-m_\vartheta)$ (if $g$ has no zeros, both sides are $0$).
+Therefore
+\[
+2\pW(G_0,G_1)\ge\sum_\vartheta\bigl(2-m_\vartheta+2\min(d-1,m_\vartheta-1)\bigr)
+=\sum_\vartheta\begin{cases}m_\vartheta,&m_\vartheta\le d,\\2d-m_\vartheta,&m_\vartheta>d.\end{cases}
+\]
+Each line $\ell$ contributes two zeros of order $m_\ell$. This proves the proposition.
+\end{proof}
+
+\begin{remark}\label{rem:degenerate}
+The perturbation in Step 1 is needed. Let $d=2$, $\beta_1=0$ and $\beta_2=-\frac13$, so that $\B=\dz(\dz-\frac13\dzb)$ and
+$s(t)=\frac16(t+i)(t+2i)$, and let $U=(2x^2+y^2)^{n/2}$ with $n\ge4$ even. Then
+$\Im(s'/s)=-\frac{3t^2+6}{(t^2+1)(t^2+4)}$ and $\Im(s''/s)=-\frac{6t}{(t^2+1)(t^2+4)}$. By \eqref{eq:Top},
+$\Top=D^2-N\frac{s'}sD+\frac{N(N+1)}2\frac{s''}{s}$, so
+\[
+R_1=D+\frac{N(N+1)}{2}\,\frac{\Im(s''/s)}{C}=D-\frac{N+1}{2}\,\frac{\Im(s''/s)}{\Im(s'/s)}=D-\frac{nt}{t^2+2}
+\]
+(here $N+1=n$). The function $f(t)=U(1,t)=(t^2+2)^{n/2}$ satisfies $f'=\frac{nt}{t^2+2}f$, so $R_1f=0$, and therefore
+$R^\theta_1g=0$ for $g(\theta)=U(\cos\theta,\sin\theta)$. Here $U$ has no real zeros, and $\B U=a_d\,R^\theta_0g$ on the unit circle.
+\end{remark}
+
+\begin{proposition}[Low degrees]\label{prop:lowM}
+If $d\le n\le2d-2$, then $\Wd(\Phi_0)\ge-(n-d)>-d$.
+\end{proposition}
+\begin{proof}
+$\B U_n$ is a nonzero homogeneous polynomial of degree $e=n-d$ in $(x,y)$ with complex coefficients, hence a constant times
+a product of $e$ linear forms $px+p'y$ ($(p,p')\in\C^2\setminus\{0\}$): dehomogenize and factor over $\C$. At
+$(\cos\theta,\sin\theta)$ with $\theta$ replaced by $\theta+i\eps$, such a factor equals
+$\frac{p-ip'}2e^{-\eps}e^{i\theta}+\frac{p+ip'}2e^{\eps}e^{-i\theta}$. For all but at most one value of $\eps>0$ the two coefficients
+have different moduli, and then by (W4) the winding number is $+1$ or $-1$ according to which one is larger. Choosing such
+an $\eps$ (small) for all $e$ factors, \cref{lem:Wprops}(i) gives $\Wd(\Phi_0)\ge-e$.
+\end{proof}
+
+%======================================================================
+\section{The angular argument principle}\label{sec:angularAP}
+%======================================================================
+
+For small $\rho>0$, $\Phi_\rho(\theta)=\rho^{-(n-d)}(\B U)(\rho\cos\theta,\rho\sin\theta)$ is defined for complex $\theta$ in a
+strip and is holomorphic and $2\pi$-periodic there, because $\B U$ has a holomorphic extension near $0\in\C^2$ and
+$|\cos\theta|,|\sin\theta|\le\cosh\eps_0$ for $|\Im\theta|\le\eps_0$.
+
+\begin{lemma}\label{lem:uniformangular}
+$\Phi_\rho\to\Phi_0$ uniformly on $\{|\Im\theta|\le\eps_0\}$ as $\rho\to0$.
+\end{lemma}
+\begin{proof}
+Let $\B U=\sum_{a,b}c_{ab}x^ay^b$ converge absolutely for $|x|,|y|\le r_1$. Since $U=\sum_{j\ge n}U_j$, only terms with
+$a+b\ge n-d$ occur, and those with $a+b=n-d$ form $\B U_n$. For $|\Im\theta|\le\eps_0$ and $K=\cosh\eps_0$,
+\[
+|\Phi_\rho(\theta)-\Phi_0(\theta)|\le\rho^{-(n-d)}\!\!\sum_{a+b>n-d}|c_{ab}|(K\rho)^{a+b}
+\le\frac{K\rho}{r_1}\Bigl(\frac{K}{r_1}\Bigr)^{n-d}\sum_{a,b}|c_{ab}|r_1^{a+b}
+\]
+whenever $K\rho\le r_1$, and the right side tends to $0$.
+\end{proof}
+
+\begin{proposition}[Angular argument principle]\label{prop:angularAP}
+Let $\vartheta_1,\dots,\vartheta_K$ be the real zeros of $\Phi_0$ in a period. Choose $\eps_1>0$ such that $\Phi_0$ has no zeros
+with $0<|\Im\theta|\le\eps_1$. For every $\delta\in(0,\eps_1)$ such that the discs $|\theta-\vartheta_k|\le\delta$ are disjoint there
+is $\rho_1>0$ such that for $0<\rho<\rho_1$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every zero of $\Phi_\rho$ with $|\Im\theta|\le\eps_1$ lies in one of the discs $|\theta-\vartheta_k|<\delta$ \textup{(}modulo
+$2\pi$\textup{)}, and $\Phi_\rho$ has exactly $\ord_{\vartheta_k}\Phi_0$ zeros in the $k$-th disc;
+\item $\Phi_\rho$ has no real zeros;
+\item with $\nu_k$ the number of zeros of $\Phi_\rho$ in the upper half disc $\{|\theta-\vartheta_k|<\delta,\ \Im\theta>0\}$,
+\[
+\ind_0\B U=\Wd(\Phi_0)+\sum_{k=1}^K\nu_k .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+On the compact set of $\theta$ with $|\Im\theta|\le\eps_1$ and $0\le\Re\theta\le2\pi$, outside the open discs, $\Phi_0$ has no
+zeros, so $|\Phi_0|\ge c>0$ there (it is periodic, so the same bound holds for all real parts). By
+\cref{lem:uniformangular}, $|\Phi_\rho-\Phi_0|<c$ on this set for small $\rho$, which gives the first part of (i); the second
+part is Rouch\'e's theorem on the circles $|\theta-\vartheta_k|=\delta$, on which $|\Phi_0|\ge c$. (ii) A real zero $\theta$ of $\Phi_\rho$
+would give a zero of $\B U$ at the point $(\rho\cos\theta,\rho\sin\theta)$ at distance $\rho$ from $0$, which is excluded for small
+$\rho$ because the zero of $\B U$ at $0$ is isolated. (iii) By (W2), $\ind_0\B U$ is the winding number of $\Phi_\rho$ on
+$[0,2\pi]$. Apply \cref{lem:periodicAP} with $a=0$, $c=\eps_1$: the lines $\Im\theta=0$ (by (ii)) and $\Im\theta=\eps_1$ (by (i))
+carry no zeros, and the zeros in between are exactly those counted by the $\nu_k$ (by (i), and because $\delta<\eps_1$). On the
+line $\Im\theta=\eps_1$ we have $|\Phi_\rho-\Phi_0|<c\le|\Phi_0|$, so by (W4) the winding number of $\Phi_\rho$ along it is
+$\Wd(\Phi_0)$.
+\end{proof}
+
+\begin{lemma}\label{lem:orderPhi0}
+If $\ell$ is a line on which $U_n$ vanishes to order $m>d$ and $\vartheta$ is the angle of one of its rays, then $\Phi_0$ has a
+zero of order exactly $m-d$ at $\vartheta$.
+\end{lemma}
+\begin{proof}
+Rotating coordinates (as in the proof of \cref{thm:angularchain}) we may assume $\vartheta=0$ and that $\ell$ is the line $y=0$.
+Then $U_n=y^mV$ with $V$ homogeneous and $V(1,0)\ne0$. In $\B$, written as a polynomial in $\partial_x,\partial_y$, the
+coefficient of $\partial_y^d$ is $c_{\B}=\prod_j\bigl(-\frac i2(1-\beta_j)\bigr)\ne0$. The term $c_{\B}\partial_y^d$ produces
+$c_{\B}\frac{m!}{(m-d)!}y^{m-d}V+O(y^{m-d+1})$, and every other term contains at most $d-1$ derivatives $\partial_y$, so it
+produces $O(y^{m-d+1})$ (here $O(y^k)$ means a polynomial divisible by $y^k$). Hence
+$\B U_n=y^{m-d}\bigl(c_{\B}\frac{m!}{(m-d)!}V(x,0)+O(y)\bigr)$, and at $(\cos\theta,\sin\theta)$ near $\theta=0$ this is
+$(\sin\theta)^{m-d}$ times a function that does not vanish at $\theta=0$.
+\end{proof}
+
+\subsection*{Theorem A in low degrees}
+
+\begin{proof}[Proof of Theorem A when $d\le n\le2d-2$]
+By \cref{prop:angularAP}, $\ind_0\B U\ge\Wd(\Phi_0)$, since all $\nu_k\ge0$; by \cref{prop:lowM}, $\Wd(\Phi_0)\ge-(n-d)>-d$.
+\end{proof}
+
+\begin{remark}\label{rem:ThmAhigh}
+When $n\ge2d-1$, \cref{prop:angularAP,prop:boundary} give
+$\ind_0\B U\ge-d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}(2d-m_\ell)$. This proves Theorem A if no line has multiplicity
+$m_\ell>2d$, and Theorem B if all $m_\ell\le d$, because each ray of a line $\ell$ carries at most $m_\ell$ real roots of $U$, so
+that $b(U)\le\sum_\ell m_\ell$ (\cref{def:bU}). Thus Part~II alone proves both theorems except when some line has multiplicity
+$m_\ell>d$. In general the terms $2d-m_\ell$ can be negative, and they must be compensated by the numbers $\nu_k$ of zeros in
+the upper half discs at the angles of the lines with $m_\ell>d$ (there $\Phi_0$ has a zero of order $m_\ell-d$ by
+\cref{lem:orderPhi0}, so these $m_\ell-d$ zeros of $\Phi_\rho$ are split between the upper and the lower half disc). Part~III
+shows that sufficiently many of them lie in the upper half disc. Theorem A for $n\ge2d-1$ is therefore proved together with
+Theorem B in \cref{sec:assembly} (it is the case $b(U)\ge0$ of Theorem B).
+\end{remark}

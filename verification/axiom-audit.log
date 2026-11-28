@@ -1,0 +1,904 @@
+Audited 5044 project theorem declarations and all of their transitive dependencies.
+Transitive axiom dependencies: [propext, Quot.sound, Classical.choice]
+Imported 459 MixedLoewner content modules.
+Audited 6709 kernel-safe project declarations and all their transitive dependencies.
+Transitive axiom dependencies for that extended set: [propext, Quot.sound, Classical.choice]
+MixedLoewner.Analytic.MixedIndexBound : Prop
+MixedLoewner.Analytic.mixed_of_geometric (geom : MixedLoewner.Analytic.GeometricRealization) :
+  MixedLoewner.Analytic.MixedIndexBound
+MixedLoewner.Analytic.pure_of_mixed (h : MixedLoewner.Analytic.MixedIndexBound) : MixedLoewner.Analytic.PureIndexBound
+MixedLoewner.Analytic.mixed_realPart_index (bs : List ℂ) (hne : bs ≠ []) (hadm : ∀ b ∈ bs, ‖b‖ < 1) {h : ℂ → ℂ}
+  (hh : AnalyticAt ℂ h 0)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex fun z => (h z).re))) :
+  ⋯.order ≠ ⊤ ∧
+    0 < ⋯.order.toNat ∧
+      MixedLoewner.Analytic.HasLocalIndex
+        (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex fun z => (h z).re)) ↑⋯.order.toNat
+MixedLoewner.Analytic.exists_unique_mixed_localIndex {u : ℂ → ℝ} (hu : AnalyticAt ℝ u 0) (bs : List ℂ)
+  (hz : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u))) :
+  ∃! k, MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) k
+MixedLoewner.Analytic.analytic_mixed_bound_of_nonsingular_zero {u : ℂ → ℝ} (hu : AnalyticAt ℝ u 0) (bs : List ℂ)
+  (hb : bs ≠ []) (hz : MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u) 0 = 0)
+  (hn :
+    ‖MixedLoewner.Analytic.dz (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) 0‖ ≠
+      ‖MixedLoewner.Analytic.dbar (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) 0‖) :
+  ∃ j,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) j ∧
+      -↑bs.length ≤ j
+'MixedLoewner.Analytic.mixed_of_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.Analytic.mixed_realPart_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Analytic.analytic_index_interval {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt f p 0) {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0)
+  (first : ∃ z, ((p e) fun x => z) ≠ 0) (hi : MixedLoewner.Analytic.IsolatedZero f) {k : ℤ}
+  (hk : MixedLoewner.Analytic.HasLocalIndex f k) :
+  let Q := MixedLoewner.Analytic.angularInitial e fun j => MixedLoewner.Analytic.diagonalCoefficients (p j);
+  ↑(MixedLoewner.Analytic.enclosed Q 1) - ↑e ≤ k ∧ k ≤ ↑(MixedLoewner.Analytic.enclosedClosed Q 1) - ↑e
+MixedLoewner.Analytic.analytic_index_bounds_by_output_order {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt f p 0) {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0)
+  (first : ∃ z, ((p e) fun x => z) ≠ 0) (hi : MixedLoewner.Analytic.IsolatedZero f) {k : ℤ}
+  (hk : MixedLoewner.Analytic.HasLocalIndex f k) : -↑e ≤ k ∧ k ≤ ↑e
+MixedLoewner.Analytic.mixed_bound_of_output_order {u : ℂ → ℝ} (bs : List ℂ) {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) p 0) {e : ℕ}
+  (hed : e ≤ bs.length) (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0) (first : ∃ z, ((p e) fun x => z) ≠ 0)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) k ∧
+      -↑bs.length ≤ k
+MixedLoewner.Analytic.mixed_of_exceptionalGeometry (geom : MixedLoewner.Analytic.ExceptionalGeometry) :
+  MixedLoewner.Analytic.MixedIndexBound
+MixedLoewner.Analytic.repeatedFactor_of_pure (hpure : MixedLoewner.Analytic.PureIndexBound) {u : ℂ → ℝ}
+  (hu : AnalyticAt ℝ u 0) {β : ℂ} (hb : ‖β‖ < 1) (d : ℕ) (hd : 0 < d)
+  (hiso :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed (List.replicate d β) (MixedLoewner.Analytic.asComplex u))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex
+        (MixedLoewner.Analytic.mixed (List.replicate d β) (MixedLoewner.Analytic.asComplex u)) k ∧
+      -↑d ≤ k
+MixedLoewner.Analytic.mixedIndexBound_iff_polynomial_of_power_lower
+  (hL : MixedLoewner.Analytic.IsolatedPowerLowerBound) :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.Analytic.PolynomialMixedBound
+'MixedLoewner.Analytic.analytic_index_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.Analytic.mixed_of_exceptionalGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Analytic.mixed_bound_of_effective_degree_le_two_order {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) {bs : List ℂ} {M : ℕ} (he : MixedLoewner.Analytic.EffectiveDegree p bs M)
+  (hM : M ≤ 2 * bs.length)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) k ∧
+      -↑bs.length ≤ k
+MixedLoewner.Analytic.angular_correction {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ} (hp : HasFPowerSeriesAt f p 0)
+  {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0) (first : ∃ z, ((p e) fun x => z) ≠ 0)
+  (hi : MixedLoewner.Analytic.IsolatedZero f) {k : ℤ} (hk : MixedLoewner.Analytic.HasLocalIndex f k) :
+  let Q := MixedLoewner.Analytic.angularInitial e fun j => MixedLoewner.Analytic.diagonalCoefficients (p j);
+  ∃! a,
+    k = ↑(MixedLoewner.Analytic.enclosed Q 1) - ↑e + ↑a ∧
+      a ≤ MixedLoewner.Analytic.enclosedClosed Q 1 - MixedLoewner.Analytic.enclosed Q 1
+MixedLoewner.Analytic.exists_unique_effectiveDegree {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (bs : List ℂ)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u))) :
+  ∃! M, MixedLoewner.Analytic.EffectiveDegree p bs M ∧ bs.length < M
+MixedLoewner.NewtonPuiseux.convergent_puiseux_factorization (n : ℕ) (f : ℂ → Polynomial ℂ) (hm : ∀ (t : ℂ), (f t).Monic)
+  (hd : ∀ (t : ℂ), (f t).natDegree = n) (ha : ∀ (j : ℕ), AnalyticAt ℂ (fun t => (f t).coeff j) 0) :
+  ∃ E,
+    0 < E ∧
+      ∃ hs,
+        hs.length = n ∧
+          (∀ a ∈ hs, AnalyticAt ℂ a 0) ∧
+            ∀ᶠ (t : ℂ) in nhds 0, f (t ^ E) = (List.map (fun h => Polynomial.X - Polynomial.C (h t)) hs).prod
+MixedLoewner.Analytic.germ_puiseux_unit_factorization {F : ℂ × ℂ → ℂ} (hF : AnalyticAt ℂ F (0, 0))
+  (hreg : ¬∀ᶠ (z : ℂ) in nhds 0, F (0, z) = 0) :
+  ∃ E,
+    0 < E ∧
+      ∃ hs,
+        (∀ a ∈ hs, AnalyticAt ℂ a 0 ∧ a 0 = 0) ∧
+          ∃ U,
+            AnalyticAt ℂ U (0, 0) ∧
+              U (0, 0) ≠ 0 ∧
+                ∀ᶠ (z : ℂ × ℂ) in nhds (0, 0), F (z.1 ^ E, z.2) = U z * (List.map (fun a => z.2 - a z.1) hs).prod
+MixedLoewner.Analytic.isolated_power_lower : MixedLoewner.Analytic.IsolatedPowerLowerBound
+MixedLoewner.Analytic.exists_index_preserving_polynomial {u : ℂ → ℝ} (hu : AnalyticAt ℝ u 0) (bs : List ℂ)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u))) :
+  ∃ terms,
+    MixedLoewner.Analytic.IsolatedZero
+        (MixedLoewner.Analytic.mixed bs
+          (MixedLoewner.Analytic.asComplex (MixedLoewner.Analytic.polynomialInput terms))) ∧
+      ∀ (k : ℤ),
+        MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) k ↔
+          MixedLoewner.Analytic.HasLocalIndex
+            (MixedLoewner.Analytic.mixed bs
+              (MixedLoewner.Analytic.asComplex (MixedLoewner.Analytic.polynomialInput terms)))
+            k
+MixedLoewner.Analytic.analytic_mixed_iff_polynomial :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.Analytic.PolynomialMixedBound
+MixedLoewner.CartesianPolynomial.analytic_mixed_iff_finite_disk :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.CartesianPolynomial.FiniteDiskBound
+MixedLoewner.Analytic.mixedIndexBound_iff_polynomialPacketBound :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.Analytic.PolynomialPacketBound
+MixedLoewner.Analytic.analytic_packet_formula_at {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt f p 0) {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0)
+  (first : ∃ z, ((p e) fun x => z) ≠ 0) (hi : MixedLoewner.Analytic.IsolatedZero f) {k : ℤ}
+  (hk : MixedLoewner.Analytic.HasLocalIndex f k)
+  (W : MixedLoewner.Analytic.AngularPacketWindow (MixedLoewner.Analytic.initialAngular p e)) :
+  let Q := MixedLoewner.Analytic.initialAngular p e;
+  ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    let G := MixedLoewner.Analytic.analyticAngular p e ρ;
+    k =
+        ↑(MixedLoewner.Analytic.enclosed Q 1) - ↑e +
+          ↑(∑ u ∈ MixedLoewner.Analytic.boundaryRoots Q, MixedLoewner.Analytic.inwardAnalyticCount G u W.rad) ∧
+      ∀ u ∈ MixedLoewner.Analytic.boundaryRoots Q,
+        MixedLoewner.Analytic.inwardAnalyticCount G u W.rad + MixedLoewner.Analytic.outwardAnalyticCount G u W.rad =
+          Multiset.count u Q.roots
+MixedLoewner.Analytic.slope_chart_charge {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ} (hp : HasFPowerSeriesAt f p 0)
+  {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0) (first : ∃ z, ((p e) fun x => z) ≠ 0)
+  (hi : MixedLoewner.Analytic.IsolatedZero f) {u : ℂ} (hu : ‖u‖ = 1) {ε : ℝ} (hε : 0 < ε) :
+  let m := Multiset.count u (MixedLoewner.Analytic.initialAngular p e).roots;
+  ∃ c r,
+    c ≠ 0 ∧
+      0 < r ∧
+        r < ε ∧
+          ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            let g := fun t => f (↑ρ * u * ↑(1 / √(1 + t ^ 2)) * (1 + ↑t * Complex.I)) / ↑ρ ^ e / c;
+            ∃ S,
+              (∀ (t : ℝ), t ∈ S ↔ t ∈ Set.Ioo (-r) r ∧ (g t).re = 0) ∧
+                ∑ t ∈ S, MixedLoewner.Crossings.crossingCharge g t =
+                  ↑m -
+                    2 *
+                      ↑(MixedLoewner.Analytic.upperSemidiskCount
+                          (MixedLoewner.Analytic.chartOutput p e (MixedLoewner.Analytic.slopeDirection u) c ρ) r)
+MixedLoewner.Characteristic.mixed_characteristic_data {d : ℕ} (hd : 0 < d) (β : Fin d → ℂ)
+  (hb : ∀ (i : Fin d), ‖β i‖ < 1) :
+  Nonempty (MixedLoewner.Characteristic.CharacteristicData fun i => MixedLoewner.Characteristic.cayley (β i))
+MixedLoewner.RamifiedTrace.physical_mixed_kernel {d r e : ℕ} (hr : r < d) (he : 0 < e) (v w : Fin d → ℝ)
+  (hv : Function.Injective v) (hw : ∀ (i : Fin d), 0 < w i) (k : ℕ) (hk : e * (2 * d - 1) ≤ k) {B : ℝ → ℝ}
+  (hB : AnalyticAt ℝ B 0) (F : Fin d → ℝ → ℝ) (hF : ∀ (i : Fin d), AnalyticAt ℝ (F i) 0) :
+  ∃ φ V,
+    (∀ (i : Fin d), AnalyticAt ℝ (V i) 0 ∧ ∀ (x : ℝ), φ i x = (x ^ (↑e)⁻¹) ^ k * V i (x ^ (↑e)⁻¹)) ∧
+      ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        (∀ᶠ (z : ℂ) in nhds (MixedLoewner.RamifiedTrace.centerPoint e B t),
+            MixedLoewner.Characteristic.characteristicH v (MixedLoewner.Characteristic.kernel v φ) z = 0) ∧
+          ∀ (j : Fin d),
+            MixedLoewner.RamifiedTrace.physicalRow v w r j (MixedLoewner.Characteristic.kernel v φ)
+                (MixedLoewner.RamifiedTrace.centerPoint e B t) =
+              t ^ (k - e * MixedLoewner.RamifiedTrace.mixedOrder d r ↑j) * F j t
+MixedLoewner.RamifiedTrace.physical_descendant_comparison {d L r e P : ℕ} (shape : L + r + 1 = d) (he : 0 < e)
+  (hP : e < P) (v w : Fin d → ℝ) (hv : Function.Injective v) (hw : ∀ (i : Fin d), 0 < w i) (k m n : ℕ)
+  (hk : e * (2 * d - 1) ≤ k) {B : ℝ → ℝ} (hB : AnalyticAt ℝ B 0) (φ ψ V W : Fin d → ℝ → ℝ)
+  (hV : ∀ (i : Fin d), AnalyticAt ℝ (V i) 0) (hW : ∀ (i : Fin d), AnalyticAt ℝ (W i) 0)
+  (φV : ∀ (i : Fin d) (x : ℝ), φ i x = (x ^ (↑e)⁻¹) ^ k * V i (x ^ (↑e)⁻¹))
+  (ψW : ∀ (i : Fin d) (x : ℝ), ψ i x = (x ^ (↑e)⁻¹) ^ k * W i (x ^ (↑e)⁻¹)) (input out : ℕ → ℝ → ℝ)
+  (hin : ∀ l ≤ L, AnalyticAt ℝ (input l) 0) (hout : ∀ a ≤ r, AnalyticAt ℝ (out a) 0)
+  (inp :
+    ∀ (j : Fin d),
+      ↑j ≤ L →
+        ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          MixedLoewner.RamifiedTrace.physicalRow v w r j (MixedLoewner.Characteristic.kernel v ψ)
+                (MixedLoewner.RamifiedTrace.centerPoint e B t) -
+              MixedLoewner.RamifiedTrace.physicalRow v w r j (MixedLoewner.Characteristic.kernel v φ)
+                (MixedLoewner.RamifiedTrace.centerPoint e B t) =
+            t ^ (k - e * MixedLoewner.RamifiedTrace.mixedOrder d r ↑j) *
+              (t ^ m * (t ^ ((L - ↑j) * (P - e)) * input (↑j) t)))
+  (lower :
+    ∀ (j : Fin d),
+      L < ↑j →
+        ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          MixedLoewner.RamifiedTrace.physicalRow v w r j (MixedLoewner.Characteristic.kernel v φ)
+              (MixedLoewner.RamifiedTrace.centerPoint e B t) =
+            t ^ (k - e * MixedLoewner.RamifiedTrace.mixedOrder d r ↑j) *
+              (t ^ n * (t ^ ((r - (↑j - (L + 1))) * (P - e)) * out (↑j - (L + 1)) t)))
+  (direct :
+    ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      MixedLoewner.RamifiedTrace.nextPhysical v w φ r e B t = t ^ (k - e * (d + r)) * (t ^ n * out r t)) :
+  ∃ corr T C,
+    AnalyticAt ℝ T 0 ∧
+      0 < C ∧
+        (T 0 = (if m ≤ n then C * input L 0 else 0) + if n ≤ m then out r 0 else 0) ∧
+          ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            (∀ᶠ (z : ℂ) in nhds (MixedLoewner.RamifiedTrace.centerPoint e B t),
+                MixedLoewner.Characteristic.characteristicH v (MixedLoewner.Characteristic.kernel v corr) z = 0) ∧
+              (∀ (j : Fin d),
+                  MixedLoewner.RamifiedTrace.physicalRow v w r j (MixedLoewner.Characteristic.kernel v corr)
+                      (MixedLoewner.RamifiedTrace.centerPoint e B t) =
+                    if ↑j ≤ L then 0
+                    else
+                      MixedLoewner.RamifiedTrace.physicalRow v w r j (MixedLoewner.Characteristic.kernel v ψ)
+                        (MixedLoewner.RamifiedTrace.centerPoint e B t)) ∧
+                MixedLoewner.RamifiedTrace.nextPhysical v w ψ r e B t -
+                    MixedLoewner.RamifiedTrace.nextPhysical v w corr r e B t =
+                  t ^ (k - e * (d + r)) * (t ^ min m n * T t)
+'MixedLoewner.Analytic.analytic_mixed_iff_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.CartesianPolynomial.analytic_mixed_iff_finite_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.Analytic.Radial.radial_mixed_index (bs : List ℂ) (g : ℝ → ℝ) (hg : AnalyticAt ℝ g 0)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex fun z => g (‖z‖ ^ 2)))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex
+        (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex fun z => g (‖z‖ ^ 2))) k ∧
+      -↑bs.length ≤ k ∧ k ≤ ↑bs.length
+MixedLoewner.Analytic.straight_ray_packet_identity {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt f p 0) {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0)
+  (first : ∃ z, ((p e) fun x => z) ≠ 0) (hi : MixedLoewner.Analytic.IsolatedZero f)
+  (W : MixedLoewner.Analytic.AngularPacketWindow (MixedLoewner.Analytic.initialAngular p e)) {u : ℂ}
+  (hu : u ∈ MixedLoewner.Analytic.boundaryRoots (MixedLoewner.Analytic.initialAngular p e)) {ε : ℝ} (hε : 0 < ε) :
+  let m := Multiset.count u (MixedLoewner.Analytic.initialAngular p e).roots;
+  ∃ c r,
+    c ≠ 0 ∧
+      0 < r ∧
+        r < ε ∧
+          ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            let g := MixedLoewner.Analytic.straightChart f e c u ρ;
+            (g (-r)).re ≠ 0 ∧
+              (g r).re ≠ 0 ∧
+                (∀ t ∈ Set.Icc (-r) r, g t ≠ 0) ∧
+                  ∃ S,
+                    (∀ (t : ℝ), t ∈ S ↔ t ∈ Set.Ioo (-r) r ∧ (g t).re = 0) ∧
+                      ∑ t ∈ S, MixedLoewner.Crossings.crossingCharge g t =
+                        ↑m -
+                          2 *
+                            ↑(MixedLoewner.Analytic.inwardAnalyticCount (MixedLoewner.Analytic.analyticAngular p e ρ) u
+                                W.rad)
+MixedLoewner.Analytic.global_straight_ray_formula {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt f p 0) {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0)
+  (first : ∃ z, ((p e) fun x => z) ≠ 0) (hi : MixedLoewner.Analytic.IsolatedZero f) {k : ℤ}
+  (hk : MixedLoewner.Analytic.HasLocalIndex f k)
+  (W : MixedLoewner.Analytic.AngularPacketWindow (MixedLoewner.Analytic.initialAngular p e)) {ε : ℝ} (hε : 0 < ε) :
+  let Q := MixedLoewner.Analytic.initialAngular p e;
+  ∃ c r,
+    (∀ u ∈ MixedLoewner.Analytic.boundaryRoots Q, c u ≠ 0 ∧ 0 < r u ∧ r u < ε) ∧
+      ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        2 * k =
+          2 * (↑(MixedLoewner.Analytic.enclosed Q 1) - ↑e) + MixedLoewner.Analytic.boundaryMultiplicity Q -
+            ∑ u ∈ MixedLoewner.Analytic.boundaryRoots Q,
+              MixedLoewner.Analytic.chartCharge (MixedLoewner.Analytic.straightChart f e (c u) u ρ) (r u)
+MixedLoewner.Characteristic.CharacteristicData.mixed_operator {d : ℕ} (β : Fin d → ℂ) (hb : ∀ (i : Fin d), ‖β i‖ < 1)
+  (D : MixedLoewner.Characteristic.CharacteristicData fun i => MixedLoewner.Characteristic.cayley (β i)) {F : ℂ → ℝ}
+  {z : ℂ} (hf : AnalyticAt ℝ F z) :
+  MixedLoewner.Analytic.mixed (List.ofFn β) (MixedLoewner.Analytic.asComplex F) z =
+    (List.map MixedLoewner.Characteristic.prefactor (List.ofFn β)).prod *
+      (↑(MixedLoewner.Characteristic.characteristicH D.c F z) +
+        ↑(D.scale * MixedLoewner.Characteristic.characteristicY D.c D.w F z) * Complex.I)
+MixedLoewner.Analytic.index_bound_iff_straight_charges {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt f p 0) {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0)
+  (first : ∃ z, ((p e) fun x => z) ≠ 0) (hi : MixedLoewner.Analytic.IsolatedZero f) {k : ℤ}
+  (hk : MixedLoewner.Analytic.HasLocalIndex f k)
+  (W : MixedLoewner.Analytic.AngularPacketWindow (MixedLoewner.Analytic.initialAngular p e)) {ε : ℝ} (hε : 0 < ε)
+  (b d : ℕ) :
+  let Q := MixedLoewner.Analytic.initialAngular p e;
+  ∃ c r,
+    (∀ u ∈ MixedLoewner.Analytic.boundaryRoots Q, c u ≠ 0 ∧ 0 < r u ∧ r u < ε) ∧
+      ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ↑b - ↑d ≤ k ↔
+          ∑ u ∈ MixedLoewner.Analytic.boundaryRoots Q,
+              MixedLoewner.Analytic.chartCharge (MixedLoewner.Analytic.straightChart f e (c u) u ρ) (r u) ≤
+            2 * (↑(MixedLoewner.Analytic.enclosed Q 1) - ↑e + ↑d - ↑b) + MixedLoewner.Analytic.boundaryMultiplicity Q
+MixedLoewner.Characteristic.mixed_characteristic_index (bs : List ℂ) (hne : bs ≠ []) (hb : ∀ a ∈ bs, ‖a‖ < 1) :
+  ∃ D,
+    ∀ (F : ℂ → ℝ),
+      AnalyticAt ℝ F 0 →
+        (MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex F)) ↔
+            MixedLoewner.Analytic.IsolatedZero (D.field F)) ∧
+          ∀ (k : ℤ),
+            MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex F)) k ↔
+              MixedLoewner.Analytic.HasLocalIndex (D.field F) k
+MixedLoewner.Characteristic.admissible_input_rows {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ} {M : ℕ}
+  (hp : HasFPowerSeriesAt U p 0) (hz : ∀ n < M, p n = 0) {B : ℝ → ℝ} (hB : AnalyticAt ℝ B 0) (e : ℕ) (he : 0 < e)
+  (j : ℕ) :
+  ∃ R,
+    AnalyticAt ℝ R 0 ∧
+      ∀ᶠ (t : ℝ) in nhds 0,
+        MixedLoewner.Characteristic.verticalDerivs j U (MixedLoewner.RamifiedTrace.centerPoint e B t) =
+          t ^ (e * M - e * j) * R t
+MixedLoewner.Analytic.straight_ray_packet_with_coefficient {f : ℂ → ℂ} {p : FormalMultilinearSeries ℝ ℂ ℂ}
+  (hp : HasFPowerSeriesAt f p 0) {e : ℕ} (lower : ∀ j < e, ∀ (z : ℂ), ((p j) fun x => z) = 0)
+  (first : ∃ z, ((p e) fun x => z) ≠ 0) (hi : MixedLoewner.Analytic.IsolatedZero f)
+  (W : MixedLoewner.Analytic.AngularPacketWindow (MixedLoewner.Analytic.initialAngular p e)) {u : ℂ}
+  (hu : u ∈ MixedLoewner.Analytic.boundaryRoots (MixedLoewner.Analytic.initialAngular p e)) {ε : ℝ} (hε : 0 < ε) :
+  let m := Multiset.count u (MixedLoewner.Analytic.initialAngular p e).roots;
+  ∃ c r,
+    c =
+        MixedLoewner.Analytic.angularLeading (MixedLoewner.Analytic.initialAngular p e) e
+          (MixedLoewner.Analytic.slopeDirection u) ∧
+      c ≠ 0 ∧
+        0 < r ∧
+          r < ε ∧
+            ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              let g := MixedLoewner.Analytic.straightChart f e c u ρ;
+              AnalyticOnNhd ℝ g (Set.Icc (-r) r) ∧
+                (g (-r)).re ≠ 0 ∧
+                  (g r).re ≠ 0 ∧
+                    (∀ t ∈ Set.Icc (-r) r, g t ≠ 0) ∧
+                      ∃ S,
+                        (∀ (t : ℝ), t ∈ S ↔ t ∈ Set.Ioo (-r) r ∧ (g t).re = 0) ∧
+                          ∑ t ∈ S, MixedLoewner.Crossings.crossingCharge g t =
+                            ↑m -
+                              2 *
+                                ↑(MixedLoewner.Analytic.inwardAnalyticCount
+                                    (MixedLoewner.Analytic.analyticAngular p e ρ) u W.rad)
+MixedLoewner.Analytic.single_factor_index_bound {u : ℂ → ℝ} (hu : AnalyticAt ℝ u 0) {β : ℂ} (hb : ‖β‖ < 1)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed [β] (MixedLoewner.Analytic.asComplex u))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed [β] (MixedLoewner.Analytic.asComplex u)) k ∧ -1 ≤ k
+MixedLoewner.Analytic.mixed_bound_of_length_one {u : ℂ → ℝ} (hu : AnalyticAt ℝ u 0) {bs : List ℂ} (hl : bs.length = 1)
+  (hb : ∀ β ∈ bs, ‖β‖ < 1)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) k ∧
+      -↑bs.length ≤ k
+MixedLoewner.Analytic.Gradient.analytic_criticalSign {u : ℂ → ℝ} (hu : AnalyticAt ℝ u 0)
+  (iso : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.dz (MixedLoewner.Analytic.asComplex u))) :
+  MixedLoewner.Analytic.Gradient.criticalSign u
+MixedLoewner.SlopeOperator.physical_global_angular_chain (b : ℂ) (bs : List ℂ) (hb : ∀ a ∈ b :: bs, ‖a‖ < 1) (m : ℕ)
+  (hm : bs.length ≤ m) :
+  MixedLoewner.AngularSubresultant.GlobalPositiveChain bs.length
+    (MixedLoewner.SlopeOperator.normalizedPolarRows (b :: bs) m).1
+    (MixedLoewner.SlopeOperator.angularCompanion (b :: bs) m)
+MixedLoewner.SlopeOperator.physical_periodic_profiles (b : ℂ) (bs : List ℂ) (hb : ∀ a ∈ b :: bs, ‖a‖ < 1) (m : ℕ)
+  (hm : bs.length ≤ m) (P : ContinuousMultilinearMap ℝ (fun x => ℂ) ℝ) :
+  ∃ T,
+    ∀ (t : ℝ),
+      0 < MixedLoewner.SlopeOperator.angularKappa (b :: bs) m t ∧
+        MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.SlopeOperator.inputDiagonal P)
+              (MixedLoewner.SlopeOperator.angle t) /
+            MixedLoewner.SlopeOperator.angularPrincipal (b :: bs) (MixedLoewner.SlopeOperator.angle t) =
+          ↑(T.F 0 t) + Complex.I * ↑(MixedLoewner.SlopeOperator.angularKappa (b :: bs) m t) * ↑(T.F 1 t)
+MixedLoewner.Crossings.SeamedChain.winding_bound {n : ℕ} (C : MixedLoewner.Crossings.SeamedChain n) {k : ℤ}
+  (hw : (C.pair n ⋯).Winds k) :
+  ∃ X,
+    (∀ (t : ℝ), t ∈ X ↔ t ∈ Set.Ioo 0 (2 * Real.pi) ∧ C.F 0 t = 0) ∧
+      ∑ t ∈ X, MixedLoewner.Crossings.PeriodicDifferentialChain.credit n (C.order 0 t) ≤ 2 * k
+MixedLoewner.AngularSubresultant.PeriodicChainFunctions.shifted_winding_bound_of_input {n : ℕ}
+  {p q : MixedLoewner.AngularSubresultant.Row} {f : ℝ → ℝ}
+  (C : MixedLoewner.AngularSubresultant.PeriodicChainFunctions n p q f (2 * Real.pi)) (hf : f ≠ 0) :
+  ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∃ B k X,
+      B.Winds k ∧
+        (∀ (t : ℝ), t ∈ X ↔ t ∈ Set.Ioo 0 (2 * Real.pi) ∧ f (t + s) = 0) ∧
+          ∑ t ∈ X,
+              MixedLoewner.Crossings.PeriodicDifferentialChain.credit n
+                (MixedLoewner.Crossings.scalarData f (t + s)).1 ≤
+            2 * k
+MixedLoewner.PuiseuxSheets.eventually_physical_ray_bound (A : MixedLoewner.PuiseuxSheets.GermPair) (x : A.Node)
+  (bs : List ℂ) (horder : bs.length = A.cs.length)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex (MixedLoewner.PuiseuxSheets.realInput A.input))))
+  (g : ℝ → ℝ → ℂ) (c : MixedLoewner.ChartAssembly.Comparisons)
+  (terms :
+    ∀ (y : A.Node),
+      ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        MixedLoewner.PolynomialSites.FaceTerminals c y.g A.cs.length (y.charge (A.Q.system.sliceWeight t (g t)))) :
+  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∑ z ∈ A.Q.system.sliceSites x.bc x.p t, MixedLoewner.Crossings.crossingCharge (g t) z ≤ ↑A.cs.length - ↑x.inputCount
+MixedLoewner.PuiseuxSheets.single_factor_sector_bound (A : MixedLoewner.PuiseuxSheets.GermPair) (β : ℂ) (c : ℝ)
+  (hc : A.cs = [c]) (hm : 1 < A.axisMass)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed [β]
+        (MixedLoewner.Analytic.asComplex (MixedLoewner.PuiseuxSheets.realInput A.input)))) :
+  ∃ R,
+    0 < R ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ R →
+            ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              MixedLoewner.Analytic.chartCharge
+                  (fun v =>
+                    let w := { re := ρ, im := ρ * v };
+                    { re := MixedLoewner.PuiseuxSheets.realInput A.output w,
+                      im := (fderiv ℝ (MixedLoewner.PuiseuxSheets.realInput A.input) w) 1 })
+                  δ ≤
+                1 - ↑A.axisRealCount
+MixedLoewner.RamifiedTrace.terminal_signed_modes {d e h δ : ℕ} (he : 0 < e) (hδ : 0 < δ) (v w : Fin d → ℝ)
+  (hv : Function.Injective v) (hw : ∀ (i : Fin d), 0 < w i) {a : ℝ} {b path B : ℝ → ℝ} {F : ℂ → ℝ} {G : ℝ × ℝ → ℝ}
+  (hB : AnalyticAt ℝ B 0) (hp : AnalyticAt ℝ path 0) (p0 : path 0 = a) (hG : AnalyticAt ℝ G (0, a))
+  (car : MixedLoewner.Characteristic.Carries b e (e + δ) (e * (d - 1) + h + d * (e + δ)) a F G)
+  (regular :
+    ∀ᶠ (z : ℝ × ℝ) in nhds (0, a), 0 < z.1 → AnalyticAt ℝ F (MixedLoewner.Characteristic.polyChart b e (e + δ) z))
+  (U : Fin d → ℝ → ℝ) (hU : ∀ (i : Fin d), AnalyticAt ℝ (U i) 0)
+  (matchInput :
+    ∀ (l : ℕ),
+      l + 1 < d →
+        ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          t ^ (e * (2 * d - 1) - e * l) *
+              MixedLoewner.RamifiedTrace.inputTrace v l e (↑(2 * d - 1))
+                (fun i => MixedLoewner.RamifiedTrace.centerMultiplier e (v i) B) U t =
+            MixedLoewner.Characteristic.verticalDerivs l F
+              (MixedLoewner.Characteristic.polyChart b e (e + δ) (t, path t))) :
+  let k := e * (2 * d - 1);
+  let W := fun r η => k + (h + (r + 1) * δ) - e * d + η * r;
+  (∀ (r s η : ℕ), r < s → 0 < η → W r η < W s η) ∧
+    ∃ K,
+      (∀ (i : Fin d), K 0 i =ᶠ[nhds 0] U i) ∧
+        (∀ (i : Fin d), K (Fin.last d) i =ᶠ[nhds 0] fun x => 0) ∧
+          ∀ (r : Fin d),
+            0 < ↑r →
+              ∃ φ c,
+                0 < c ∧
+                  (∀ (i : Fin d), ∀ᶠ (x : ℝ) in nhdsWithin 0 (Set.Ioi 0), AnalyticAt ℝ (φ i) x) ∧
+                    (∀ (i : Fin d),
+                        ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                          φ i (MixedLoewner.RamifiedTrace.characteristicAbscissa e (v i) B t) =
+                            t ^ k * (K r.castSucc i t - K r.succ i t)) ∧
+                      ∀ (η : ℕ),
+                        0 < η →
+                          ∃ A,
+                            ∀ (u : ℝ),
+                              AnalyticAt ℝ A (0, u) ∧
+                                A (0, u) = u ^ ↑r * (c * iteratedDeriv (d - 1 - ↑r) (fun x => G (0, x)) a) ∧
+                                  MixedLoewner.Characteristic.Carries (MixedLoewner.Characteristic.centerHeight B e) e
+                                    (e + η) (W (↑r) η) u
+                                    (MixedLoewner.Characteristic.characteristicY v w
+                                      (MixedLoewner.Characteristic.kernel v φ))
+                                    A
+MixedLoewner.RamifiedTrace.raw_chart_m5 {d L r s e δ h n : ℕ} (dim : L + r + 1 = d) (hs : s ≤ r) (he : 0 < e)
+  (hδ : 0 < δ) (v w : Fin d → ℝ) (hv : Function.Injective v) (hw : ∀ (i : Fin d), 0 < w i) {U : ℂ → ℝ}
+  {p : FormalMultilinearSeries ℝ ℂ ℝ} (hU : HasFPowerSeriesAt U p 0) (zero : ∀ l < 2 * d - 1, p l = 0) {a : ℝ}
+  {b path : ℝ → ℝ} (hb : AnalyticAt ℝ b 0) (hp : AnalyticAt ℝ path 0) (p0 : path 0 = a) (φ V : Fin d → ℝ → ℝ)
+  (hV : ∀ (i : Fin d), AnalyticAt ℝ (V i) 0)
+  (shape : ∀ (i : Fin d) (x : ℝ), φ i x = (x ^ (↑e)⁻¹) ^ (e * (2 * d - 1)) * V i (x ^ (↑e)⁻¹)) {G Q : ℝ × ℝ → ℝ}
+  (hG : AnalyticAt ℝ G (0, a)) (hQ : AnalyticAt ℝ Q (0, a))
+  (input :
+    MixedLoewner.Characteristic.Carries (MixedLoewner.Characteristic.centerHeight b e) e (e + δ)
+      (e * (d - 1) + h + d * (e + δ)) a (U - MixedLoewner.Characteristic.kernel v φ) G)
+  (old :
+    MixedLoewner.Characteristic.Carries (MixedLoewner.Characteristic.centerHeight b e) e (e + δ)
+      (e * (d - 1) + r * δ + n) a
+      (MixedLoewner.Characteristic.characteristicY v w (MixedLoewner.Characteristic.kernel v φ)) Q) :
+  let k := e * (2 * d - 1);
+  let B := MixedLoewner.RamifiedTrace.shiftedHeight b path δ;
+  let m := h + (r + 1) * δ;
+  ∃ ψ C,
+    0 < C ∧
+      (∀ (heig : ↑(2 * d - 1) ≤ ↑k / ↑e + ↑m / ↑e),
+          C = MixedLoewner.RamifiedTrace.inputMultiplier dim v w hv hw (↑k / ↑e + ↑m / ↑e) heig) ∧
+        (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            ∀ᶠ (z : ℂ) in nhds (MixedLoewner.RamifiedTrace.centerPoint e B t),
+              MixedLoewner.Characteristic.characteristicH v (MixedLoewner.Characteristic.kernel v ψ) z = 0) ∧
+          (∀ j < d - s,
+              ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                MixedLoewner.Characteristic.verticalDerivs j (MixedLoewner.Characteristic.kernel v ψ)
+                    (MixedLoewner.RamifiedTrace.centerPoint e B t) =
+                  MixedLoewner.Characteristic.verticalDerivs j U (MixedLoewner.RamifiedTrace.centerPoint e B t)) ∧
+            (∀ j < s,
+                ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), MixedLoewner.RamifiedTrace.nextPhysical v w ψ j e B t = 0) ∧
+              MixedLoewner.RamifiedTrace.CarriesRank v w ψ ⟨r, ⋯⟩ e k (min m n) B
+                ((if m ≤ n then C * iteratedDeriv L (fun x => G (0, x)) a else 0) +
+                  if n ≤ m then iteratedDeriv r (fun x => Q (0, x)) a else 0)
+MixedLoewner.Characteristic.raw_first_shear_global {d e s h : ℕ} (hd : 0 < d) (he : 0 < e) (hes : e < s)
+  (c w : Fin d → ℝ) (hw : ∑ i, w i = 1) {B b' : ℝ → ℝ} (hb : AnalyticAt ℝ b' 0) (h0 : b' 0 = 0)
+  (hB : ∀ᶠ (t : ℝ) in nhds 0, HasDerivAt B (↑e * t ^ (e - 1) * b' t) t) {F : ℂ → ℝ} {A P : ℝ × ℝ → ℝ}
+  (hA : AnalyticAt ℝ A (0, 0)) (hP : AnalyticAt ℝ P (0, 0))
+  (hF : ∀ᶠ (z : ℝ × ℝ) in nhds (0, 0), 0 < z.1 → AnalyticAt ℝ F (MixedLoewner.Characteristic.polyChart B e s z))
+  (hraw : MixedLoewner.Characteristic.Carries B e s 0 0 F A)
+  (hproj : MixedLoewner.Characteristic.Carries B e s h 0 (MixedLoewner.Characteristic.characteristicH c F) P)
+  (q : Polynomial ℝ) (hq : q ≠ 0) (hp0 : (fun a => P (0, a)) =ᶠ[nhds 0] fun a => Polynomial.eval a q)
+  (traces :
+    ∀ j < d,
+      ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        MixedLoewner.Characteristic.verticalDerivs j F (MixedLoewner.Characteristic.polyChart B e s (t, 0)) = 0)
+  (hline : ∀ (v : ℝ), AnalyticAt ℝ (MixedLoewner.Characteristic.rawCorrected c w B b' e s h F P) (0, v)) :
+  ∃ Z,
+    ∀ (v : ℝ),
+      AnalyticAt ℝ Z (0, v) ∧
+        Z (0, v) = ↑(h + s) / ↑e * Polynomial.eval v (MixedLoewner.Characteristic.zeroPrimitive q) ∧
+          ∀ᶠ (z : ℝ × ℝ) in nhds (0, v),
+            MixedLoewner.Characteristic.rawCorrected c w B b' e s h F P z = z.1 ^ (h + (s - e)) * Z z
+MixedLoewner.PuiseuxSheets.MeasuredChart.tied_measured (D : MixedLoewner.PuiseuxSheets.MeasuredChart) {Y : ℂ → ℝ}
+  {Z : ℝ × ℝ → ℝ} {k : ℕ} (fit : D.Fits Y Z k)
+  (iso : ∀ᶠ (w : ℂ) in nhds 0, w ≠ 0 → MixedLoewner.PuiseuxSheets.realInput D.F w = 0 → Y w ≠ 0) {Q J : Polynomial ℝ}
+  (hQ : 0 < Q.natDegree) {a : ℝ} (ha : 0 < a) (hJ : Polynomial.derivative J = D.face)
+  (hz : ∀ (v : ℝ), AnalyticAt ℝ Z (0, v) ∧ Z (0, v) = a * Polynomial.eval v J + Polynomial.eval v Q) :
+  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    D.measure Y t ≤ ↑Q.natDegree + 1 ∧ (D.measure Y t = ↑Q.natDegree + 1 → 0 < D.face.leadingCoeff * Q.leadingCoeff)
+'MixedLoewner.Analytic.single_factor_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.SlopeOperator.physical_global_angular_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.Crossings.SeamedChain.winding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Analytic.Gradient.single_factor_half_branches {u : ℂ → ℝ} (hu : AnalyticAt ℝ u 0) {β : ℂ} (hb : ‖β‖ < 1)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed [β] (MixedLoewner.Analytic.asComplex u))) :
+  ∃ b,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed [β] (MixedLoewner.Analytic.asComplex u)) (↑b - 1) ∧
+      Nonempty (MixedLoewner.Analytic.Gradient.LevelHalfBranches u (2 * b))
+MixedLoewner.SlopeOperator.homogeneous_mixed_bound (b : ℂ) (bs : List ℂ) (hb : ∀ a ∈ b :: bs, ‖a‖ < 1) (M : ℕ)
+  (P : ContinuousMultilinearMap ℝ (fun x => ℂ) ℝ)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.SlopeOperator.inputDiagonal P))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex
+        (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.SlopeOperator.inputDiagonal P)) k ∧
+      -↑(b :: bs).length ≤ k
+MixedLoewner.SlopeOperator.regular_effective_index_iff {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (bs : List ℂ) {M : ℕ} (he : MixedLoewner.Analytic.EffectiveDegree p bs M)
+  (hr : ∀ (z : ℂ), ‖z‖ = 1 → MixedLoewner.Analytic.mixed bs (MixedLoewner.SlopeOperator.inputDiagonal (p M)) z ≠ 0)
+  (k : ℤ) :
+  MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex u)) k ↔
+    MixedLoewner.Analytic.HasLocalIndex
+      (MixedLoewner.Analytic.mixed bs (MixedLoewner.SlopeOperator.inputDiagonal (p M))) k
+MixedLoewner.SlopeOperator.singular_physical_winding (b : ℂ) (bs : List ℂ) (hb : ∀ a ∈ b :: bs, ‖a‖ < 1) (m : ℕ)
+  (hm : bs.length ≤ m) (P : ContinuousMultilinearMap ℝ (fun x => ℂ) ℝ)
+  (hn : MixedLoewner.SlopeOperator.angularInput P ≠ 0) (H : ℂ → ℂ) (hH : ∀ (t : ℝ), AnalyticAt ℂ H ↑t)
+  (hper : Function.Periodic H ↑(2 * Real.pi))
+  (htrace :
+    ∀ (t : ℝ),
+      H ↑t =
+        MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.SlopeOperator.inputDiagonal P)
+          (MixedLoewner.SlopeOperator.angle t))
+  (w : ℤ)
+  (hw :
+    ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0), MixedLoewner.Analytic.angularWinding (fun t => H { re := t, im := h }) w) :
+  ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∃ X,
+      (∀ (t : ℝ), t ∈ X ↔ t ∈ Set.Ioo 0 (2 * Real.pi) ∧ MixedLoewner.SlopeOperator.angularInput P (t + s) = 0) ∧
+        ∑ t ∈ X,
+            MixedLoewner.Crossings.PeriodicDifferentialChain.credit bs.length
+              (MixedLoewner.Crossings.scalarData (MixedLoewner.SlopeOperator.angularInput P) (t + s)).1 ≤
+          2 * (w + ↑(b :: bs).length)
+MixedLoewner.Analytic.analytic_projective_tangent_bound {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ a ∈ b :: bs, ‖a‖ < 1) (e : ℕ) (hm : bs.length ≤ e)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)))
+  {k : ℤ}
+  (hk :
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)) k) :
+  let P := p (e + (b :: bs).length);
+  ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∃ Y,
+      (∀ (t : ℝ), t ∈ Y ↔ t ∈ Set.Ioo 0 Real.pi ∧ MixedLoewner.SlopeOperator.angularInput P (t + s) = 0) ∧
+        ∑ t ∈ Y,
+            MixedLoewner.Analytic.tangentCredit (b :: bs).length
+              (Polynomial.rootMultiplicity 0
+                (MixedLoewner.SlopeOperator.inputSlope P (MixedLoewner.SlopeOperator.angle (t + s)))) ≤
+          k + ↑(b :: bs).length
+MixedLoewner.Analytic.analytic_projective_packet_bound {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ a ∈ b :: bs, ‖a‖ < 1) (e : ℕ) (hm : bs.length ≤ e)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)))
+  {k : ℤ}
+  (hk :
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)) k)
+  (W :
+    MixedLoewner.Analytic.AngularPacketWindow
+      (MixedLoewner.Analytic.initialAngular (MixedLoewner.Analytic.outputTaylor p (b :: bs)) e)) :
+  let P := p (e + (b :: bs).length);
+  ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∃ Y,
+      (∀ (t : ℝ), t ∈ Y ↔ t ∈ Set.Ioo 0 Real.pi ∧ MixedLoewner.SlopeOperator.angularInput P (t + s) = 0) ∧
+        ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∑ t ∈ Y,
+                MixedLoewner.Analytic.tangentCredit (b :: bs).length
+                  (Polynomial.rootMultiplicity 0
+                    (MixedLoewner.SlopeOperator.inputSlope P (MixedLoewner.SlopeOperator.angle (t + s)))) +
+              ↑(MixedLoewner.Analytic.inwardMass (MixedLoewner.Analytic.outputTaylor p (b :: bs)) e ρ W.rad) ≤
+            k + ↑(b :: bs).length
+MixedLoewner.Analytic.mixed_bound_of_tangent_orders_le_twice {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ a ∈ b :: bs, ‖a‖ < 1) {M : ℕ}
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) M)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)))
+  (cap :
+    ∀ (t : ℝ),
+      MixedLoewner.SlopeOperator.angularInput (p M) t = 0 →
+        (MixedLoewner.Crossings.scalarData (MixedLoewner.SlopeOperator.angularInput (p M)) t).1 ≤
+          2 * (b :: bs).length) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)) k ∧
+      -↑(b :: bs).length ≤ k
+MixedLoewner.PuiseuxSheets.sector_bound_of_mass_succ (A : MixedLoewner.PuiseuxSheets.GermPair) {d : ℕ} (hd : 0 < d)
+  (c w : Fin d → ℝ) (perm : A.cs.Perm (List.map c Finset.univ.toList)) (hw : ∑ i, w i = 1) (bs : List ℂ)
+  (hlen : bs.length = d)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex (MixedLoewner.PuiseuxSheets.realInput A.input))))
+  (hm : A.axisMass = d + 1) :
+  ∃ R,
+    0 < R ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ R →
+            ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              MixedLoewner.Analytic.chartCharge
+                  (fun v =>
+                    let z := { re := ρ, im := ρ * v };
+                    { re := MixedLoewner.PuiseuxSheets.realInput A.output z,
+                      im :=
+                        MixedLoewner.Characteristic.characteristicY c w (MixedLoewner.PuiseuxSheets.realInput A.input)
+                          z })
+                  δ ≤
+                ↑d - ↑A.axisRealCount
+'MixedLoewner.Analytic.analytic_projective_tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.Analytic.analytic_projective_packet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.Analytic.Gradient.single_factor_half_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.SlopeOperator.homogeneous_mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.PuiseuxSheets.sector_bound_of_all_real_input (A : MixedLoewner.PuiseuxSheets.GermPair) {d : ℕ} (hd : 0 < d)
+  (c w : Fin d → ℝ) (perm : A.cs.Perm (List.map c Finset.univ.toList)) (hw : ∑ i, w i = 1) (bs : List ℂ)
+  (hlen : bs.length = d)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex (MixedLoewner.PuiseuxSheets.realInput A.input))))
+  (high : d < A.axisMass) (hreal : A.axisRealCount = A.axisMass) :
+  ∃ R,
+    0 < R ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ R →
+            ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              MixedLoewner.Analytic.chartCharge
+                  (fun v =>
+                    let z := { re := ρ, im := ρ * v };
+                    { re := MixedLoewner.PuiseuxSheets.realInput A.output z,
+                      im :=
+                        MixedLoewner.Characteristic.characteristicY c w (MixedLoewner.PuiseuxSheets.realInput A.input)
+                          z })
+                  δ ≤
+                ↑d - ↑A.axisMass
+'MixedLoewner.PuiseuxSheets.sector_bound_of_all_real_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedLoewner.Analytic.Gradient.LevelHalfBranches.componentEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherAlgebraicOrientationBound :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.HarmonicTail.HigherAlgebraicOrientationBound
+'MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherAlgebraicOrientationBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.Characteristic.mixed_bound_of_bounded_effective_input {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt U p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ x ∈ b :: bs, ‖x‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex U)))
+  {Mmax : ℕ} (capTest : MixedLoewner.Characteristic.BoundedPreparedSectorCap (b :: bs).length Mmax)
+  (small : e + (b :: bs).length ≤ Mmax) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex U)) k ∧
+      -↑(b :: bs).length ≤ k
+'MixedLoewner.Characteristic.mixed_bound_of_bounded_effective_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.Characteristic.mixed_order_three_of_tangent_multiplicity_le_seven {U : ℂ → ℝ}
+  {p : FormalMultilinearSeries ℝ ℂ ℝ} (hp : HasFPowerSeriesAt U p 0) (b c v : ℂ) (hb : ∀ x ∈ [b, c, v], ‖x‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p [b, c, v] (e + 3))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed [b, c, v] (MixedLoewner.Analytic.asComplex U)))
+  (tangent :
+    ∀ (t : ℝ),
+      Polynomial.rootMultiplicity 0
+          (MixedLoewner.SlopeOperator.inputSlope (p (e + 3)) (MixedLoewner.SlopeOperator.angle t)) ≤
+        7) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed [b, c, v] (MixedLoewner.Analytic.asComplex U)) k ∧
+      -3 ≤ k
+'MixedLoewner.Characteristic.mixed_order_three_of_tangent_multiplicity_le_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.Characteristic.analytic_failure_has_higher_exit {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt U p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ x ∈ b :: bs, ‖x‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex U)))
+  {k : ℤ}
+  (hk :
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex U)) k)
+  (bad : k < -↑(b :: bs).length) :
+  let l := b :: bs;
+  let M := e + l.length;
+  3 ≤ l.length ∧
+    ∃ t,
+      2 * l.length <
+          Polynomial.rootMultiplicity 0
+            (MixedLoewner.SlopeOperator.inputSlope (p M) (MixedLoewner.SlopeOperator.angle t)) ∧
+        ∃ D P,
+          P.pair.P.system.chartWeight 0 P.pair.P.e = P.pair.P.e * M ∧
+            ∃ (h : P.pair.cs.length < P.pair.axisMass),
+              MixedLoewner.Characteristic.HigherExitWitness P.pair
+                (MixedLoewner.Characteristic.characteristicY (fun i => D.c i + P.shear) D.w
+                  (MixedLoewner.PuiseuxSheets.realInput P.pair.input))
+                h
+'MixedLoewner.Characteristic.analytic_failure_has_higher_exit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherNormalizedExteriorBound :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.HarmonicTail.HigherNormalizedExteriorBound
+'MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherNormalizedExteriorBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherNormalizedFiberBound :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.HarmonicTail.HigherNormalizedFiberBound
+'MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherNormalizedFiberBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherNormalizedMonicAlgebraBound :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.HarmonicTail.HigherNormalizedMonicAlgebraBound
+'MixedLoewner.HarmonicTail.mixedIndexBound_iff_higherNormalizedMonicAlgebraBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.HarmonicTail.ncard_normalized_tail_fiber_le (ts : List (ℝ × ℕ × ℕ)) (tail : List ℂ) (n : ℕ)
+  (degree :
+    MixedLoewner.CartesianPolynomial.ceiling
+        (MixedLoewner.CartesianPolynomial.mixedTerms (0 :: tail) (MixedLoewner.CartesianPolynomial.lift ts)) <
+      n)
+  (v : ℂ) :
+  let bs := 0 :: tail;
+  {z |
+        MixedLoewner.Analytic.mixed bs
+            (MixedLoewner.Analytic.asComplex (MixedLoewner.Analytic.harmonicTailInput ts bs n)) z =
+          v}.ncard ≤
+    n ^ 2
+'MixedLoewner.HarmonicTail.ncard_normalized_tail_fiber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Analytic.mixed_bound_of_fractional_growth {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ v ∈ b :: bs, ‖v‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)))
+  {L C : ℝ} (hC : 0 < C)
+  (lower :
+    ∀ᶠ (z : ℂ) in nhds 0, C * ‖z‖ ^ L ≤ ‖MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u) z‖)
+  (size : L < ↑e + 1 + 1 / ↑e) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)) k ∧
+      -↑(b :: bs).length ≤ k
+'MixedLoewner.Analytic.mixed_bound_of_fractional_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Characteristic.mixed_index_bound_order_two (U : ℂ → ℝ) (b c : ℂ) (hU : AnalyticAt ℝ U 0) (hb : ‖b‖ < 1)
+  (hc : ‖c‖ < 1)
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed [b, c] (MixedLoewner.Analytic.asComplex U))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed [b, c] (MixedLoewner.Analytic.asComplex U)) k ∧
+      -2 ≤ k
+'MixedLoewner.Characteristic.mixed_index_bound_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Characteristic.excess_sector_of_bad_index {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt U p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ x ∈ b :: bs, ‖x‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex U)))
+  {k : ℤ}
+  (hk :
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex U)) k)
+  (bad : k < -↑(b :: bs).length) :
+  let l := b :: bs;
+  let P := p (e + l.length);
+  3 ≤ l.length ∧
+    ∃ t a,
+      2 * l.length + 2 * a <
+          Polynomial.rootMultiplicity 0 (MixedLoewner.SlopeOperator.inputSlope P (MixedLoewner.SlopeOperator.angle t)) ∧
+        ∀
+          (D :
+            MixedLoewner.Characteristic.CharacteristicData fun i =>
+              MixedLoewner.Characteristic.cayley
+                ((MixedLoewner.SlopeOperator.rotateFactors (MixedLoewner.SlopeOperator.angle t) l).get i))
+          (ε : ℝ),
+          0 < ε →
+            ∃ δ,
+              0 < δ ∧
+                δ < ε ∧
+                  ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                    MixedLoewner.Analytic.chartCharge
+                        (MixedLoewner.Characteristic.physicalSector
+                          (D.sectorField (MixedLoewner.Characteristic.rotInput (MixedLoewner.SlopeOperator.angle t) U))
+                          ρ)
+                        δ =
+                      ↑(Polynomial.rootMultiplicity 0
+                              (MixedLoewner.SlopeOperator.inputSlope P (MixedLoewner.SlopeOperator.angle t))) -
+                          ↑l.length -
+                        2 * ↑a
+'MixedLoewner.Characteristic.excess_sector_of_bad_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Analytic.positive_mixed_index_bound_order_two (U : ℂ → ℝ) (b c : ℂ) (hU : AnalyticAt ℝ U 0) (hb : ‖b‖ < 1)
+  (hc : ‖c‖ < 1)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.positiveMixed [b, c] (MixedLoewner.Analytic.asComplex U))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.positiveMixed [b, c] (MixedLoewner.Analytic.asComplex U))
+        k ∧
+      k ≤ 2
+'MixedLoewner.Analytic.positive_mixed_index_bound_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.PuiseuxSheets.sector_bound_order_two (A : MixedLoewner.PuiseuxSheets.GermPair) (c w : Fin 2 → ℝ)
+  (hc : Function.Injective c) (hw : ∀ (i : Fin 2), 0 < w i) (perm : A.cs.Perm (List.map c Finset.univ.toList))
+  (hs : ∑ i, w i = 1) (bs : List ℂ) (hlen : bs.length = 2)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero
+      (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex (MixedLoewner.PuiseuxSheets.realInput A.input))))
+  (iso :
+    ∀ᶠ (z : ℂ) in nhds 0,
+      z ≠ 0 →
+        MixedLoewner.PuiseuxSheets.realInput A.output z = 0 →
+          MixedLoewner.Characteristic.characteristicY c w (MixedLoewner.PuiseuxSheets.realInput A.input) z ≠ 0)
+  (hm : 2 < A.axisMass) :
+  ∃ R,
+    0 < R ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          δ ≤ R →
+            ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              MixedLoewner.Analytic.chartCharge
+                  (fun v =>
+                    let z := { re := ρ, im := ρ * v };
+                    { re := MixedLoewner.PuiseuxSheets.realInput A.output z,
+                      im :=
+                        MixedLoewner.Characteristic.characteristicY c w (MixedLoewner.PuiseuxSheets.realInput A.input)
+                          z })
+                  δ ≤
+                2 - ↑A.axisRealCount
+'MixedLoewner.PuiseuxSheets.sector_bound_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Analytic.mixed_bound_of_higher_transverse_tangents {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ v ∈ b :: bs, ‖v‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)))
+  (test :
+    ∀ (t : ℝ),
+      2 * (b :: bs).length <
+          Polynomial.rootMultiplicity 0
+            (MixedLoewner.SlopeOperator.inputSlope (p (e + (b :: bs).length)) (MixedLoewner.SlopeOperator.angle t)) →
+        MixedLoewner.Analytic.HasHigherTransverseJet (MixedLoewner.Analytic.outputTaylor p (b :: bs)) e
+          (MixedLoewner.SlopeOperator.angle t)) :
+  ∃ I,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)) I ∧
+      -↑(b :: bs).length ≤ I
+'MixedLoewner.Analytic.mixed_bound_of_higher_transverse_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.Analytic.mixed_bound_of_one_order_growth {u : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt u p 0) (b : ℂ) (bs : List ℂ) (hb : ∀ v ∈ b :: bs, ‖v‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p (b :: bs) (e + (b :: bs).length))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)))
+  {C : ℝ} (hC : 0 < C)
+  (lower :
+    ∀ᶠ (z : ℂ) in nhds 0,
+      C * ‖z‖ ^ (e + 1) ≤ ‖MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u) z‖) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed (b :: bs) (MixedLoewner.Analytic.asComplex u)) k ∧
+      -↑(b :: bs).length ≤ k
+'MixedLoewner.Analytic.mixed_bound_of_one_order_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.Analytic.radial_power_attains_lower_bound (d : ℕ) (hd : 0 < d) :
+  let F :=
+    MixedLoewner.Analytic.mixed (List.replicate d 0) (MixedLoewner.Analytic.asComplex fun z => Complex.normSq z ^ d);
+  MixedLoewner.Analytic.IsolatedZero F ∧ MixedLoewner.Analytic.HasLocalIndex F (-↑d)
+'MixedLoewner.Analytic.radial_power_attains_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.HarmonicTail.mixedIndexBound_iff_finiteAlgebraIndexBound :
+  MixedLoewner.Analytic.MixedIndexBound ↔ MixedLoewner.HarmonicTail.FiniteAlgebraIndexBound
+'MixedLoewner.HarmonicTail.mixedIndexBound_iff_finiteAlgebraIndexBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.CartesianPolynomial.mixedIndexBound_iff_wirtingerRegularFiberBound :
+  MixedLoewner.Analytic.MixedIndexBound ↔
+    MixedLoewner.CartesianPolynomial.RegularFiberBoundWith MixedLoewner.CartesianPolynomial.wirtingerRegularCount
+'MixedLoewner.CartesianPolynomial.mixedIndexBound_iff_wirtingerRegularFiberBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.Characteristic.order_three_analytic_obstruction {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ}
+  (hp : HasFPowerSeriesAt U p 0) (b c v : ℂ) (hb : ∀ x ∈ [b, c, v], ‖x‖ < 1) (e : ℕ)
+  (he : MixedLoewner.Analytic.EffectiveDegree p [b, c, v] (e + 3))
+  (hi : MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed [b, c, v] (MixedLoewner.Analytic.asComplex U)))
+  {k : ℤ}
+  (hk :
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed [b, c, v] (MixedLoewner.Analytic.asComplex U)) k)
+  (bad : k < -3) :
+  ∃ t,
+    6 <
+        Polynomial.rootMultiplicity 0
+          (MixedLoewner.SlopeOperator.inputSlope (p (e + 3)) (MixedLoewner.SlopeOperator.angle t)) ∧
+      ∃ D P,
+        ∃ (h : P.pair.cs.length < P.pair.axisMass),
+          ∃ y,
+            (P.pair.axisNode h).Reaches y ∧
+              ∃ a,
+                Polynomial.eval a y.g ≠ 0 ∧
+                  5 ≤ Polynomial.rootMultiplicity a (Polynomial.derivative y.g) ∧
+                    3 ≤ y.childOddCount a ∧
+                      6 ≤ y.g.natDegree ∧
+                        ∃ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                          y.exitCap 2 a <
+                            y.siteCharge
+                              (MixedLoewner.Characteristic.characteristicY (fun i => D.c i + P.shear) D.w
+                                (MixedLoewner.PuiseuxSheets.realInput P.pair.input))
+                              s a
+'MixedLoewner.Characteristic.order_three_analytic_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MixedLoewner.Characteristic.mixed_order_three_of_effective_degree_le_seven {U : ℂ → ℝ}
+  {p : FormalMultilinearSeries ℝ ℂ ℝ} (hp : HasFPowerSeriesAt U p 0) (b c v : ℂ) (hb : ∀ x ∈ [b, c, v], ‖x‖ < 1) {M : ℕ}
+  (he : MixedLoewner.Analytic.EffectiveDegree p [b, c, v] M) (small : M ≤ 7)
+  (hi :
+    MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed [b, c, v] (MixedLoewner.Analytic.asComplex U))) :
+  ∃ k,
+    MixedLoewner.Analytic.HasLocalIndex (MixedLoewner.Analytic.mixed [b, c, v] (MixedLoewner.Analytic.asComplex U)) k ∧
+      -3 ≤ k
+'MixedLoewner.Characteristic.mixed_order_three_of_effective_degree_le_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
