@@ -1,6 +1,6 @@
 # The mixed Loewner inequality for real analytic functions
 
-*Contributed by Ao Shen Hristo Sendov*
+*Contributed by Ao Shen and Hristo Sendov*
 
 
 [Paper (PDF)](manuscript/mixed-loewner.pdf) · [Main statements in Lean](MixedLoewner/MainStatements.lean) · [Proofs in Lean](MixedLoewner/MainProofs.lean) · [Paper-to-Lean proof map](manuscript/PROOF_MAP.md)
