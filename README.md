@@ -31,7 +31,7 @@ On a shrinking circle, rescale $BU$ so that its leading term is $BU\_n$ on the u
 
 For $n\\ge 2d-1$, a chain of real differential operators with positive recurrence coefficients bounds the displaced winding. Near a tangent line of high multiplicity, the proof follows the Puiseux branches on each ray to the scales at which they separate. A signed crossing estimate supplies the remaining contribution from that ray. Summing over both rays of each tangent line gives Theorem B. The branch number is nonnegative, giving Theorem A in this range. In the remaining degrees, the elementary winding bound $-(n-d)$ already suffices. [Detailed correspondence with Lean](manuscript/PROOF_MAP.md)
 
-For the pure derivative, setting every $\\beta\_j=0$ and conjugating gives $\\mathrm{ind}*0(\\partial*{\\bar z}^{d}U)\\le d$. The repository also proves refinements for real polynomials. For a homogeneous real polynomial of degree at least $2d-1$ whose mixed derivative is nonzero on the unit circle, the lower bound is the total multiplicity of its real zero lines minus $d$. [Pure and polynomial statements](MixedLoewner/MainStatements.lean)
+For the pure derivative, setting every $\\beta\_j=0$ and conjugating gives $`\mathrm{ind}_0(\partial_{\bar z}^{d}U)\le d`$. The repository also proves refinements for real polynomials. For a homogeneous real polynomial of degree at least $2d-1$ whose mixed derivative is nonzero on the unit circle, the lower bound is the total multiplicity of its real zero lines minus $d$. [Pure and polynomial statements](MixedLoewner/MainStatements.lean)
 
 ## Discussion of the Lean formalization
 
