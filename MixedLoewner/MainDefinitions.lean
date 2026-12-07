@@ -31,11 +31,6 @@ def mixed : List ℂ → (ℂ → ℂ) → ℂ → ℂ
 /-- Regard a real-valued potential as a complex-valued function with zero imaginary part. -/
 def asComplex (u : ℂ → ℝ) (z : ℂ) : ℂ := u z
 
-/-- The d-fold iterate of ∂z̄, with the identity at order zero. -/
-def positivePowers : ℕ → (ℂ → ℂ) → ℂ → ℂ
-  | 0, f => f
-  | n+1, f => dbar (positivePowers n f)
-
 /-- The field vanishes at the origin and is nonzero throughout some punctured disk. -/
 def IsolatedZero (f : ℂ → ℂ) : Prop :=
   f 0 = 0 ∧ ∃ ε : ℝ, 0 < ε ∧ ∀ z : ℂ, 0 < ‖z‖ → ‖z‖ < ε → f z ≠ 0

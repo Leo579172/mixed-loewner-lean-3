@@ -54,6 +54,7 @@
 \DeclareMathOperator{\wind}{wind}
 \DeclareMathOperator{\ind}{ind}
 \DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Wr}{Wr}
 \newcommand{\dz}{\partial_z}
 \newcommand{\dzb}{\partial_{\bar z}}
 \newcommand{\Hop}{H_{\mathrm{op}}}
@@ -119,12 +120,11 @@ $\B=\prod_{j=1}^{d}(\partial_z+\beta_j\partial_{\bar z})$ with complex constants
 If the complex-valued function $\B U$ has an isolated zero at the origin, then its index there is at
 least $-d$. For $\B=\partial_z^d$ this inequality is equivalent to a conjecture of Loewner on the index of
 $\partial_{\bar z}^du$, which for $d=2$ is the local statement behind Carath\'eodory's conjecture on umbilic
-points. If moreover the lowest-degree homogeneous part of $U$ that is not annihilated by $\B$ has degree
-$n\ge2d-1$, the index is at least $b(U^{\mathrm{eff}})-d$. Here $U^{\mathrm{eff}}$ is obtained from $U$ by discarding
-its homogeneous parts of degree $<n$ (which $\B$ annihilates), and $b(U^{\mathrm{eff}})$ is half the number of real
+points. Moreover, the index is at least $b(U^{\mathrm{eff}})-d$. Here $n$ is the degree of the lowest-degree
+homogeneous part of $U$ that is not annihilated by $\B$, $U^{\mathrm{eff}}$ is obtained from $U$ by discarding its
+homogeneous parts of degree $<n$ (which $\B$ annihilates), and $b(U^{\mathrm{eff}})$ is half the number of real
 half-branches of the zero set of $U^{\mathrm{eff}}$ through the origin, counted with multiplicity; the truncation cannot
-be omitted. This text gives a complete proof of both
-statements. 
+be omitted, and no restriction on $n$ is needed. This text gives a complete proof of both statements.
 \end{abstract}
 
 \setcounter{tocdepth}{2}
@@ -150,13 +150,14 @@ the correctness of the formalized statements, and their
 correspondence with the results stated in this paper.
 
 \section*{Acknowledgement}
-The second human contributor thanks Daxing Li for his support on this project.
+The second human contributor thanks Daxing Li for his technical support on Lean formalization.
 
 \newpage
 
 \input{part0_intro}
 \input{part1_background}
 \input{part2_homogeneous}
+\input{part2b_lowdegrees}
 \input{part3a_local}
 \input{part3b_local}
 \input{part4_end}

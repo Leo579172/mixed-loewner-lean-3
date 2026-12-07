@@ -3,10 +3,16 @@
 \addcontentsline{toc}{part}{Part III. The local estimate near a direction of high multiplicity}
 %======================================================================
 
-Throughout Part III we assume \eqref{eq:effective}, that $\B U$ has an isolated zero at $0$, and
+Throughout Part III we assume \eqref{eq:effective} and that $\B U$ has an isolated zero at $0$. Then $n>d$: for $n=d$
+the function $\B U$ takes the value $\B U_d\ne0$ at $0$ (\cref{rem:homogeneous}). We put
 \[
-n\ge2d-1 .
+\bar r=\min(n-d,\ d-1),\qquad r^*=\begin{cases}d-1,&n\ge2d-1,\\ n-d-1,&d<n\le2d-2.\end{cases}
 \]
+Thus $0\le r^*\le\bar r\le d-1$, $d+\bar r=\min(n,2d-1)\le n$, and $r^*=\bar r$ if $n\ge2d-1$, while $r^*=\bar r-1$ if
+$n\le2d-2$. In \cref{sec:traces}, $d+\bar r$ is the order of vanishing required of characteristic sums and $\bar r$ is
+the largest rank of a restriction problem; $r^*$ is the largest rank of a component (\cref{prop:components}) and of a
+rank condition (\cref{def:rank}). If $n\ge2d-1$, then $\bar r=r^*=d-1$, the residual of \cref{prop:components} is $0$, and
+every statement about it below is void.
 
 \section{The set-up near a ray}\label{sec:ray}
 
@@ -293,7 +299,7 @@ say that $\zeta$ \emph{lies over} $z$ (on $(b,p)$), or it tends to $\infty$.
 \begin{lemma}\label{lem:Hchart}
 Let $H=x^h(P+o(1))$ on the chart $(b,p)$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $h\ge n-d\ge d-1$; in particular $h+p>0$.
+\item $h\ge n-d\ge1$; in particular $h+p>0$.
 \item A root of $H$ lying over $z$ has $P(z)=0$, and for every $z\in\C$ the number of roots of $H$ lying over $z$
 \textup{(}counted with repetition\textup{)} is $\ord_zP$. In particular $\deg P$ roots lie over finite points.
 \item Let $z$ be real and let $\nu _z$ be the number of crossing arcs lying over $z$. Then $\nu _z\le\ord_zP$ and
@@ -305,7 +311,7 @@ over $z$. Consequently the sum of the right signs of the crossing arcs lying ove
 \end{lemma}
 \begin{proof}
 (i) $H=\sum_{j\ge n}\Hop U_j$ vanishes to order $\ge n-d$ at $0$, so $|H(x,y)|\le C(|x|+|y|)^{n-d}$; on the chart
-$|y|\le2x$ for small $x$, so a term $g_k\tau^k$ with $k/N<n-d$ cannot be the leading term. And $n-d\ge d-1\ge0$.
+$|y|\le2x$ for small $x$, so a term $g_k\tau^k$ with $k/N<n-d$ cannot be the leading term. And $n-d\ge1$.
 (ii) If $\zeta$ lies over $z$, then $0=x^{-h}H(x,\zeta)=P(v_\zeta(x))+o(1)$ with $v_\zeta(x)\to z$, so $P(z)=0$. Let $r>0$ be
 smaller than half the distance between distinct zeros of $P$. Since $x^{-h}H\to P$ uniformly on $|v-z|=r$, Rouch\'e's
 theorem shows that for small $x$ the function $v\mapsto H(x,b+x^pv)$ has exactly $\ord_zP$ zeros in $|v-z|<r$. All zeros
@@ -381,7 +387,7 @@ function on $\mathcal S$ of the form
 K(x,y)=\sum_{i=1}^d\frac{\phi_i(x+c_iy)}{\pi'(c_i)},
 \]
 where $\phi_1,\dots,\phi_d$ are convergent Puiseux series (in their argument). It is \emph{normalized} if every $\phi_i$ has
-all its exponents $\ge2d-1$.
+all its exponents $\ge d+\bar r$ \textup{(}that is, $\ge2d-1$ if $n\ge2d-1$ and $\ge n$ if $n\le2d-2$\textup{)}.
 \end{definition}
 
 \begin{lemma}\label{lem:charsum}
@@ -434,9 +440,9 @@ $\pi(t)/(t-c_i)$ is monic of degree $d-1$.
 \subsection{The restriction problem}
 
 \begin{definition}\label{def:Tr}
-Let $b$ be a center, $0\le r\le d-1$ and $L=d-1-r$. Data for the \emph{restriction problem of rank $r$} on $b$ are
+Let $b$ be a center, $0\le r\le\bar r$ and $L=d-1-r$. Data for the \emph{restriction problem of rank $r$} on $b$ are
 convergent Puiseux series $\delta_0,\dots,\delta_L$ (\emph{input data}) and $\epsilon_0,\dots,\epsilon_{r-1}$ (\emph{output data}).
-They are \emph{admissible} if $\delta_l=O(x^{2d-1-l})$ and $\epsilon_a=O(x^{d-1-a})$. A \emph{solution} is a normalized
+They are \emph{admissible} if $\delta_l=O(x^{d+\bar r-l})$ and $\epsilon_a=O(x^{\bar r-a})$. A \emph{solution} is a normalized
 characteristic sum $K$ with
 \[
 (T^lK)|_b=\delta_l\quad(0\le l\le L),\qquad (T^a\Yop K)|_b=\epsilon_a\quad(0\le a<r).
@@ -444,17 +450,17 @@ characteristic sum $K$ with
 \end{definition}
 
 Note that every normalized characteristic sum $K$ has admissible restrictions: by \eqref{eq:restrictions},
-$(T^lK)|_b=O(x^{2d-1-l})$ and $(T^a\Yop K)|_b=O(x^{2d-1-d-a})$. The \emph{differential order} of the datum $\delta_l$ is $l$, that
-of $\epsilon_a$ is $d+a$; an admissible datum of differential order $s$ is $O(x^{2d-1-s})$.
+$(T^lK)|_b=O(x^{d+\bar r-l})$ and $(T^a\Yop K)|_b=O(x^{d+\bar r-d-a})$. The \emph{differential order} of the datum $\delta_l$ is $l$, that
+of $\epsilon_a$ is $d+a$; an admissible datum of differential order $s$ is $O(x^{d+\bar r-s})$.
 
 \begin{theorem}\label{thm:Tr}
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item For admissible data the restriction problem of rank $r$ has exactly one solution. If all data are real, the
 solution is real \textup{(}the $\phi_i$ have real coefficients\textup{)}.
-\item If all data vanish except one, of differential order $s$, which is $O(x^\sigma)$ with $\sigma\ge2d-1-s$, then the
+\item If all data vanish except one, of differential order $s$, which is $O(x^\sigma)$ with $\sigma\ge d+\bar r-s$, then the
 solution has $u_i=O(x^{\sigma+s})$ and $\phi_i=O(\xi^{\sigma+s})$ for all $i$; hence $(T^kK)|_b=O(x^{\sigma+s-k})$ and
 $(T^k\Yop K)|_b=O(x^{\sigma+s-d-k})$ for all $k\ge0$.
-\item If all data vanish except $\delta_L=x^\sigma[f+o(1)]$ with $\sigma\ge d+r$, then
+\item If all data vanish except $\delta_L=x^\sigma[f+o(1)]$ with $\sigma\ge\bar r+r+1$, then
 \[
 (T^r\Yop K)|_b=x^{\sigma-2r-1}\Bigl[\|p_r\|^2\ff\sigma{2r+1}\,f+o(1)\Bigr],\qquad \|p_r\|^2\ff\sigma{2r+1}>0 .
 \]
@@ -483,15 +489,15 @@ assume $\sigma\in N^{-1}\Z$; the conclusions for the larger $\sigma$ imply those
 \emph{The equations coefficient by coefficient.} Number the $d$ equations by $\rho$; equation $\rho$ has differential
 order $s_\rho$, numerical coefficients $m_{\rho,i}$ (namely $c_i^l/\pi'(c_i)$ for the input equation of order $l$, and
 $w_ic_i^a$ for the output equation of order $d+a$), and datum $\mathsf d_\rho$. Let $\mathbf M_r$ be the $d\times d$ matrix
-$(m_{\rho,i})$. Look for $u_i=x^E\sum_{k\ge0}u_{i,k}\tau^k$ with $E=2d-1$ (in (a)) or $E=\sigma+s$ (in (b), (c)); then the
+$(m_{\rho,i})$. Look for $u_i=x^E\sum_{k\ge0}u_{i,k}\tau^k$ with $E=d+\bar r$ (in (a)) or $E=\sigma+s$ (in (b), (c)); then the
 data satisfy $x^{s_\rho}\mathsf d_\rho=x^E\sum_k\mathsf d_{\rho,k}\tau^k$. Multiplying equation $\rho$ by $x^{s_\rho}$ and using
 \eqref{eq:Lis} and $\ff{\mathfrak D}j(x^E\tau^k)=\ff{E+k/N}j\,x^E\tau^k$, the coefficient of $x^E\tau^k$ gives
 \begin{equation}\label{eq:triangular}
 \sum_im_{\rho,i}\ff{E+k/N}{s_\rho}\,u_{i,k}=\mathsf d_{\rho,k}-\sum_im_{\rho,i}\sum_{j\le s_\rho}\ \sum_{k'<k}
 [\tau^{k-k'}]\gamma_{i,s_\rho,j}\cdot\ff{E+k'/N}{j}\,u_{i,k'} .
 \end{equation}
-The matrix on the left is $\operatorname{diag}\bigl(\ff{E+k/N}{s_\rho}\bigr)\mathbf M_r$. Since $s_\rho\le d+r-1\le2d-2$ and
-$E\ge2d-1$, each $\ff{E+k/N}{s_\rho}\ge1$.
+The matrix on the left is $\operatorname{diag}\bigl(\ff{E+k/N}{s_\rho}\bigr)\mathbf M_r$. Since $s_\rho\le d+r-1\le d+\bar r-1$ and
+$E\ge d+\bar r$, each factor of $\ff{E+k/N}{s_\rho}$ is $\ge2$, so $\ff{E+k/N}{s_\rho}\ge1$.
 
 \emph{$\mathbf M_r$ is invertible.} Let $(P(c_1),\dots,P(c_d))$ be a real null vector, where $P$ is the interpolation polynomial,
 $\deg P<d$. The input equations say, by \eqref{eq:lagrange}, $[t^{d-1}](t^lP)=0$ for $0\le l\le L$. For $l=0$ this means
@@ -513,7 +519,7 @@ by induction $V_k\le W_k$, and $\sum_ku_{i,k}\tau^k$ converges.
 
 \emph{Recovering $\phi_i$.} Write $x+c_ib(x)=\tau^N(1+c_ib(\tau^N)\tau^{-N})$, so $(x+c_ib(x))^{1/N}=\psi_i(\tau)$ with
 $\psi_i(\tau)=\tau(1+c_ib\tau^{-N})^{1/N}$ holomorphic, $\psi_i(0)=0$, $\psi_i'(0)=1$. It has a holomorphic inverse, and
-$\phi_i(\xi)=u_i\bigl(\psi_i^{-1}(\xi^{1/N})^N\bigr)$ is a convergent Puiseux series with exponents $\ge E\ge2d-1$, satisfying
+$\phi_i(\xi)=u_i\bigl(\psi_i^{-1}(\xi^{1/N})^N\bigr)$ is a convergent Puiseux series with exponents $\ge E\ge d+\bar r$, satisfying
 $\phi_i(x+c_ib(x))=u_i(x)$. The resulting $K$ solves the problem by \eqref{eq:restrictions}. Conversely, let $K$ be any solution. Its functions
 $u_i(x)=\phi_i(x+c_ib(x))$ are convergent Puiseux series; replacing $N$ by a common multiple of $N$ and their denominators
 (which changes nothing in the argument above), they solve \eqref{eq:triangular}, which determines the $u_i$ and hence the
@@ -522,7 +528,7 @@ solution gives again a solution, because the numbers $c_i$, $w_i$, $\pi'(c_i)$ a
 the solution is real. This proves (a); (b) follows since the solution with starting exponent $E=\sigma+s$ is the solution,
 and $D_i$ lowers exponents by $1$.
 
-\emph{The leading coefficients in (c).} Here $E=\sigma+L\ge2d-1$ and only $\mathsf d_{\rho,0}$ of the equation $\delta_L$ is
+\emph{The leading coefficients in (c).} Here $E=\sigma+L\ge d+\bar r$ and only $\mathsf d_{\rho,0}$ of the equation $\delta_L$ is
 nonzero, equal to $f$. At $k=0$, \eqref{eq:triangular} reads: $\sum_i\frac{c_i^l}{\pi'(c_i)}\ff El u_{i,0}=f\one_{l=L}$
 for $l\le L$, and $\sum_iw_ic_i^au_{i,0}=0$ for $a<r$. Write $u_{i,0}=P(c_i)$ with $\deg P<d$. As above, the first group of
 equations says that $P$ has degree $\le r$ and $[t^r]P=f/\ff EL$ (the coefficient read off by the equation $l=L$), and
@@ -533,7 +539,7 @@ the second says that $P$ is orthogonal to $t^a$ for $a<r$. Therefore $P=\frac f{
 =x^{E-d-r}\Bigl[\ff E{d+r}\frac{f}{\ff EL}\|p_r\|^2+o(1)\Bigr].
 \]
 Finally $E-d-r=\sigma-2r-1$ and $\ff E{d+r}/\ff EL=(E-L)(E-L-1)\cdots(E-d-r+1)=\ff\sigma{2r+1}$, which is positive because
-$\sigma\ge d+r>2r$.
+$\sigma\ge\bar r+r+1>2r$ (recall $r\le\bar r$).
 \end{proof}
 
 \subsection{\texorpdfstring{The functionals $Z_{r,b}$}{The functionals Z(r,b)}}
@@ -550,7 +556,7 @@ Z_{r,b}(K):=(T^r\Yop K)|_b-\sum_{a<r}\mathcal D_a\bigl((T^a\Yop K)|_b\bigr)=\sum
 For $r=0$ this reads $Z_{0,b}(K)=(\Yop K)|_b$.
 
 \begin{lemma}[Properties of $Z_{r,b}$]\label{lem:Zprops}
-Let $K$ be a normalized characteristic sum, $b$ a center and $1\le r\le d-1$ \textup{(}or $r=0$\textup{)}.
+Let $K$ be a normalized characteristic sum, $b$ a center and $1\le r\le\bar r$ \textup{(}or $r=0$\textup{)}.
 \begin{enumerate}[label=\textup{(Z\arabic*)}]
 \item $Z_{r,b}$ is linear. It vanishes on every $K$ whose input restrictions $(T^lK)|_b$, $l\le L$, all vanish, and on
 every $K$ whose output restrictions $(T^a\Yop K)|_b$, $a\le r$, all vanish.
@@ -563,54 +569,81 @@ $\sigma_l-(d+r-l)>\sigma-2r-1$, then $Z_{r,b}(K)=x^{\sigma-2r-1}\bigl[\|p_r\|^2\
 The exponents $\sigma_l,\varsigma_a$ in \textup{(Z2), (Z3)} may be smaller than the admissibility bounds.
 \end{lemma}
 \begin{proof}
-(Z1) is immediate from the two expressions in \eqref{eq:Z}. (Z2) If $\sigma_l\ge2d-1-l$, \cref{thm:Tr}(b) with $s=l$ shows
+(Z1) is immediate from the two expressions in \eqref{eq:Z}. (Z2) If $\sigma_l\ge d+\bar r-l$, \cref{thm:Tr}(b) with $s=l$ shows
 $\mathcal A_l(\delta)=O(x^{\sigma_l+l-d-r})$ for $\delta=O(x^{\sigma_l})$; if $\sigma_l$ is smaller, the datum is still
-$O(x^{2d-1-l})$ because $K$ is normalized, and the bound obtained is stronger. The same argument with $s=d+a$ bounds
+$O(x^{d+\bar r-l})$ because $K$ is normalized, and the bound obtained is stronger. The same argument with $s=d+a$ bounds
 $\mathcal D_a$. (Z3) Write $\delta_L=fx^\sigma+(\delta_L-fx^\sigma)$; the first part contributes the stated leading term by
-\cref{thm:Tr}(c) (if $f\ne0$, admissibility gives $\sigma\ge2d-1-L=d+r$), and all other contributions are $o(x^{\sigma-2r-1})$
+\cref{thm:Tr}(c) (if $f\ne0$, admissibility gives $\sigma\ge d+\bar r-L=\bar r+r+1$), and all other contributions are $o(x^{\sigma-2r-1})$
 by (Z2).
 \end{proof}
 
 \subsection{Components of a characteristic sum}
 
 \begin{proposition}\label{prop:components}
-Let $K$ be a normalized characteristic sum and $b$ a center. For $0\le r\le d-1$ write $L_r=d-1-r$. There are unique
-normalized characteristic sums $K^{[0]},\dots,K^{[d-1]}$ \textup{(}the \emph{components of $K$ on $b$}\textup{)} with
-$K=\sum_rK^{[r]}$, such that $K^{[r]}$ has vanishing input restrictions of orders $<L_r$ and vanishing output restrictions
-of orders $<r$:
+Let $K$ be a normalized characteristic sum and $b$ a center. For $0\le r\le\bar r$ write $L_r=d-1-r$, and let $K_{\ge r}$ be
+the solution of the restriction problem of rank $r$ on $b$ with the input data of $K$ and zero output data:
 \[
-(T^lK^{[r]})|_b=0\ \ (l<L_r),\qquad (T^a\Yop K^{[r]})|_b=0\ \ (a<r).
+(T^lK_{\ge r})|_b=(T^lK)|_b\ \ (l\le L_r),\qquad (T^a\Yop K_{\ge r})|_b=0\ \ (a<r).
 \]
-Moreover:
+Put $K^{[r]}=K_{\ge r}-K_{\ge r+1}$ for $0\le r<\bar r$. If $n\ge2d-1$, put moreover $K^{[d-1]}=K_{\ge d-1}$ and
+$K^{\mathrm{res}}=0$; if $n\le2d-2$, put $K^{\mathrm{res}}=K_{\ge\bar r}$. The sums $K^{[r]}$, $0\le r\le r^*$, are the
+\emph{components of $K$ on $b$}, and $K^{\mathrm{res}}$ is its \emph{residual} on $b$. They are normalized characteristic
+sums, and
+\[
+K=\sum_{r=0}^{r^*}K^{[r]}+K^{\mathrm{res}} .
+\]
+The component $K^{[r]}$ has vanishing input restrictions of orders $<L_r$ and vanishing output restrictions of orders
+$<r$, and the residual has vanishing output restrictions of orders $<\bar r$:
+\[
+(T^lK^{[r]})|_b=0\ \ (l<L_r),\qquad (T^a\Yop K^{[r]})|_b=0\ \ (a<r),\qquad (T^a\Yop K^{\mathrm{res}})|_b=0\ \ (a<\bar r).
+\]
+Moreover, for $0\le r\le r^*$:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $Z_{r,b}(K)=Z_{r,b}(K^{[r]})=(T^r\Yop K^{[r]})|_b$.
 \item If $(T^{L_r}K^{[r]})|_b=x^\sigma(f+o(1))$ with $f\ne0$, then $Z_{r,b}(K)=x^{\sigma-2r-1}\bigl(\|p_r\|^2\ff\sigma{2r+1}f+o(1)\bigr)$.
-In particular $K^{[r]}=0$ if and only if $Z_{r,b}(K)=0$, and $K=0$ if and only if all $Z_{r,b}(K)=0$.
+In particular $K^{[r]}=0$ if and only if $Z_{r,b}(K)=0$.
 \item On a chart $(b,q)$ with the same center, if $K^{[r]}\ne0$ and $Z_{r,b}(K)=x^\varsigma(z+o(1))$, $z\ne0$, then
 \[
 \Yop K^{[r]}=x^{\varsigma+rq}\Bigl(\frac{z}{r!}v^r+o(1)\Bigr),\qquad K^{[r]}=x^{\sigma+L_rq}\Bigl(\frac{f}{L_r!}v^{L_r}+o(1)\Bigr),
 \]
 with $\sigma,f$ as in \textup{(ii)}. We call $\varsigma+rq=\ord Z_{r,b}(K)+rq$ the \emph{output exponent} of the component on
 $(b,q)$ \textup{(}$=+\infty$ if $K^{[r]}=0$\textup{)}.
-\item Consequently, on a chart $(b,q)$, if $K\ne0$ then $\Yop K=x^\omega(Q+o(1))$, where $\omega$ is the smallest output
-exponent of the components and $Q=\sum_r\frac{z_r}{r!}v^r$, the sum over the components whose output exponent equals
-$\omega$, $z_r=\lc Z_{r,b}(K)$.
+\end{enumerate}
+Finally:
+\begin{enumerate}[label=\textup{(\roman*)},start=4]
+\item On a chart $(b,q)$ with the same center, every coefficient of the chart expansion of $\Yop K^{\mathrm{res}}$ is a
+polynomial divisible by $v^{\bar r}$. Let $\omega^{\mathrm{res}}$ be the leading exponent of $\Yop K^{\mathrm{res}}$ on
+$(b,q)$ and $Q^{\mathrm{res}}$ its leading coefficient \textup{(}$\omega^{\mathrm{res}}=+\infty$, $Q^{\mathrm{res}}=0$ if
+$\Yop K^{\mathrm{res}}\equiv0$\textup{)}. If $\Yop K\not\equiv0$, then $\Yop K=x^\omega(Q+o(1))$ on $(b,q)$, where $\omega$ is
+the smallest of $\omega^{\mathrm{res}}$ and the output exponents of the components, and
+\[
+Q=\sum_r\frac{z_r}{r!}\,v^r+\one_{\omega^{\mathrm{res}}=\omega}\,Q^{\mathrm{res}},
+\]
+the sum over the components whose output exponent equals $\omega$, $z_r=\lc Z_{r,b}(K)$.
+\item If $n\ge2d-1$, then $K=0$ if and only if $Z_{r,b}(K)=0$ for all $0\le r\le d-1$.
 \end{enumerate}
 \end{proposition}
+
 \begin{proof}
-\emph{Existence.} Put $K^{[<d]}=K$. For $r=d-1,d-2,\dots,0$, assuming $(T^lK^{[<r+1]})|_b=0$ for $l<L_r$ (true for $r=d-1$,
-where $L_r=0$), let $K^{[r]}$ solve the rank-$r$ problem with data $\delta_l=0$ ($l<L_r$), $\delta_{L_r}=(T^{L_r}K^{[<r+1]})|_b$,
-$\epsilon_a=0$ ($a<r$), and put $K^{[<r]}=K^{[<r+1]}-K^{[r]}$ (so $K^{[<r]}=K-\sum_{r'\ge r}K^{[r']}$). Then $(T^lK^{[<r]})|_b=0$
-for $l\le L_r=L_{r-1}-1$. At the end $K^{[<0]}$ has vanishing input restrictions of orders $0,\dots,d-1$, so $K^{[<0]}=0$ by
-uniqueness in the rank-$0$ problem.
+\emph{The decomposition.} The data used for $K_{\ge r}$ are restrictions of the normalized sum $K$, hence admissible, so
+$K_{\ge r}$ exists and is unique by \cref{thm:Tr}(a); it is a normalized characteristic sum, and so are the $K^{[r]}$ and
+$K^{\mathrm{res}}$. The rank-$0$ problem prescribes only the input data $(T^lK)|_b$, $l\le d-1$, and $K$ solves it; so
+$K_{\ge0}=K$. The sum telescopes: $K=\sum_{r<\bar r}K^{[r]}+K_{\ge\bar r}$, which is the displayed decomposition in both
+cases. Let $r<\bar r$. For $l<L_r$, i.e.\ $l\le L_{r+1}$, both $K_{\ge r}$ and $K_{\ge r+1}$ have the input restriction
+$(T^lK)|_b$, so $(T^lK^{[r]})|_b=0$; for $a<r$ both have output restriction $0$, so $(T^a\Yop K^{[r]})|_b=0$. If $n\ge2d-1$,
+then $K^{[d-1]}=K_{\ge d-1}$ has these properties trivially ($L_{d-1}=0$). The statement on the residual is part of the
+definition of $K_{\ge\bar r}$. Thus each component $K^{[r]}$ solves the rank-$r$ problem whose only possibly nonzero datum is
+$\delta_{L_r}=(T^{L_r}K^{[r]})|_b$.
 
-(i) For $r'<r$, $K^{[r']}$ has vanishing input restrictions of all orders $<L_{r'}$, and $L_{r'}>L_r$; for $r'>r$,
-$K^{[r']}$ has vanishing output restrictions of all orders $<r'$, in particular $\le r$. By (Z1), $Z_{r,b}(K^{[r']})=0$ for
-$r'\ne r$. And $Z_{r,b}(K^{[r]})=(T^r\Yop K^{[r]})|_b$ because its output restrictions of orders $<r$ vanish.
+(i) Let $r\le r^*$. For $r'<r$, $K^{[r']}$ has vanishing input restrictions of all orders $<L_{r'}$, and $L_{r'}>L_r$; for
+$r<r'\le r^*$, $K^{[r']}$ has vanishing output restrictions of all orders $<r'$, in particular $\le r$. If $K^{\mathrm{res}}\ne0$,
+then $n\le2d-2$, $r\le r^*=\bar r-1$, and $K^{\mathrm{res}}$ has vanishing output restrictions of all orders $\le r$. By (Z1),
+$Z_{r,b}$ vanishes on all these sums. And $Z_{r,b}(K^{[r]})=(T^r\Yop K^{[r]})|_b$ because its output restrictions of orders
+$<r$ vanish.
 
-(ii) follows from (i) and (Z3) (applied to $K^{[r]}$, whose lower input restrictions vanish). Uniqueness: by (i) and (ii)
-the datum $(T^{L_r}K^{[r]})|_b$ of each component is determined by $Z_{r,b}(K)$ (a nonzero datum gives a nonzero $Z$),
-hence by $K$; and a component is the solution with that datum.
+(ii) The formula follows from (i) and (Z3), applied to $K^{[r]}$, whose lower input restrictions vanish. If $K^{[r]}\ne0$,
+its datum $\delta_{L_r}$ is not $0$ (by uniqueness in \cref{thm:Tr}(a)), so it has the form $x^\sigma(f+o(1))$ with $f\ne0$ and
+$Z_{r,b}(K)\ne0$; if $K^{[r]}=0$, then $Z_{r,b}(K)=0$ by (i).
 
 (iii) For fixed small $x$, $K^{[r]}(x,\cdot)$ and $\Yop K^{[r]}(x,\cdot)$ are analytic for $|y-b(x)|<c'x$ (some $c'>0$) because
 each $\phi_i$ is analytic on a disc around every positive real point $\xi$ with radius comparable to $\xi$. As $x^q|v|\ll x$,
@@ -622,16 +655,33 @@ exponent $E-d+k(q-1)$ increases strictly with $k$; the term $k=r$ has exponent e
 of the chart expansion is $x^{\varsigma+rq}zv^r/r!$. The same argument with $(T^kK^{[r]})|_b=O(x^{E-k})$, vanishing for $k<L_r$,
 gives the second formula.
 
-(iv) The components with different $r$ contribute different monomials $v^r$ to the leading coefficients, so no
-cancellation can occur among those with the smallest output exponent.
+(iv) As in (iii), the coefficient of $v^k$ in the chart expansion of $\Yop K^{\mathrm{res}}$ is
+$(T^k\Yop K^{\mathrm{res}})|_b\,x^{qk}/k!$, which vanishes for $k<\bar r$. If $\Yop K\not\equiv0$, at least one of the
+components or $\Yop K^{\mathrm{res}}$ has a finite exponent, so $\omega<+\infty$. The components contribute to the coefficient
+of $x^\omega$ the monomials $\frac{z_r}{r!}v^r$ of different degrees $r\le r^*$, and the residual contributes a polynomial
+divisible by $v^{\bar r}$; when the residual is nonzero, $r^*<\bar r$. So no cancellation can occur among the terms with the
+smallest exponent, and $Q\ne0$.
+
+(v) If $n\ge2d-1$, the residual is $0$; so $K=0$ if and only if all components vanish, i.e.\ by (ii) if and only if all
+$Z_{r,b}(K)$ vanish.
 \end{proof}
+
+\begin{remark}[The residual]\label{rem:residual}
+If $n\le2d-2$, the residual is not seen by the functionals $Z_{r,b}$, and it may happen that $K\ne0$ but $\Yop K\equiv0$.
+For example, let $k$ be an integer with $n-d\le k\le d-2$ and $\phi_i(\xi)=a_i\xi^{d+k}$; this $K$ is normalized, and
+$\Yop K=\ff{d+k}{d}\sum_iw_ia_i(x+c_iy)^k$ by \cref{lem:charsum}. The $d$ binary forms $(x+c_iy)^k$ lie in the space of binary
+forms of degree $k$, of dimension $k+1<d$, so they are linearly dependent and some $(a_i)\ne0$ gives $\Yop K\equiv0$. This is
+why the statement ``$K=0$ if all $Z_{r,b}(K)=0$'' is restricted to $n\ge2d-1$ in \textup{(v)}, and why below we use the
+convention $\omega=+\infty$ whenever $\Yop K\equiv0$, whether or not $K=0$. The residual enters the estimates only through
+the leading exponent of $\Yop K^{\mathrm{res}}$, which is controlled by \cref{lem:restransport}.
+\end{remark}
 
 \subsection{\texorpdfstring{The characteristic sum matching $U$ on a center}{The characteristic sum matching U on a center}}
 
 \begin{definition}\label{def:Kb}
 For a center $b$, let $K_b$ be the solution of the restriction problem of rank $0$ with data $\delta_l=(T^lU)|_b$,
-$0\le l\le d-1$. These data are admissible: $U$ vanishes to order $n\ge2d-1$ at $0$ and $|b(x)|\le x$, so
-$(T^lU)|_b=O(x^{n-l})$, and they are real because $U$ and $b$ are real. Thus $K_b$ is the unique normalized characteristic
+$0\le l\le d-1$. These data are admissible: $U$ vanishes to order $n\ge d+\bar r$ at $0$ and $|b(x)|\le x$, so
+$(T^lU)|_b=O(x^{n-l})\subseteq O(x^{d+\bar r-l})$, and they are real because $U$ and $b$ are real. Thus $K_b$ is the unique normalized characteristic
 sum with
 \[
 (T^lK_b)|_b=(T^lU)|_b\qquad(0\le l\le d-1),

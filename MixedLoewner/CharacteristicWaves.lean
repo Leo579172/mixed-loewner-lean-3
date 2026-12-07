@@ -1,3 +1,4 @@
+import MixedLoewner.MainCoordinateDefinitions
 import MixedLoewner.CharacteristicSymbol
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -18,9 +19,6 @@ def coord (c : ℝ) : ℂ →L[ℝ] ℝ := reCLM + c • imCLM
 @[simp] theorem coord_apply (c : ℝ) (z : ℂ) : coord c z = z.re+c*z.im := rfl
 
 /-- Successive real directional derivatives. The head of the list acts last. -/
-def directions : List ℂ → (ℂ → ℝ) → ℂ → ℝ
-  | [], F => F
-  | v::vs, F => fun z => fderiv ℝ (directions vs F) z v
 
 def waves {d : ℕ} (c a : Fin d → ℝ) (φ : Fin d → ℝ → ℝ) (z : ℂ) : ℝ :=
   ∑ i, a i * φ i (coord (c i) z)
@@ -68,7 +66,6 @@ theorem directions_waves {d : ℕ} (c a : Fin d → ℝ) (φ : Fin d → ℝ →
     ring
 
 /-- The vector corresponding to the operator T−cX. -/
-def transDirection (c : ℝ) : ℂ := -(c:ℂ)+I
 
 @[simp] theorem coord_transDirection (a c : ℝ) : coord a (transDirection c) = a-c := by
   simp [coord_apply,transDirection]; ring

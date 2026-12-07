@@ -1,3 +1,4 @@
+import MixedLoewner.MainSheetDefinitions
 import MixedLoewner.RealGermFace
 import MixedLoewner.PuiseuxReality
 import MixedLoewner.PolynomialRay
@@ -75,8 +76,6 @@ theorem System.child_card (S : System f n) (b : ℕ → ℂ) (p : ℕ) (a : ℂ)
 
 /-- Reality as a property of actual convergent branch values, not a label
 assigned to the coefficients. -/
-def System.realSheet (S : System f n) (i : Fin S.sheets.length) :=
-  ∀ᶠ r : ℝ in 𝓝[>] 0, (S.sheets.get i (r:ℂ)).im = 0
 
 theorem System.real_coeff (S : System f n) (i : Fin S.sheets.length) (hi : S.realSheet i)
     (p : ℕ) : (S.coefficients i p).im = 0 := by
@@ -111,8 +110,6 @@ theorem System.real_child_capacity (S : System f n) (b : ℕ → ℂ) (p : ℕ) 
   rw [S.child_card b p a hu]
   exact card_le_card (filter_subset _ _)
 
-def System.realPacket (S : System f n) (b : ℕ → ℂ) (p : ℕ) :=
-  (S.contactPacket b p).filter S.realSheet
 
 theorem System.real_child (S : System f n) (b : ℕ → ℂ) (p : ℕ) (a : ℝ) :
     S.realPacket (nextCenter b p (a:ℂ)) (p+1) =

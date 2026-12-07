@@ -1,4 +1,4 @@
-import MixedLoewner.MainStatements
+import MixedLoewner.AdditionalStatements
 import MixedLoewner.BranchNumberUniqueness
 import MixedLoewner.AllOrderBranches
 
@@ -12,7 +12,7 @@ open Analytic Characteristic SlopeOperator
 
 /-- The all-orders analytic half-branch estimate, with the manuscript's normalization
 b(F) equal to one half of the total multiplicity of the oriented real branches. -/
-theorem analyticBranchBound : TheoremB := by
+theorem analyticBranchBound : TheoremBHighDegree := by
   intro d hd U ops order _hU inside isolated n F effective threshold
   obtain ⟨p, hp, he, rfl⟩ := effective
   cases ops with

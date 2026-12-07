@@ -1,0 +1,54 @@
+{
+  "statement_module": "MixedLoewner.MainStatements",
+  "project_definition_modules": [
+    "MixedLoewner.MainBranchDefinitions",
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.MainDefinitions",
+    "MixedLoewner.MainPrerequisites",
+    "MixedLoewner.MainSheetDefinitions"
+  ],
+  "readable_definition_boundary": [
+    "MixedLoewner.AnalyticBranchDefinitions",
+    "MixedLoewner.MainBranchDefinitions",
+    "MixedLoewner.MainBranchPreparationDefinitions",
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.MainDefinitions",
+    "MixedLoewner.MainPolynomialDefinitions",
+    "MixedLoewner.MainPrerequisites",
+    "MixedLoewner.MainSheetDefinitions",
+    "MixedLoewner.MainStatements"
+  ],
+  "direct_external_modules": [
+    "Mathlib.Analysis.Analytic.Basic",
+    "Mathlib.Analysis.Analytic.Constructions",
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Complex.CircleMap"
+  ],
+  "imports": {
+    "MixedLoewner.MainBranchDefinitions": [
+      "MixedLoewner.MainDefinitions",
+      "MixedLoewner.MainCoordinateDefinitions",
+      "MixedLoewner.MainSheetDefinitions"
+    ],
+    "MixedLoewner.MainCoordinateDefinitions": [
+      "MixedLoewner.MainDefinitions"
+    ],
+    "MixedLoewner.MainDefinitions": [
+      "Mathlib.Analysis.Complex.RealDeriv",
+      "Mathlib.Analysis.Analytic.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Complex.CircleMap"
+    ],
+    "MixedLoewner.MainPrerequisites": [
+      "MixedLoewner.MainDefinitions",
+      "MixedLoewner.MainBranchDefinitions"
+    ],
+    "MixedLoewner.MainSheetDefinitions": [
+      "Mathlib.Analysis.Complex.Polynomial.Basic",
+      "Mathlib.Analysis.Analytic.Constructions"
+    ],
+    "MixedLoewner.MainStatements": [
+      "MixedLoewner.MainPrerequisites"
+    ]
+  }
+}

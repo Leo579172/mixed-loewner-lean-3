@@ -1,3 +1,4 @@
+import MixedLoewner.PositivePowers
 import MixedLoewner.LocalIndex
 import MixedLoewner.HarmonicGerm
 import MixedLoewner.Homotopy

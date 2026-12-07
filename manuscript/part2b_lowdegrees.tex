@@ -1,0 +1,429 @@
+%======================================================================
+\section{\texorpdfstring{Low degrees: the kernel of $\B$ and the terminal operator}{Low degrees: the kernel of B and the terminal operator}}\label{sec:kernel}
+%======================================================================
+
+In this section and the next two we complete the proof of \cref{prop:boundary} in the remaining range
+\[
+d\le n\le2d-2,\qquad\text{i.e.}\qquad 1\le N\le d-1,\qquad\text{so that}\qquad M=\min(d,N)=N .
+\]
+(This range is empty if $d=1$.) Here the chain of \cref{thm:angularchain} stops at $R^\theta_N$, an operator of degree
+$d-N=2d-1-n\ge1$. We show that $R^\theta_N$ is a common right factor of the whole chain and that its solutions are the
+restrictions to the circle of the real homogeneous polynomials annihilated by $\B$; the quotients form a complete chain of
+length $N$, to which \cref{prop:chainestimate} applies. We use the facts on linear differential equations proved in
+\cref{sec:ode}, with $\theta$ in place of $t$. In particular (\cref{cor:odespace}), if $P=D_\theta^k+\sum_{i<k}p_iD_\theta^i$ is monic
+of degree $k\ge1$ with continuous real coefficients on $\R$, then the solutions of $P\phi=0$ on $\R$ form a real vector space of
+dimension $k$, and for every $\theta_0$ the map $\phi\mapsto(\phi(\theta_0),\dots,\phi^{(k-1)}(\theta_0))$ is an isomorphism of this
+space onto $\R^k$.
+
+\subsection{The real kernel}
+
+Let $\mathcal K_n$ be the real vector space of real homogeneous polynomials $F$ of degree $n$ with $\B F=0$. For a
+real homogeneous polynomial $F$ of degree $n$ put $\varphi_F(\theta)=F(\cos\theta,\sin\theta)$; thus $F=u_{\varphi_F}$ in
+the notation of \cref{sec:circle}, and $\varphi_F(\theta+\pi)=(-1)^n\varphi_F(\theta)$. The map $F\mapsto\varphi_F$ is injective,
+since $F(\rho\cos\theta,\rho\sin\theta)=\rho^n\varphi_F(\theta)$.
+
+\begin{lemma}\label{lem:kernelchain}
+Let $d\le n\le2d-2$. Then $\dim\mathcal K_n\ge d-N$, and $R^\theta_j\varphi_F=0$ for every $F\in\mathcal K_n$ and
+$0\le j\le N$.
+\end{lemma}
+\begin{proof}
+$\B$ maps the real vector space of real homogeneous polynomials of degree $n$, of dimension $n+1$, $\R$-linearly into
+the space of complex homogeneous polynomials of degree $n-d$, of real dimension $2(n-d+1)=2N$. Its kernel $\mathcal K_n$
+has dimension $\ge n+1-2N=d-N$. For $F\in\mathcal K_n$, \cref{thm:angularchain} gives
+$0=(\B F)(\cos\theta,\sin\theta)=a_d(R^\theta_0\varphi_F+iC^\theta R^\theta_1\varphi_F)$; since $a_d\ne0$, $C^\theta>0$ and $R^\theta_0\varphi_F$,
+$R^\theta_1\varphi_F$ are real, both vanish. By \eqref{eq:angularchain},
+$R^\theta_{j+1}\varphi_F=\bigl((D_\theta+\alpha^\theta_j)R^\theta_j\varphi_F-R^\theta_{j-1}\varphi_F\bigr)/r^\theta_j$ for $1\le j\le N-1$, so
+$R^\theta_j\varphi_F=0$ for all $j\le N$ by induction.
+\end{proof}
+
+\begin{proposition}[The terminal operator]\label{prop:terminal}
+Let $d\le n\le2d-2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\dim\mathcal K_n=d-N$, and the solutions of $R^\theta_N\phi=0$ on $\R$ are exactly the functions $\varphi_F$,
+$F\in\mathcal K_n$.
+\item There is a real analytic $\pi$-periodic function $\alpha^\theta_N$ with $R^\theta_{N-1}=(D_\theta+\alpha^\theta_N)R^\theta_N$.
+\item Put $Q_N=1$, $Q_{N-1}=D_\theta+\alpha^\theta_N$ and $Q_{j-1}=(D_\theta+\alpha^\theta_j)Q_j-r^\theta_jQ_{j+1}$ for $j=N-1,\dots,1$.
+Then $Q_j$ is monic of degree $N-j$ with real analytic real $\pi$-periodic coefficients, $Q_0,\dots,Q_N$ satisfy the
+hypotheses of \cref{prop:chainestimate} with $q=N$, and $R^\theta_j=Q_j\,R^\theta_N$ for $0\le j\le N$. In particular, for
+every smooth real $2\pi$-periodic $g$,
+\begin{equation}\label{eq:factored}
+(\B u_g)(\cos\theta,\sin\theta)=a_d(\theta)\bigl(Q_0h+iC^\theta Q_1h\bigr)(\theta),\qquad h=R^\theta_Ng .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $R^\theta_N$ is monic of degree $d-N$, so its solutions form a space of dimension $d-N$ (\cref{cor:odespace}). By \cref{lem:kernelchain} it
+contains the space $\{\varphi_F:F\in\mathcal K_n\}$, whose dimension is $\dim\mathcal K_n\ge d-N$ (the map $F\mapsto\varphi_F$ is
+injective). Hence the two spaces coincide and $\dim\mathcal K_n=d-N$.
+
+(ii) By \cref{lem:division} there are $\alpha^\theta_N$ and an operator $X$ of degree $\le d-N-1$ with
+$R^\theta_{N-1}=(D_\theta+\alpha^\theta_N)R^\theta_N-X$; $\alpha^\theta_N$ is a difference of coefficients of $R^\theta_{N-1}$ and
+$R^\theta_N$, hence real analytic and $\pi$-periodic. By (i) and \cref{lem:kernelchain}, $R^\theta_{N-1}$ and $R^\theta_N$ annihilate every
+solution $\phi$ of $R^\theta_N\phi=0$, so $X\phi=0$ for all of them. Write $X=\sum_{i<d-N}x_iD_\theta^i$ and fix $\theta_0$. Since the
+vectors $(\phi(\theta_0),\dots,\phi^{(d-N-1)}(\theta_0))$ of the solutions fill $\R^{d-N}$ (\cref{cor:odespace}), $\sum_ix_i(\theta_0)\phi^{(i)}(\theta_0)=0$ for all
+of them forces $x_i(\theta_0)=0$ for every $i$. So $X=0$.
+
+(iii) The degrees and the monicity follow by induction from $\deg(D_\theta\cdot Q)=\deg Q+1$ for monic $Q$; the coefficients are
+real analytic, real and $\pi$-periodic because those of the chain are (\cref{thm:angularchain}). With $\alpha_j=\alpha^\theta_j$
+($1\le j\le N$) and $r_j=r^\theta_j>0$ ($1\le j\le N-1$), \eqref{eq:Qchain} holds by definition. The identity
+$R^\theta_j=Q_jR^\theta_N$ holds for $j=N$ trivially and for $j=N-1$ by (ii); if it holds for $j$ and $j+1$, where $1\le j\le N-1$, then
+by \eqref{eq:angularchain} and associativity of composition
+\[
+R^\theta_{j-1}=(D_\theta+\alpha^\theta_j)Q_jR^\theta_N-r^\theta_jQ_{j+1}R^\theta_N=Q_{j-1}R^\theta_N .
+\]
+Finally $R^\theta_0g+iC^\theta R^\theta_1g=Q_0h+iC^\theta Q_1h$ with $h=R^\theta_Ng$, and \eqref{eq:factored} follows from
+\cref{thm:angularchain}.
+\end{proof}
+
+Thus, in low degrees, the Euclidean algorithm for $R^\theta_0,R^\theta_1$ ends after $N$ steps with the remainder $0$:
+$R^\theta_N$ plays the role of a greatest common right divisor of $R^\theta_0$ and $R^\theta_1$. For $\B=\dz^d$ this is the
+greatest common divisor of the polynomials $p_0$ and $p_1$ of \cref{rem:loewner1948}, namely $\prod_k(X^2+k^2)$ (times $X$ if
+$n$ is even), the product over $0<k\le2d-2-n$ with $k\equiv n\pmod2$; correspondingly $\mathcal K_n$ consists of the polynomials
+$(x^2+y^2)^N G$ with $G$ real homogeneous of degree $d-N-1$.
+
+\begin{corollary}\label{cor:hcap}
+Let $d\le n\le2d-2$, let $V$ be a real homogeneous polynomial of degree $n$ with $\B V\ne0$, and put $g=\varphi_V$ and
+$h=R^\theta_Ng$. Then $h\not\equiv0$, $h(\theta+\pi)=(-1)^nh(\theta)$, and every zero of $h$ has order at most $2N-1$.
+\end{corollary}
+\begin{proof}
+If $h\equiv0$, then $\B V=\B u_g=0$ by \eqref{eq:factored}. The coefficients of $R^\theta_N$ are $\pi$-periodic and
+$g(\theta+\pi)=(-1)^ng(\theta)$, so $h(\theta+\pi)=(-1)^nh(\theta)$. Let $\theta_0$ be a zero of $h$ of order $l$, and let $\phi$ be the
+solution of $R^\theta_N\phi=0$ with $\phi^{(i)}(\theta_0)=g^{(i)}(\theta_0)$ for $i<d-N$; by \cref{prop:terminal}(i), $\phi=\varphi_F$ with
+$F\in\mathcal K_n$. The function $f=g-\phi=\varphi_{V-F}$ satisfies $f^{(i)}(\theta_0)=0$ for $i<d-N$ and $R^\theta_Nf=h$. Write
+$R^\theta_N=D_\theta^{d-N}+\sum_{i<d-N}c_iD_\theta^i$. Differentiating $f^{(d-N)}=h-\sum_ic_if^{(i)}$ $k$ times and evaluating at
+$\theta_0$ shows by induction on $k$ that $f^{(d-N+k)}(\theta_0)=h^{(k)}(\theta_0)$ for $k\le l$ (all other terms involve derivatives
+of $f$ of order $<d-N+k$ at $\theta_0$, which vanish). Hence $f$ has a zero of order exactly $d-N+l$ at $\theta_0$. Now $V-F\ne0$,
+because $\B(V-F)=\B V\ne0$, and the function $\varphi_G$ of a nonzero real homogeneous polynomial $G$ of degree $n$ has zeros of
+order at most $n$ (\cref{sec:halfbranches}: the order is the multiplicity of a linear factor of $G$). So $d-N+l\le n$, i.e.\
+$l\le n-d+N=2N-1$.
+\end{proof}
+
+\subsection{The Chebyshev property of the kernel}
+
+The next proposition says that $\{\varphi_F:F\in\mathcal K_n\}$ is a \emph{Chebyshev system} on the circle
+$\R/\pi\Z$: as many zeros as the dimension cannot be prescribed. Its proof uses an integral representation of the
+kernel and the lemma of P\'olya and Schoenberg proved in \cref{sec:rollePS} (\cref{lem:PS}).
+
+\begin{proposition}[Integral representation]\label{prop:moment}
+Let $d\le n\le2d-2$ and let $s$ be the stable polynomial \eqref{eq:A}. For every real polynomial $q$ of degree
+$\le d-N-1$ the integral
+\[
+F_q(x,y)=\int_{-\infty}^{\infty}\frac{q(t)\,(y-tx)^n}{|s(t)|^2}\,dt
+\]
+converges and defines an element of $\mathcal K_n$, and every element of $\mathcal K_n$ is of this form for exactly one $q$.
+\end{proposition}
+\begin{proof}
+Expanding $(y-tx)^n$, each coefficient of $F_q$ is the integral of a rational function $t^jq(t)/|s(t)|^2$ with $j\le n$, without
+real poles, whose degree is at most $n+(d-N-1)-2d=-2$; these integrals converge absolutely. In the proof of
+\cref{lem:slope} we saw that $\B(y-\lambda x)^n=\ff nd\,s(\lambda)(y-\lambda x)^{n-d}$ for real $\lambda$. Differentiating under the
+integral sign (each coefficient is a convergent integral), and writing $s^\ast(t)$ for the polynomial whose coefficients are the
+complex conjugates of those of $s$, so that $|s(t)|^2=s(t)s^\ast(t)$ for real $t$,
+\[
+\B F_q=\ff nd\int_{-\infty}^{\infty}\frac{q(t)\,(y-tx)^{n-d}}{s^\ast(t)}\,dt .
+\]
+The zeros of $s^\ast$ are the complex conjugates of those of $s$, so they lie in the open upper half-plane. Each coefficient
+of the last integral is $\int_\R r(t)/s^\ast(t)\,dt$ with a polynomial $r$ of degree $\le(d-N-1)+(n-d)=d-2$. By Cauchy's theorem
+applied to the boundary of the half disc $\{|t|<R,\ \Im t<0\}$, on which $r/s^\ast$ is holomorphic, this integral equals the
+limit as $R\to\infty$ of the integral over the half circle $\{|t|=R,\ \Im t\le0\}$, which is $O(R\cdot R^{-2})\to0$. So $\B F_q=0$, and
+$F_q$ is real because $q$ and $|s|^2$ are real.
+
+The map $q\mapsto F_q$ is linear and injective: if $F_q=0$, the coefficient of $x^jy^{n-j}$ gives $\int t^jq(t)|s(t)|^{-2}\,dt=0$
+for $0\le j\le n$, and since $\deg q\le d-N-1\le n$, a linear combination of these gives $\int q(t)^2|s(t)|^{-2}\,dt=0$, so
+$q=0$. The polynomials $q$ form a space of dimension $d-N=\dim\mathcal K_n$ (\cref{prop:terminal}), so $q\mapsto F_q$ is onto
+$\mathcal K_n$.
+\end{proof}
+
+\begin{proposition}[Chebyshev property]\label{prop:chebyshev}
+Let $d\le n\le2d-2$ and $F\in\mathcal K_n$, $F\ne0$. Then $\varphi_F$ has at most $d-N-1$ zeros in $[0,\pi)$, counted with
+multiplicity. Equivalently, $F$ has at most $d-N-1$ real linear factors, counted with multiplicity.
+\end{proposition}
+\begin{proof}
+The two statements are equivalent by \cref{sec:halfbranches}. Choose $\psi$ with $F(-\sin\psi,\cos\psi)\ne0$, and rotate the
+coordinates by $\psi$, $z=e^{i\psi}z'$. As in the proof of \cref{thm:angularchain}, $\B$ becomes a nonzero constant multiple of an
+operator $\B'$ of the same form, $F$ becomes a polynomial $F'$ with $\B'F'=0$, and the zeros of $\varphi_F$ are shifted by
+$\psi$ with the same orders; moreover $F'(0,1)\ne0$. So we may assume $F(0,1)\ne0$. Then the real linear factors of $F$ are
+of the form $y-ux$ and correspond to the real zeros $u$ of the polynomial $f(u)=F(1,u)$, with the same multiplicities;
+$f\ne0$ since $\deg f=n$.
+
+By \cref{prop:moment}, $F=F_q$ with a real polynomial $q\ne0$ of degree $l\le d-N-1$, so
+$f(u)=\int(u-t)^nq(t)w(t)\,dt$ with $w=1/|s|^2$, a positive continuous function on $\R$ ($s$ has no real zeros). We apply
+\cref{lem:PS} with $m=n$ and $P=f$; the integrability of $(1+|t|)^n|q(t)|w(t)$ was checked in the proof of \cref{prop:moment}
+(this function is $O(|t|^{-2})$). The number $v$ of real zeros of odd order of $q$ satisfies $v\le l$ and $v\equiv l\pmod 2$ (the
+non-real zeros of $q$ come in conjugate pairs, so the number of real zeros, counted with multiplicity, has the parity of $l$,
+and so has the number of those of odd order). Moreover $\sigma_+=\sgn\lc q$ and $\sigma_-=(-1)^l\sigma_+$, so
+$\eta=\frac12\bigl|1-(-1)^{n+l}\bigr|$. If $n\equiv l\pmod2$, then $\eta=0$ and $f$ has at most $V=v\le l\le d-N-1$ real zeros.
+Otherwise $\eta=1$ and $V=v+1\le l+1$; but $n=d+N-1\equiv d-N-1\pmod 2$, so in this case $l\not\equiv d-N-1$, hence $l\le d-N-2$
+and again $V\le d-N-1$.
+\end{proof}
+
+\begin{remark}\label{rem:chebyshev}
+For $\B=\dz^d$, \cref{prop:chebyshev} is elementary, since then $\mathcal K_n=\{(x^2+y^2)^NG\}$ with $\deg G=d-N-1$, and the
+bound is attained when $G$ is a product of $d-N-1$ distinct real linear forms. Note that only
+real linear factors are counted, and that the monodromy $\varphi_F(\theta+\pi)=(-1)^n\varphi_F(\theta)$ forces the number of zeros of
+$\varphi_F$ in $[0,\pi)$ to be congruent to $n\equiv d-N-1$ modulo $2$.
+\end{remark}
+
+%======================================================================
+\section{A Rolle theorem on the circle}\label{sec:rolle}
+%======================================================================
+
+Rolle's theorem on a circle says that a periodic function has at least as many critical points as zeros
+(\cref{lem:rolle}(b)). In this section we extend this to operators of higher degree whose solutions form a Chebyshev system,
+and then to zeros counted with weights. Throughout, $T>0$ is a period, $k\ge1$, and
+\[
+\mathcal A=D^k+\sum_{j=0}^{k-1}a_j(t)D^j,\qquad D=\frac d{dt},
+\]
+has smooth real $T$-periodic coefficients and satisfies:
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item every solution of $\mathcal A\phi=0$ satisfies $\phi(t+T)=(-1)^{k-1}\phi(t)$;
+\item every nonzero solution of $\mathcal A\phi=0$ has at most $k-1$ zeros in $[t_0,t_0+T)$, counted with multiplicity, for
+every $t_0$.
+\end{enumerate}
+For a function $f$ with $f(t+T)=\pm f(t)$ and finitely many zeros in a period, $Z(f)$ denotes the number of its distinct zeros
+in $[t_0,t_0+T)$ (this does not depend on $t_0$). We use the facts of \cref{sec:ode}; in particular the solutions of
+$\mathcal A\phi=0$ form a space of dimension $k$ (\cref{cor:odespace}).
+
+\subsection{The relative Rolle theorem}
+
+\begin{proposition}[Relative Rolle theorem]\label{prop:relrolle}
+Let $\mathcal A$ satisfy \textup{(H1)}, \textup{(H2)}, and let $v$ be a smooth real function with $v(t+T)=(-1)^{k-1}v(t)$ all of
+whose zeros are simple. Then $\mathcal Av$ has at least $Z(v)$ distinct zeros in a period \textup{(}possibly infinitely many\textup{)}.
+\end{proposition}
+\begin{proof}
+The zeros of $v$ are isolated, so $z:=Z(v)$ is finite. If $z=0$ there is nothing to prove, so let $z\ge1$. We use induction
+on $k$.
+
+\emph{The case $k=1$.} A nonzero solution $\phi$ has no zero by (H2) and is $T$-periodic by (H1), and $\mathcal Av=\phi\,(v/\phi)'$ by
+\cref{lem:wronski}(d). The $T$-periodic function $v/\phi$ has the $z$ zeros of $v$ in a period, so by \cref{lem:rolle}(b) its
+derivative, hence $\mathcal Av$, has at least $z$ distinct zeros in a period.
+
+\emph{The step from $k-1$ to $k\ge2$: reduction.} Fix a zero $t_0$ of $v$. Let $\mathcal S$ be the space of solutions of
+$\mathcal A\phi=0$ and $\mathcal S_0=\{\phi\in\mathcal S:\phi(t_0)=0\}$; by \cref{cor:odespace}, $\phi\mapsto\phi(t_0)$ maps $\mathcal S$ onto
+$\R$, so $\dim\mathcal S_0=k-1$. Choose a basis $\psi_1,\dots,\psi_{k-1}$ of $\mathcal S_0$ and $\phi_k\in\mathcal S\setminus\mathcal S_0$; then
+$\psi_1,\dots,\psi_{k-1},\phi_k$ is a basis of $\mathcal S$. Put $\rho(t)=\sin\bigl(\pi(t-t_0)/T\bigr)$; then $\rho(t+T)=-\rho(t)$, and the zeros of
+$\rho$ are simple and form the set $t_0+T\Z$. Every $\psi\in\mathcal S_0$ vanishes on $t_0+T\Z$ by (H1), and so does $v$. Hence
+$\tilde\psi_j=\psi_j/\rho$ and $w=v/\rho$ extend to smooth functions on $\R$ (if $f$ is smooth and $f(t_1)=0$, then
+$f(t)=(t-t_1)\int_0^1f'(t_1+s(t-t_1))\,ds$, and the integral is smooth; apply this to the numerator and to $\rho$ near each point of
+$t_0+T\Z$). They satisfy
+\[
+\tilde\psi_j(t+T)=(-1)^{k-2}\tilde\psi_j(t),\qquad w(t+T)=(-1)^{k-2}w(t).
+\]
+The zeros of $w$ in a period are the $z-1$ zeros of $v$ that are not congruent to $t_0$, and they are simple, while
+$w(t_0)=v'(t_0)/\rho'(t_0)\ne0$. So $Z(w)=z-1$.
+
+\emph{The reduced operator.} Let $\tilde\psi=\sum_jc_j\tilde\psi_j\ne0$. Then $\psi=\rho\tilde\psi\in\mathcal S_0$ is not zero, so it has at most $k-1$
+zeros in a period by (H2), and $\ord_{t_0}\psi=\ord_{t_0}\tilde\psi+1$; hence $\tilde\psi$ has at most $k-2$ zeros in a period, counted with
+multiplicity. Consequently $\Wr(\tilde\psi_1,\dots,\tilde\psi_{k-1})$ has no zero: if it vanished at $t_1$, some $\tilde\psi\ne0$ would satisfy
+$\tilde\psi^{(i)}(t_1)=0$ for $i\le k-2$. By \cref{lem:wronski}(b),
+\[
+\mathcal A'f=\frac{\Wr(\tilde\psi_1,\dots,\tilde\psi_{k-1},f)}{\Wr(\tilde\psi_1,\dots,\tilde\psi_{k-1})}
+\]
+is a monic operator of degree $k-1$ with smooth coefficients, whose solutions are the combinations of the $\tilde\psi_j$. Its
+coefficients are quotients of minors of size $k-1$ of the matrix $(\tilde\psi_j^{(i)})_{0\le i\le k-1}$ by $\Wr(\tilde\psi_1,\dots,\tilde\psi_{k-1})$;
+under $t\mapsto t+T$ all of these are multiplied by the same sign $\bigl((-1)^{k-2}\bigr)^{k-1}$, so the coefficients are $T$-periodic.
+We have just checked that $\mathcal A'$ satisfies \textup{(H1)} and \textup{(H2)} with $k-1$ in place of $k$. If $\mathcal A'w\equiv0$, then
+$w=\sum_jc_j\tilde\psi_j$, so $v=\sum_jc_j\psi_j\in\mathcal S$ and $\mathcal Av\equiv0$, and there is nothing to prove. Otherwise, by the
+induction hypothesis applied to $\mathcal A'$ and $w$, $\mathcal A'w$ has at least $z-1$ distinct zeros in a period.
+
+\emph{A Rolle function.} Put
+\[
+A=\Wr(\psi_1,\dots,\psi_{k-1},\phi_k),\qquad B=\Wr(\psi_1,\dots,\psi_{k-1},v).
+\]
+$A$ has no zero by \cref{lem:wronski}(a). Under $t\mapsto t+T$ every column of the two Wronskians changes sign by $(-1)^{k-1}$, so $A$ and
+$B$ are multiplied by the same factor, and $B/A$ is a smooth $T$-periodic function. By \cref{lem:wronski}(c) and the definition of
+$\mathcal A'$,
+\begin{equation}\label{eq:Bform}
+\begin{gathered}
+B=\Wr(\rho\tilde\psi_1,\dots,\rho\tilde\psi_{k-1},\rho w)=\rho^k\,\Wr(\tilde\psi_1,\dots,\tilde\psi_{k-1})\,\mathcal A'w,\\
+\Wr(\psi_1,\dots,\psi_{k-1})=\rho^{k-1}\,\Wr(\tilde\psi_1,\dots,\tilde\psi_{k-1}).
+\end{gathered}
+\end{equation}
+We claim that on all of $\R$
+\begin{equation}\label{eq:BAprime}
+\Bigl(\frac BA\Bigr)'=\frac{\Wr(\psi_1,\dots,\psi_{k-1})}{A}\,\mathcal Av .
+\end{equation}
+Both sides are continuous, so it suffices to prove this on each interval $J$ between two consecutive points of $t_0+T\Z$. There
+$\Wr(\psi_1,\dots,\psi_{k-1})\ne0$ by \eqref{eq:Bform}, so by \cref{lem:wronski}(b) the operator
+$\mathcal Lf=\Wr(\psi_1,\dots,\psi_{k-1},f)/\Wr(\psi_1,\dots,\psi_{k-1})$ is monic of degree $k-1$ with smooth coefficients on $J$,
+$\mathcal L\psi_j=0$, and $\mathcal L\phi_k=A/\Wr(\psi_1,\dots,\psi_{k-1})$ has no zero on $J$. Let $\mathcal Qu=\mathcal L\phi_k\cdot(u/\mathcal L\phi_k)'$, a
+monic operator of degree $1$. The composition $\mathcal Q\mathcal L$ is monic of degree $k$ with smooth coefficients on $J$, and it
+annihilates $\psi_1,\dots,\psi_{k-1}$ and $\phi_k$. By \cref{lem:wronski}(a),(b), applied to this basis of $\mathcal S$, we get
+$\mathcal Q\mathcal L=\mathcal A$ on $J$. Hence on $J$
+\[
+\mathcal Av=\mathcal Q(\mathcal Lv)=\mathcal L\phi_k\cdot\Bigl(\frac{\mathcal Lv}{\mathcal L\phi_k}\Bigr)'=\frac A{\Wr(\psi_1,\dots,\psi_{k-1})}\Bigl(\frac BA\Bigr)',
+\]
+which is \eqref{eq:BAprime}.
+
+\emph{Counting.} By \eqref{eq:Bform}, the zeros of $B/A$ are the points of $t_0+T\Z$ and the zeros of $\mathcal A'w$. Let $Z_1$ be a finite
+set of zeros of $B/A$ in $[t_0,t_0+T)$ that contains $t_0$ and at least $z-1$ zeros of $\mathcal A'w$. By \cref{lem:rolle}(b),
+$(B/A)'$ has at least $|Z_1|$ distinct zeros in a period, none of them in $t_0+T\Z$; by \eqref{eq:BAprime} and \eqref{eq:Bform} they are
+zeros of $\mathcal Av$. If $\mathcal A'w(t_0)\ne0$, then $|Z_1|\ge z$, and we are done. If $\mathcal A'w(t_0)=0$, then $|Z_1|\ge\max(z-1,1)$, and
+$t_0$ is a further zero of $\mathcal Av$. Indeed, by \eqref{eq:Bform} the derivatives of $B/A$ of orders $\le k$ vanish at $t_0$, so those
+of $(B/A)'$ of orders $\le k-1$ vanish there; while by \eqref{eq:BAprime} and \eqref{eq:Bform}, $(B/A)'=\rho^{k-1}g$ with the smooth
+function $g=\Wr(\tilde\psi_1,\dots,\tilde\psi_{k-1})\,\mathcal Av/A$, and $(\rho^{k-1}g)^{(k-1)}(t_0)=(k-1)!\,\rho'(t_0)^{k-1}g(t_0)$. So $g(t_0)=0$, i.e.\
+$\mathcal Av(t_0)=0$. In both cases $\mathcal Av$ has at least $z$ distinct zeros in a period.
+\end{proof}
+
+\begin{remark}[Barner's theorem]\label{rem:barner}
+Let $\phi_1,\dots,\phi_k$ be a basis of $\mathcal S$ and $X=(v,\phi_1,\dots,\phi_k)$. By (H1), $\gamma=[X]$ is a closed curve in the real
+projective space $\R P^k$. By (H2) it is \emph{strictly convex} in the sense of Barner \cite{Barner1956}: through any $k-1$ points of
+$\gamma$, counted with multiplicity, passes a hyperplane $\{\sum_{j\ge1}c_jx_j=0\}$ that meets $\gamma$ nowhere else (choose
+$\sum_jc_j\phi_j\ne0$ vanishing at these points; it has no further zeros by (H2)). The hyperplane
+$\{x_0=0\}$ meets $\gamma$ at the zeros of $v$. Adding to the last column of the matrix $(X,X',\dots,X^{(k)})$ the combination
+$\sum_{j<k}a_jX^{(j)}$ of the other columns and expanding along that column gives
+$\det(X,X',\dots,X^{(k)})=(-1)^k\Wr(\phi_1,\dots,\phi_k)\,\mathcal Av$; so the zeros of $\mathcal Av$ are the points where the osculating
+hyperplane of $\gamma$ is stationary. Thus \cref{prop:relrolle} is a special case of Barner's theorem
+\cite[Satz~(I)]{Barner1956}: a closed strictly convex curve in $\R P^k$ that has $z$ points in common with a hyperplane has at
+least $z$ points with a stationary osculating hyperplane. Our proof follows Barner's induction: in the basis
+$\psi_1,\dots,\psi_{k-1},\phi_k$ of the proof, the reduced system $(w,\tilde\psi_1,\dots,\tilde\psi_{k-1})$ describes the projection of
+$\gamma$ from its point $\gamma(t_0)$, and Rolle's theorem replaces his integral formula. For $\mathcal A=D^3+D$ and $T=2\pi$,
+\cref{prop:relrolle} is a variant of a theorem of Tabachnikov \cite[Thm.~4.1]{Tabachnikov1996}, from which he deduces a
+theorem on the vertices of convex plane curves \cite[\S5]{Tabachnikov1996}; in the remark after that theorem he asks
+whether it extends to other operators satisfying (H1) and (H2).
+\end{remark}
+
+\subsection{Weighted counts}
+
+Recall $\chi_q(m)=\min(m,2q-m)$ from \cref{sec:displaced}.
+
+\begin{lemma}[A polynomial model]\label{lem:model}
+Let $N,k\ge1$, $d=N+k$, and let $m$ be an integer with $k<m\le k+2N-1$. There is a monic real polynomial $P$ of degree $m$
+with exactly $\chi_d(m)$ real zeros, all simple, such that $P^{(k)}$ has exactly $\chi_N(m-k)$ real zeros, all simple.
+\end{lemma}
+\begin{proof}
+If $m\le d$, then $\chi_d(m)=m$ and $\chi_N(m-k)=m-k$. Take $P$ with $m$ distinct real zeros. By Rolle's theorem $P'$ has a zero
+strictly between two consecutive zeros of $P$, so it has $m-1$ distinct real zeros, which are all its zeros; repeating,
+$P^{(k)}$ has $m-k$ distinct real zeros.
+
+Let $m>d$, and put $a=2d-m$ and $r=m-d\ge1$; then $\chi_d(m)=a$, $\chi_N(m-k)=2N-m+k=a-k$, and $a\ge k+1$ because
+$m\le k+2N-1=2d-k-1$. The polynomial $P_0(x)=x^a(1+x^2)^r=\sum_{j=0}^r\binom rjx^{a+2j}$ satisfies
+\[
+P_0^{(k)}(x)=x^{a-k}\,Q(x^2),\qquad Q(w)=\sum_{j=0}^r\binom rj\ff{a+2j}k\,w^j ,
+\]
+and all coefficients of $Q$ are positive (as $a>k$); so $Q(x^2)>0$ for real $x$, and the only real zero of $P_0^{(k)}$ is $0$.
+Choose distinct real numbers $e_1,\dots,e_a$, put $E(u)=\prod_{j=1}^a(u-e_j)$ and, for $\delta>0$,
+$P_\delta(x)=\prod_{j=1}^a(x-\delta e_j)\cdot(1+x^2)^r$. It is monic of degree $m$ with exactly the $a$ simple real zeros $\delta e_j$.
+Since $P_\delta(\delta u)=\delta^aE(u)(1+\delta^2u^2)^r$, differentiating $k$ times in $u$ gives
+\[
+\delta^{-(a-k)}P_\delta^{(k)}(\delta u)=\frac{d^k}{du^k}\Bigl(E(u)(1+\delta^2u^2)^r\Bigr)\longrightarrow E^{(k)}(u)\qquad(\delta\to0),
+\]
+uniformly for $u$ in compact subsets of $\C$ (the coefficients converge). By the first part, $E^{(k)}$ has $a-k$ simple real
+zeros. Let $\eps>0$ be smaller than half the distance between them, and smaller than the distance from $\R$ to the non-real
+zeros of $Q(x^2)$. By Rouch\'e's theorem, for small $\delta$: the polynomial $P_\delta^{(k)}$, which tends to $P_0^{(k)}$
+coefficientwise, has exactly $a-k$ zeros in $|x|<\eps$ and all its other zeros within $\eps$ of the non-real zeros of
+$Q(x^2)$, hence non-real; and the function $\delta^{-(a-k)}P_\delta^{(k)}(\delta u)$ has exactly one zero in each disc of radius $\eps$
+about a zero of $E^{(k)}$. Such a zero is real, since the zeros of a real polynomial in a disc symmetric about $\R$ come in
+conjugate pairs, and it is simple. These $a-k$ simple real zeros $\delta u$ of $P_\delta^{(k)}$ lie in $|x|<\eps$, so they are all
+its zeros there. Hence $P=P_\delta$ has the required properties for small $\delta>0$.
+\end{proof}
+
+\begin{theorem}[Weighted Rolle theorem]\label{thm:weightedrolle}
+Let $\mathcal A$ have real analytic coefficients and satisfy \textup{(H1)}, \textup{(H2)}, let $N\ge1$ and $d=N+k$. Let $g$ be a
+real analytic real function with
+$g(t+T)=(-1)^{k-1}g(t)$, such that $h=\mathcal Ag\not\equiv0$ and every zero of $h$ has order at most $2N-1$. Then, with sums over
+the zeros in one period,
+\[
+\sum_{h(t)=0}\chi_N(\ord_th)\ \ge\ \sum_{g(t)=0}\chi_d(\ord_tg).
+\]
+\end{theorem}
+\begin{proof}
+Since $h\not\equiv0$, also $g\not\equiv0$; both functions are real analytic and $T$-periodic up to sign, so they have finitely many
+zeros in a period, each of finite order. If $g$ has a zero of order $m>k$ at $t_0$, then $h=g^{(k)}+\sum_{j<k}a_jg^{(j)}$ has a zero
+of order exactly $m-k$ at $t_0$ (the term $g^{(k)}$ has the lowest order), so $m\le k+2N-1<2d$. If $g$ has a zero of order
+$m=k$, then $h(t_0)=g^{(k)}(t_0)\ne0$. All weights in the statement are therefore positive.
+
+We shall construct a smooth real function $\tilde g$ with $\tilde g(t+T)=(-1)^{k-1}\tilde g(t)$ such that all zeros of $\tilde g$ and of
+$\mathcal A\tilde g$ are simple and
+\begin{equation}\label{eq:counts}
+Z(\tilde g)=\sum_{g(t)=0}\chi_d(\ord_tg),\qquad Z(\mathcal A\tilde g)\le\sum_{h(t)=0}\chi_N(\ord_th).
+\end{equation}
+Then \cref{prop:relrolle}, applied to $v=\tilde g$, gives the theorem. The function $\tilde g$ is obtained from $g$ by local changes
+near the finitely many zeros $t_0$ of $g$ or $h$ in a period (and the corresponding changes, multiplied by $(-1)^{k-1}$, near
+$t_0+T\Z$). Near such a $t_0$ we use the local coordinate $x=t-t_0$. The functions $g$, $h$ and the coefficients of $\mathcal A$ are
+real analytic, so they are sums of their Taylor series at $0$ on some real interval about $0$, and these series define
+holomorphic extensions to a complex disc $|x|<r'$. Fix $r\in(0,r')$ so small that $g$ and $h$ have no zeros with $0<|x|\le r$ in
+this disc, and that the intervals $[t_0-r,t_0+r]$ are disjoint for different zeros $t_0$. We construct a family of smooth functions $f$ on $[-r,r]$ (depending on small parameters) such that
+\textup{(1)} $f-g$ tends to $0$ in $C^k([-r,r])$ as the parameters tend to $0$; \textup{(2)} all zeros of $f$ and of
+$\mathcal Af$ in $(-r,r)$ are simple and lie in $(-r/2,r/2)$; \textup{(3)} $f$ has exactly $\chi_d(\ord_{t_0}g)$ zeros in $(-r,r)$
+(with the convention $\chi_d(0)=0$), and $\mathcal Af$ has at most $\chi_N(\ord_{t_0}h)$ zeros in $(-r,r)$ (with $\chi_N(0)=0$).
+
+\emph{Gluing.} Suppose this is done at each $t_0$. Let $\beta$ be a smooth function equal to $1$ on $[-r/2,r/2]$ and $0$
+outside $(-r,r)$, and replace $g$ near $t_0$ by $g+\beta\cdot(f-g)$. On $[-r/2,r/2]$ this is $f$. On $r/2\le|x|\le r$ the
+functions $g$ and $h$ have no zeros, hence $|g|,|h|\ge c>0$ there, while $\beta(f-g)$ and $\mathcal A(\beta(f-g))$ (a combination of
+derivatives of order $\le k$ of $\beta(f-g)$) are smaller than $c$ for small parameters; so the new function and its image under
+$\mathcal A$ have no zeros there. Away from the intervals nothing changes, and $g,h$ have no zeros there. Doing this at every
+$t_0$ in $[t_*,t_*+T)$, where $t_*$ is not in any of the intervals, and extending by $\tilde g(t+T)=(-1)^{k-1}\tilde g(t)$ (which
+is smooth because $\tilde g=g$ near $t_*$), we obtain $\tilde g$ with \eqref{eq:counts}.
+
+\emph{Zeros with $\ord_{t_0}g=m>k$.} Write $g(x)=cx^m+R(x)$ with $c\ne0$ and $R$ holomorphic with a zero of order $\ge m+1$
+at $0$. Take $P$ from \cref{lem:model} (with this $m$) and put $f(x)=c\eps^mP(x/\eps)+R(x)$. Since $P$ is monic, $f-g$ is a
+polynomial of degree $<m$ whose coefficients tend to $0$ with $\eps$; this gives (1). For complex $u$ in compact sets,
+\[
+\eps^{-m}f(\eps u)\to cP(u),\qquad \eps^{-(m-k)}(\mathcal Af)(\eps u)\to cP^{(k)}(u)\qquad(\eps\to0)
+\]
+uniformly: the first because $\eps^{-m}R(\eps u)=O(\eps)$, the second because
+$\eps^{-(m-k)}(\mathcal Af)(\eps u)=G_\eps^{(k)}(u)+\sum_{j<k}\eps^{k-j}a_j(\eps u)G_\eps^{(j)}(u)$ with $G_\eps(u)=\eps^{-m}f(\eps u)$, and
+the derivatives of $G_\eps$ converge to those of $cP$ (\cref{sec:winding}(d)). By Rouch\'e's theorem on $|x|=r$, where $f\to g$ and
+$\mathcal Af\to h$ uniformly, for small $\eps$ the functions $f$ and $\mathcal Af$ have exactly $m$ and $m-k$ zeros in $|x|<r$. Choose
+$\varrho$ so large that all zeros of $P$ and $P^{(k)}$ lie in $|u|<\varrho$; by Rouch\'e's theorem on $|u|=\varrho$, all these zeros lie in
+$|x|<\eps\varrho$. Near each simple real zero $u_0$ of $P$ (resp.\ of $P^{(k)}$), a small disc about $u_0$ symmetric about $\R$
+contains exactly one zero of the scaled function, which is therefore real and simple; small discs about the non-real zeros
+do not meet $\R$. So $f$ has exactly $\chi_d(m)$ and $\mathcal Af$ exactly $\chi_N(m-k)$ real zeros in $(-r,r)$, all simple and in
+$|x|<\eps\varrho<r/2$. This gives (2) and (3), as $m-k=\ord_{t_0}h$.
+
+\emph{Zeros of $h$ at which $g$ has a zero of order $m<k$ or no zero ($m=0$).} Let $l=\ord_{t_0}h\ge1$, and let $v_1$ be the
+solution of $\mathcal Av_1=1$ with $v_1^{(j)}(0)=0$ for $j<k$; by \cref{thm:ode}, case \textup{(C)} in the disc $|x|<r'$, it is
+holomorphic in this disc and real on the real axis, and $v_1=O(x^k)$. For small $\eta\ne0$
+put $f_0=g+\eta v_1$; then $\mathcal Af_0=h+\eta$, and $f_0$ has a zero of the same order $m<k$ at $0$ and no other zero in $|x|\le r$ for
+small $\eta$ (by Rouch\'e's theorem on $|x|=r$, and because $\eta v_1=O(x^k)$ does not change the first $m+1$ Taylor coefficients).
+If $l$ is even, $h$ has a constant sign $\sigma$ on $0<|x|\le r$; choose $\sgn\eta=\sigma$, so that $h+\eta$ has no zero in $[-r,r]$. If
+$l$ is odd, $h'$ has a zero of even order at $0$, so (shrinking $r$) $h$ is strictly monotone on $[-r,r]$ and $h+\eta$ has exactly one
+zero in $(-r,r)$ for small $\eta$, which is simple because it is not $0$. In both cases $h+\eta$ has at most $1\le\chi_N(l)$ zeros in
+$(-r,r)$ ($l\le2N-1$), all simple; fix such an $\eta$, small. If $m=0$, put $f=f_0$; this gives (1)--(3) (for (2) the zero of
+$h+\eta$ lies in $(-r/2,r/2)$ when $\eta$ is small). If $1\le m<k$, split the zero of $f_0$ as in the next paragraph, without
+changing $\mathcal Af_0$.
+
+\emph{Zeros of $g$ of order $1\le m\le k$.} Let $f_0$ be as above if $h(t_0)=0$ (then $m<k$), and $f_0=g$ if $h(t_0)\ne0$. Let
+$\psi_j$ ($0\le j<k$) be the solutions of $\mathcal A\psi_j=0$ with $\psi_j(x)=x^j+O(x^k)$ (i.e.\ $\psi_j^{(i)}(0)=j!\,\delta_{ij}$ for $i<k$);
+by \cref{thm:ode}, case \textup{(C)}, they are holomorphic in $|x|<r'$ and real on the real axis. Write $f_0(x)=cx^m+O(x^{m+1})$, $c\ne0$, choose a monic real polynomial
+$E(u)=u^m+\sum_{j<m}e_ju^j$ with $m$ distinct real zeros, and put
+\[
+f(x)=f_0(x)+c\sum_{j=0}^{m-1}e_j\eps^{m-j}\psi_j(x).
+\]
+Then $\mathcal Af=\mathcal Af_0$, and $f-f_0\to0$ in $C^k$. For complex $u$ in compact sets,
+$\eps^{-m}f(\eps u)=cu^m+O(\eps)+c\sum_{j<m}e_j\bigl(u^j+O(\eps^{k-j})\bigr)\to cE(u)$, because $j\le m-1\le k-1$. As in the case $m>k$,
+Rouch\'e's theorem (on $|x|=r$ and on $|u|=\varrho$) shows that for small $\eps$, $f$ has exactly $m=\chi_d(m)$ zeros in $(-r,r)$, all
+real, simple and in $|x|<r/2$. The zeros of $\mathcal Af=\mathcal Af_0$ were arranged above (if $h(t_0)\ne0$, there are none in
+$[-r,r]$). This gives (1)--(3).
+\end{proof}
+
+%======================================================================
+\section{The boundary estimate in low degrees}\label{sec:lowboundary}
+%======================================================================
+
+\begin{proof}[Proof of \cref{prop:boundary} for $d\le n\le2d-2$]
+Let $g=\varphi_{U_n}$ and $h=R^\theta_Ng$. By \cref{lem:Mexists}, $\B U_n\ne0$, so by \cref{cor:hcap} $h\not\equiv0$,
+$h(\theta+\pi)=(-1)^nh(\theta)$, and every zero of $h$ has order $\le2N-1$. By \eqref{eq:factored} and \cref{lem:atop,lem:Wprops},
+$\Wd(\Phi_0)=-d+\Wd(Q_0h+iC^\theta Q_1h)$, and \cref{prop:chainestimate} with $q=N$ (\cref{prop:terminal}(iii)) gives
+\[
+\Wd(\Phi_0)\ \ge\ -d+\frac12\sum_{\vartheta\in[0,2\pi)}\chi_N(\ord_\vartheta h)\ =\ -d+\sum_{\vartheta\in[0,\pi)}\chi_N(\ord_\vartheta h),
+\]
+because $\vartheta$ and $\vartheta+\pi$ are zeros of $h$ of the same order. Now apply \cref{thm:weightedrolle} with $T=\pi$,
+$\mathcal A=R^\theta_N$ and $k=d-N$. Its coefficients are real analytic and $\pi$-periodic (\cref{thm:angularchain}); by
+\cref{prop:terminal}(i) its solutions are the $\varphi_F$, $F\in\mathcal K_n$, which satisfy (H1) because
+$(-1)^n=(-1)^{d+N-1}=(-1)^{k-1}$, and (H2) by \cref{prop:chebyshev}; $g(\theta+\pi)=(-1)^{k-1}g(\theta)$; and the orders of the
+zeros of $h$ are at most $2N-1$. Hence
+\[
+\sum_{\vartheta\in[0,\pi)}\chi_N(\ord_\vartheta h)\ \ge\ \sum_{\vartheta\in[0,\pi)}\chi_d(\ord_\vartheta g)=\sum_\ell\chi_d(m_\ell),
+\]
+since the zeros of $g$ in $[0,\pi)$ are the angles of one ray of each line $\ell$, of order $m_\ell$. This proves
+\cref{prop:boundary}.
+\end{proof}
+
+\begin{remark}\label{rem:lowboundary}
+(a) For $d\le n\le2d-2$, \cref{prop:boundary} improves \cref{prop:lowM} as soon as $\sum_\ell\chi_d(m_\ell)>2d-n$. The examples of
+\cref{rem:sharp}(ii) show that it is sharp in every such degree.
+(b) In low degrees only the orders of the zeros of $h=R^\theta_Ng$ enter the chain estimate, and $h$ does not change if a
+polynomial of $\mathcal K_n$ is added to $U_n$; the weighted Rolle theorem converts the zeros of $h$ back into the real linear factors
+of $U_n$ itself.
+\end{remark}

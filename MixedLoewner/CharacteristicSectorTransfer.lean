@@ -1,3 +1,4 @@
+import MixedLoewner.MainCoordinateDefinitions
 import MixedLoewner.CrossingNormalization
 import MixedLoewner.AngularRotation
 import MixedLoewner.CharacteristicOperator
@@ -15,7 +16,7 @@ open scoped Topology BigOperators
 namespace MixedLoewner.Characteristic
 open Analytic SlopeOperator Crossings
 
-def rotInput (u : ℂ) (U : ℂ→ℝ) (z : ℂ) := U (u*z)
+
 def physicalSector (F : ℂ→ℂ) (ρ v : ℝ) := F ⟨ρ,ρ*v⟩
 def rotPrefactor (bs : List ℂ) (u : ℂ) : ℂ :=
   ((rotateFactors u bs).map prefactor).prod/u^bs.length

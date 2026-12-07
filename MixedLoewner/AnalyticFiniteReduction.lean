@@ -49,7 +49,8 @@ theorem exists_index_preserving_polynomial {u : ℂ → ℝ} (hu : AnalyticAt �
   exact ⟨terms,isolatedZero_of_close (hz.trans hi.1) close,fun _ => hasLocalIndex_iff_of_close close⟩
 
 /-- The reduction to finite sums of homogeneous polynomial inputs has no
-unproved analytic premise. The polynomial conjecture is still required. -/
+extra analytic premise. This equivalence supplies the polynomial-to-analytic
+step; the polynomial bound is proved in the main proof dependencies. -/
 theorem analytic_mixed_iff_polynomial : MixedIndexBound ↔ PolynomialMixedBound :=
   mixedIndexBound_iff_polynomial_of_power_lower isolated_power_lower
 

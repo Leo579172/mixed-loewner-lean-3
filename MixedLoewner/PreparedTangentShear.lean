@@ -1,3 +1,4 @@
+import MixedLoewner.MainCoordinateDefinitions
 import MixedLoewner.RealGermPair
 import MixedLoewner.GradientBranchPreparation
 
@@ -11,8 +12,6 @@ open scoped Topology BigOperators
 namespace MixedLoewner.Characteristic
 
 /-- The linear map `(x,y) ↦ (x+τy,y)`. -/
-def tangentShear (τ : ℝ) : ℂ →L[ℝ] ℂ :=
-  ContinuousLinearMap.id ℝ ℂ + τ • (ofRealCLM.comp imCLM)
 
 @[simp] theorem tangentShear_apply (τ : ℝ) (z : ℂ) :
     tangentShear τ z = z + ((τ * z.im : ℝ) : ℂ) := by

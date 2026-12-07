@@ -1,4 +1,4 @@
-name: Verify Lean proofs
+name: Verify Theorems A and B and definition boundary
 
 on: [push, pull_request, workflow_dispatch]
 
@@ -15,7 +15,15 @@ jobs:
           auto-config: "false"
           use-mathlib-cache: "true"
           build: "true"
-      - name: Check the manuscript statements
+      - name: Check the definition-only import boundary
+        run: lake env lean VerifyMainDefinitions.lean
+      - name: Compile the statements without project proof artifacts
+        run: python3 scripts/check_statement_isolation.py
+      - name: Verify unrestricted Theorems A and B
         run: lake env lean VerifyManuscript.lean
       - name: Audit project declarations
         run: lake env lean VerifyAll.lean
+      - name: Check source dependency closure
+        run: python3 scripts/check_dependencies.py
+      - name: Test dependency-boundary rejection cases
+        run: python3 scripts/test_dependency_checks.py

@@ -1,0 +1,2419 @@
+{
+  "MixedLoewner.ActualRayBranches": [
+    "MixedLoewner.BranchCountDefinitions",
+    "MixedLoewner.GeneralBranchEndpoint"
+  ],
+  "MixedLoewner.AdditionalStatements": [
+    "MixedLoewner.MainStatements",
+    "MixedLoewner.AnalyticBranchDefinitions"
+  ],
+  "MixedLoewner.AdjacentCutoffCoefficient": [
+    "MixedLoewner.TerminalCutoffWitness",
+    "MixedLoewner.ManuscriptCutoffModes",
+    "MixedLoewner.PrimitiveAbsorption",
+    "MixedLoewner.MovingCutoffPolynomial"
+  ],
+  "MixedLoewner.AdmissibleInputRows": [
+    "MixedLoewner.KernelFitChart",
+    "MixedLoewner.EffectiveDegree",
+    "MixedLoewner.PowerSeriesJet"
+  ],
+  "MixedLoewner.AffineChartCharges": [
+    "MixedLoewner.PhysicalZeroExit"
+  ],
+  "MixedLoewner.AllDegreeAnalyticBridge": [
+    "MixedLoewner.AllDegreeHomogeneousTransfer",
+    "MixedLoewner.AnalyticBranchBound"
+  ],
+  "MixedLoewner.AllDegreeFinalReduction": [
+    "MixedLoewner.AllDegreeLocalCap",
+    "MixedLoewner.AllDegreeReduction"
+  ],
+  "MixedLoewner.AllDegreeHomogeneousEstimate": [
+    "MixedLoewner.LowDegreeRootFreeAssembly",
+    "MixedLoewner.WeightedRolle"
+  ],
+  "MixedLoewner.AllDegreeHomogeneousTransfer": [
+    "MixedLoewner.PairedRayMass"
+  ],
+  "MixedLoewner.AllDegreeLocalCap": [
+    "MixedLoewner.RetainedSectorEndpoint",
+    "MixedLoewner.RetainedPhysicalComparisons",
+    "MixedLoewner.LowRankRawCutoff",
+    "MixedLoewner.MeasuredWeightGrowth"
+  ],
+  "MixedLoewner.AllDegreeReduction": [
+    "MixedLoewner.AnalyticBranchBound",
+    "MixedLoewner.EffectiveInputUniqueness"
+  ],
+  "MixedLoewner.AllOrderBranches": [
+    "MixedLoewner.AllOrderManuscript",
+    "MixedLoewner.ActualRayBranches"
+  ],
+  "MixedLoewner.AllOrderManuscript": [
+    "MixedLoewner.PhysicalFittedComparisons",
+    "MixedLoewner.PhysicalPrimitiveReduction",
+    "MixedLoewner.ManuscriptTheoremStatement",
+    "MixedLoewner.GeneralBranchEndpoint",
+    "MixedLoewner.MeasuredNextPrimitive"
+  ],
+  "MixedLoewner.AllRankZero": [
+    "MixedLoewner.SingleCompanion",
+    "MixedLoewner.SpatialZeroExit",
+    "MixedLoewner.Shear"
+  ],
+  "MixedLoewner.Analytic": [
+    "MixedLoewner.PositivePowers",
+    "MixedLoewner.AnalyticBoundStatements",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+    "Mathlib.Analysis.Calculus.FDeriv.Equiv",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.AnalyticAnnulus": [
+    "MixedLoewner.AnalyticZeroFactor",
+    "MixedLoewner.Homotopy"
+  ],
+  "MixedLoewner.AnalyticBoundStatements": [
+    "MixedLoewner.PositivePowers",
+    "MixedLoewner.MainDefinitions"
+  ],
+  "MixedLoewner.AnalyticBranchBound": [
+    "MixedLoewner.AdditionalStatements",
+    "MixedLoewner.BranchNumberUniqueness",
+    "MixedLoewner.AllOrderBranches"
+  ],
+  "MixedLoewner.AnalyticBranchDefinitions": [
+    "MixedLoewner.MainBranchPreparationDefinitions",
+    "MixedLoewner.MainBranchDefinitions",
+    "Mathlib.Algebra.BigOperators.Finprod"
+  ],
+  "MixedLoewner.AnalyticBranchSupport": [
+    "MixedLoewner.BranchCountDefinitions",
+    "MixedLoewner.AnalyticBranchDefinitions",
+    "MixedLoewner.ProjectiveTangentBound",
+    "MixedLoewner.ProjectiveCountShift",
+    "MixedLoewner.EffectiveDegree"
+  ],
+  "MixedLoewner.AnalyticDisk": [
+    "MixedLoewner.AnalyticAnnulus"
+  ],
+  "MixedLoewner.AnalyticFactorSplit": [
+    "MixedLoewner.NewtonBranch",
+    "Mathlib.RingTheory.Polynomial.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension"
+  ],
+  "MixedLoewner.AnalyticFiniteReduction": [
+    "MixedLoewner.CartesianPowerCone",
+    "MixedLoewner.GermPreparation",
+    "MixedLoewner.PowerSectors",
+    "MixedLoewner.FiniteDetermination"
+  ],
+  "MixedLoewner.AnalyticHigherExit": [
+    "MixedLoewner.ExcessSectorObstruction",
+    "MixedLoewner.TerminalWaveHigherExit"
+  ],
+  "MixedLoewner.AnalyticOrderTwo": [
+    "MixedLoewner.TerminalWaveOrderTwo",
+    "MixedLoewner.TangentSectorRecovery",
+    "MixedLoewner.GlobalTangentRecovery"
+  ],
+  "MixedLoewner.AnalyticOutputOrder": [
+    "MixedLoewner.LowDegree",
+    "MixedLoewner.OuterTaylor",
+    "MixedLoewner.AngularTaylorInner",
+    "MixedLoewner.ChartAssembly"
+  ],
+  "MixedLoewner.AnalyticPacketIdentity": [
+    "MixedLoewner.AngularContours",
+    "MixedLoewner.AnalyticAnnulus"
+  ],
+  "MixedLoewner.AnalyticParityShift": [
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.AnalyticSimpleRootPersistence": [
+    "MixedLoewner.NewtonBranch",
+    "MixedLoewner.WeightedRolleGluing"
+  ],
+  "MixedLoewner.AnalyticTraceExistence": [
+    "MixedLoewner.AnalyticTraceSeries"
+  ],
+  "MixedLoewner.AnalyticTraceSeries": [
+    "MixedLoewner.TraceConvergence",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+    "Mathlib.Analysis.Analytic.OfScalars",
+    "Mathlib.Analysis.Normed.Ring.InfiniteSum"
+  ],
+  "MixedLoewner.AnalyticTraceUniqueness": [
+    "MixedLoewner.AnalyticTraceExistence",
+    "Mathlib.Analysis.Analytic.Uniqueness"
+  ],
+  "MixedLoewner.AnalyticZeroFactor": [
+    "MixedLoewner.DiskRouche",
+    "Mathlib.Analysis.Analytic.Order"
+  ],
+  "MixedLoewner.AngularAllComparisons": [
+    "MixedLoewner.AngularZeroComparisons"
+  ],
+  "MixedLoewner.AngularAnnulus": [
+    "MixedLoewner.AngularTaylorInner",
+    "MixedLoewner.AngularIndexInterval"
+  ],
+  "MixedLoewner.AngularBottom": [
+    "MixedLoewner.AngularSites"
+  ],
+  "MixedLoewner.AngularChainEvaluation": [
+    "MixedLoewner.AngularPositiveChain"
+  ],
+  "MixedLoewner.AngularChainWinding": [
+    "MixedLoewner.AngularComparison",
+    "MixedLoewner.AngularBottom"
+  ],
+  "MixedLoewner.AngularChartIdentity": [
+    "MixedLoewner.AngularMonomialChart"
+  ],
+  "MixedLoewner.AngularChebyshevTransfer": [
+    "MixedLoewner.AngularSlopeMultiplicity",
+    "MixedLoewner.PolynomialMultiplicityRolle"
+  ],
+  "MixedLoewner.AngularComparison": [
+    "MixedLoewner.UpperWindingTerms",
+    "MixedLoewner.AngularSites"
+  ],
+  "MixedLoewner.AngularContours": [
+    "MixedLoewner.AngularExtension"
+  ],
+  "MixedLoewner.AngularCrossings": [
+    "MixedLoewner.Analytic"
+  ],
+  "MixedLoewner.AngularDivision": [
+    "MixedLoewner.AngularRowChange",
+    "MixedLoewner.AngularRemainder",
+    "MixedLoewner.AngularPivot"
+  ],
+  "MixedLoewner.AngularExtension": [
+    "MixedLoewner.AngularLocalization",
+    "Mathlib.Analysis.Complex.LocallyUniformLimit"
+  ],
+  "MixedLoewner.AngularGauge": [
+    "MixedLoewner.MainPolynomialDefinitions",
+    "MixedLoewner.SlopeSymbolGeometry",
+    "MixedLoewner.LeadingTerm"
+  ],
+  "MixedLoewner.AngularGlobalChain": [
+    "MixedLoewner.AngularChainEvaluation"
+  ],
+  "MixedLoewner.AngularGlobalFunctions": [
+    "MixedLoewner.AngularGlobalChain"
+  ],
+  "MixedLoewner.AngularHankel": [
+    "MixedLoewner.CharacteristicSymbol",
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.Data.Real.StarOrdered",
+    "Mathlib.Algebra.Polynomial.ofFn",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas"
+  ],
+  "MixedLoewner.AngularIndexInterval": [
+    "MixedLoewner.AnalyticOutputOrder"
+  ],
+  "MixedLoewner.AngularInputMultiplicity": [
+    "MixedLoewner.HomogeneousAngularChain",
+    "MixedLoewner.PhysicalPeriodicProfiles",
+    "MixedLoewner.AngularWindingTerms"
+  ],
+  "MixedLoewner.AngularJetChange": [
+    "MixedLoewner.AngularChainEvaluation",
+    "MixedLoewner.AngularGauge"
+  ],
+  "MixedLoewner.AngularLocalization": [
+    "MixedLoewner.PacketCount"
+  ],
+  "MixedLoewner.AngularMinorGauge": [
+    "MixedLoewner.AngularJetChange"
+  ],
+  "MixedLoewner.AngularMonicPair": [
+    "MixedLoewner.AngularRowChange"
+  ],
+  "MixedLoewner.AngularMonomialChart": [
+    "MixedLoewner.UpperAngularCoordinate",
+    "MixedLoewner.SemidiskCrossings"
+  ],
+  "MixedLoewner.AngularPackets": [
+    "MixedLoewner.AngularAnnulus"
+  ],
+  "MixedLoewner.AngularPhaseShift": [
+    "MixedLoewner.PeriodPairGerms",
+    "Mathlib.Topology.Piecewise"
+  ],
+  "MixedLoewner.AngularPivot": [
+    "MixedLoewner.AngularSubresultantBase",
+    "Mathlib.GroupTheory.Perm.Fin",
+    "Mathlib.Data.Matrix.ColumnRowPartitioned"
+  ],
+  "MixedLoewner.AngularPolynomialFamily": [
+    "MixedLoewner.HomogeneousCoordinates",
+    "Mathlib.Analysis.Complex.Polynomial.Basic"
+  ],
+  "MixedLoewner.AngularPolynomialKernel": [
+    "MixedLoewner.SlopeTerminalKernel",
+    "MixedLoewner.AngularInputMultiplicity"
+  ],
+  "MixedLoewner.AngularPositiveChain": [
+    "MixedLoewner.AngularDivision"
+  ],
+  "MixedLoewner.AngularPrincipalParallel": [
+    "MixedLoewner.PhysicalRegularWinding",
+    "MixedLoewner.AngularPhaseShift"
+  ],
+  "MixedLoewner.AngularRecenter": [
+    "MixedLoewner.MovingCenterTrace",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Calculus.Deriv.Prod"
+  ],
+  "MixedLoewner.AngularRemainder": [
+    "MixedLoewner.AngularSubresultantBase"
+  ],
+  "MixedLoewner.AngularRolle": [
+    "MixedLoewner.AngularCrossings",
+    "Mathlib.Analysis.Calculus.LocalExtr.Rolle",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+    "Mathlib.Data.Finset.Sort"
+  ],
+  "MixedLoewner.AngularRotation": [
+    "MixedLoewner.AngularGauge",
+    "MixedLoewner.PhysicalSlopeRows",
+    "MixedLoewner.HomogeneousCoordinates"
+  ],
+  "MixedLoewner.AngularRowChange": [
+    "MixedLoewner.AngularSubresultantBase"
+  ],
+  "MixedLoewner.AngularRowTests": [
+    "MixedLoewner.AngularChainEvaluation",
+    "MixedLoewner.SlopeOperatorMinors"
+  ],
+  "MixedLoewner.AngularScaledMinors": [
+    "MixedLoewner.TaylorToeplitz",
+    "MixedLoewner.ReverseSign"
+  ],
+  "MixedLoewner.AngularSites": [
+    "MixedLoewner.AngularChainEvaluation",
+    "MixedLoewner.AngularWindingTerms",
+    "MixedLoewner.SlopeOperatorMinors"
+  ],
+  "MixedLoewner.AngularSlopeMultiplicity": [
+    "MixedLoewner.AngularInputMultiplicity",
+    "MixedLoewner.AngularSites",
+    "MixedLoewner.ChebyshevJetSpace"
+  ],
+  "MixedLoewner.AngularSubresultantBase": [
+    "MixedLoewner.AngularScaledMinors"
+  ],
+  "MixedLoewner.AngularTaylorInner": [
+    "MixedLoewner.AngularPolynomialFamily"
+  ],
+  "MixedLoewner.AngularTerminalKernel": [
+    "MixedLoewner.AngularPolynomialKernel"
+  ],
+  "MixedLoewner.AngularTestInput": [
+    "MixedLoewner.PolarRows",
+    "MixedLoewner.PolarFieldAction",
+    "MixedLoewner.AngularMinorGauge",
+    "MixedLoewner.HomogeneousAngularAction"
+  ],
+  "MixedLoewner.AngularWindingTerms": [
+    "MixedLoewner.BoundaryJetFormula"
+  ],
+  "MixedLoewner.AngularZeroComparisons": [
+    "MixedLoewner.RealBoundaryWinding",
+    "MixedLoewner.AngularBottom"
+  ],
+  "MixedLoewner.AntipodalAngularPhase": [
+    "MixedLoewner.SlopeChart",
+    "MixedLoewner.AngularLocalization"
+  ],
+  "MixedLoewner.AntipodalOutputContact": [
+    "MixedLoewner.OutputTangentMultiplicity",
+    "MixedLoewner.ProjectiveTangentBound"
+  ],
+  "MixedLoewner.ArcCharges": [
+    "MixedLoewner.RealMassParity",
+    "MixedLoewner.SpatialZeroExit"
+  ],
+  "MixedLoewner.Assembly": [
+    "MixedLoewner.Ray",
+    "MixedLoewner.Index"
+  ],
+  "MixedLoewner.AutomaticRankModes": [
+    "MixedLoewner.MeasuredPhysicalMode",
+    "MixedLoewner.RankFace"
+  ],
+  "MixedLoewner.AxisAttachment": [
+    "MixedLoewner.MainBranchPreparationDefinitions",
+    "MixedLoewner.SheetWindows",
+    "MixedLoewner.SpatialZeroExit",
+    "MixedLoewner.TotalRayCharge"
+  ],
+  "MixedLoewner.AxisScaling": [
+    "MixedLoewner.PeriodicScaling",
+    "MixedLoewner.PeriodPairGerms",
+    "MixedLoewner.RealBoundaryWinding"
+  ],
+  "MixedLoewner.BalancedModeChart": [
+    "MixedLoewner.RankModeChart",
+    "MixedLoewner.KernelFitChart"
+  ],
+  "MixedLoewner.BelowDomain": [
+    "MixedLoewner.CompanionReadings"
+  ],
+  "MixedLoewner.BoundaryArgument": [
+    "MixedLoewner.PhysicalCrossings"
+  ],
+  "MixedLoewner.BoundaryAssembly": [
+    "MixedLoewner.Assembly",
+    "MixedLoewner.HomogeneousBoundary",
+    "Mathlib.Data.Nat.Factorial.Basic",
+    "Mathlib.Data.Fintype.Basic"
+  ],
+  "MixedLoewner.BoundaryCrossingFormula": [
+    "MixedLoewner.BoundaryArgument",
+    "MixedLoewner.StraightRayIdentity"
+  ],
+  "MixedLoewner.BoundaryJetFormula": [
+    "MixedLoewner.BoundaryLeadingSigns"
+  ],
+  "MixedLoewner.BoundaryLeadingSigns": [
+    "MixedLoewner.BoundaryCrossingFormula",
+    "MixedLoewner.HomogeneousBoundary"
+  ],
+  "MixedLoewner.BoundedTangentTransfer": [
+    "MixedLoewner.AnalyticHigherExit",
+    "MixedLoewner.OneOrderFractionalGrowth"
+  ],
+  "MixedLoewner.BranchCountDefinitions": [
+    "MixedLoewner.AxisAttachment",
+    "MixedLoewner.PreparedTangentShear",
+    "MixedLoewner.CharacteristicSectorTransfer",
+    "MixedLoewner.HomogeneousAngularAction"
+  ],
+  "MixedLoewner.BranchCountSum": [
+    "MixedLoewner.SheetDepth",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "MixedLoewner.BranchNumberParity": [
+    "MixedLoewner.BranchNumberUniqueness",
+    "MixedLoewner.RealMassParity",
+    "MixedLoewner.AntipodalOutputContact"
+  ],
+  "MixedLoewner.BranchNumberUniqueness": [
+    "MixedLoewner.AnalyticBranchSupport",
+    "MixedLoewner.RayBranchUniqueness",
+    "MixedLoewner.ActualRayBranches"
+  ],
+  "MixedLoewner.CarryProfile": [
+    "MixedLoewner.RealGermFace"
+  ],
+  "MixedLoewner.CartesianExtension": [
+    "MixedLoewner.TaylorPolynomial",
+    "Mathlib.Analysis.Analytic.ChangeOrigin",
+    "Mathlib.Analysis.NormedSpace.OperatorNorm.Prod"
+  ],
+  "MixedLoewner.CartesianPowerCone": [
+    "MixedLoewner.SheetPowerLower"
+  ],
+  "MixedLoewner.CharacteristicGeometry": [
+    "MixedLoewner.Interpolation",
+    "MixedLoewner.Analytic",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv"
+  ],
+  "MixedLoewner.CharacteristicOperator": [
+    "MixedLoewner.SymbolEvaluation",
+    "MixedLoewner.NormalizedMixedOperator",
+    "MixedLoewner.HolomorphicIndex",
+    "MixedLoewner.HarmonicGerm"
+  ],
+  "MixedLoewner.CharacteristicSectorTransfer": [
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.CrossingNormalization",
+    "MixedLoewner.AngularRotation",
+    "MixedLoewner.CharacteristicOperator",
+    "MixedLoewner.TotalRayCharge"
+  ],
+  "MixedLoewner.CharacteristicSymbol": [
+    "MixedLoewner.CharacteristicGeometry"
+  ],
+  "MixedLoewner.CharacteristicWaves": [
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.CharacteristicSymbol",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic"
+  ],
+  "MixedLoewner.ChartAssembly": [
+    "MixedLoewner.SignedInduction",
+    "MixedLoewner.BoundaryAssembly",
+    "MixedLoewner.GermReduction",
+    "MixedLoewner.LocalIndex"
+  ],
+  "MixedLoewner.ChartDivision": [
+    "Mathlib.Analysis.Analytic.ChangeOrigin",
+    "Mathlib.Analysis.Analytic.Constructions",
+    "Mathlib.Analysis.Analytic.Order",
+    "Mathlib.Analysis.NormedSpace.OperatorNorm.Prod",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.ChartM5": [
+    "MixedLoewner.PhysicalRankM5",
+    "MixedLoewner.CompanionReadings",
+    "MixedLoewner.TerminalRawFit"
+  ],
+  "MixedLoewner.ChebyshevDivision": [
+    "MixedLoewner.ChebyshevJetSpace",
+    "MixedLoewner.SimpleZeroDivision"
+  ],
+  "MixedLoewner.ChebyshevJetSpace": [
+    "MixedLoewner.WronskianGeometry"
+  ],
+  "MixedLoewner.ChebyshevKernelReduction": [
+    "MixedLoewner.ReducedAnalyticSpace",
+    "MixedLoewner.VanishingChebyshevSubspace",
+    "MixedLoewner.ProjectiveSine"
+  ],
+  "MixedLoewner.ChebyshevOperatorFunctions": [
+    "MixedLoewner.ChebyshevKernelReduction",
+    "MixedLoewner.WronskianReduction",
+    "MixedLoewner.WronskianMonodromy"
+  ],
+  "MixedLoewner.CircleExistence": [
+    "MixedLoewner.Analytic"
+  ],
+  "MixedLoewner.CircleModes": [
+    "MixedLoewner.Analytic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "MixedLoewner.CoerciveApprox": [
+    "MixedLoewner.LeadingTerm"
+  ],
+  "MixedLoewner.CompanionReadings": [
+    "MixedLoewner.TerminalRank"
+  ],
+  "MixedLoewner.CompanionSum": [
+    "MixedLoewner.WaveGerms"
+  ],
+  "MixedLoewner.ContinueProfile": [
+    "MixedLoewner.ChartDivision",
+    "Mathlib.Analysis.Analytic.Polynomial",
+    "Mathlib.Analysis.Analytic.Uniqueness"
+  ],
+  "MixedLoewner.ContourMoments": [
+    "MixedLoewner.AnalyticDisk",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Calculus.LogDeriv",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic"
+  ],
+  "MixedLoewner.ContourParameter": [
+    "MixedLoewner.ContourMoments",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral"
+  ],
+  "MixedLoewner.ContourPreparation": [
+    "MixedLoewner.ContourParameter",
+    "Mathlib.Analysis.Calculus.Deriv.Prod",
+    "MixedLoewner.NewtonReconstruction"
+  ],
+  "MixedLoewner.CrossingHomotopy": [
+    "MixedLoewner.CrossingPartition",
+    "MixedLoewner.SemidiskWinding"
+  ],
+  "MixedLoewner.CrossingNormalization": [
+    "MixedLoewner.StraightRayIdentity"
+  ],
+  "MixedLoewner.CrossingPartition": [
+    "MixedLoewner.SignedCrossings",
+    "Mathlib.Data.Finset.Max"
+  ],
+  "MixedLoewner.CutoffM5": [
+    "MixedLoewner.MeasuredPhysicalMode"
+  ],
+  "MixedLoewner.CutoffOrder": [
+    "MixedLoewner.RankCutoff"
+  ],
+  "MixedLoewner.CutoffReadingDomain": [
+    "MixedLoewner.TerminalCutoffWitness",
+    "MixedLoewner.TerminalWaveDrift",
+    "MixedLoewner.RamifiedF1Cap"
+  ],
+  "MixedLoewner.CyclicRolle": [
+    "Mathlib.Analysis.Calculus.LocalExtr.Rolle",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Data.Finset.Sort"
+  ],
+  "MixedLoewner.DefectiveFace": [
+    "MixedLoewner.DeficiencyLedger"
+  ],
+  "MixedLoewner.DefectiveSector": [
+    "MixedLoewner.DefectiveFace"
+  ],
+  "MixedLoewner.DeficiencyLedger": [
+    "MixedLoewner.PairDeficiency"
+  ],
+  "MixedLoewner.DescendantComparison": [
+    "MixedLoewner.FittedComparison"
+  ],
+  "MixedLoewner.DescendantRaw": [
+    "MixedLoewner.ChartM5",
+    "MixedLoewner.CompanionSum",
+    "MixedLoewner.AdmissibleInputRows"
+  ],
+  "MixedLoewner.DiskRouche": [
+    "MixedLoewner.LaurentWinding"
+  ],
+  "MixedLoewner.DisplacedWinding": [
+    "MixedLoewner.BoundaryCrossingFormula"
+  ],
+  "MixedLoewner.Drift": [
+    "Std"
+  ],
+  "MixedLoewner.EffectiveAngleTrace": [
+    "MixedLoewner.EffectiveAngularWinding",
+    "MixedLoewner.PhysicalRegularWinding"
+  ],
+  "MixedLoewner.EffectiveAngularWinding": [
+    "MixedLoewner.UpperAngularCoordinate",
+    "MixedLoewner.EffectiveDegree",
+    "MixedLoewner.PeriodPairGerms"
+  ],
+  "MixedLoewner.EffectiveDegree": [
+    "MixedLoewner.MainDefinitions",
+    "MixedLoewner.MixedJets",
+    "MixedLoewner.OrderBounds",
+    "MixedLoewner.LocalIndex"
+  ],
+  "MixedLoewner.EffectiveDegreeUniqueness": [
+    "MixedLoewner.EffectiveDegree",
+    "MixedLoewner.MainPolynomialDefinitions",
+    "Mathlib.Analysis.Analytic.Uniqueness"
+  ],
+  "MixedLoewner.EffectiveInputUniqueness": [
+    "MixedLoewner.AnalyticBranchDefinitions",
+    "MixedLoewner.EffectiveDegreeUniqueness",
+    "MixedLoewner.AdmissibleInputRows"
+  ],
+  "MixedLoewner.EffectiveMultiplicityBound": [
+    "MixedLoewner.EffectiveAngleTrace",
+    "MixedLoewner.SingularPhysicalWinding",
+    "MixedLoewner.AngularInputMultiplicity",
+    "MixedLoewner.IntrinsicMixedBound"
+  ],
+  "MixedLoewner.EffectiveTerminalWinding": [
+    "MixedLoewner.SingularQuotientWinding",
+    "MixedLoewner.TerminalAngularOrder",
+    "MixedLoewner.AllDegreeHomogeneousTransfer"
+  ],
+  "MixedLoewner.EqualFactors": [
+    "MixedLoewner.PositivePowers",
+    "MixedLoewner.LocalIndex",
+    "MixedLoewner.HarmonicGerm",
+    "MixedLoewner.Homotopy"
+  ],
+  "MixedLoewner.EvenRootSign": [
+    "MixedLoewner.FaceUnitTransport"
+  ],
+  "MixedLoewner.EventualRay": [
+    "MixedLoewner.PhysicalSheetCharges"
+  ],
+  "MixedLoewner.ExceptionalGeometry": [
+    "MixedLoewner.AngularIndexInterval",
+    "MixedLoewner.OrderBounds"
+  ],
+  "MixedLoewner.ExcessSectorObstruction": [
+    "MixedLoewner.AnalyticOrderTwo",
+    "MixedLoewner.HigherJetProjectiveBound"
+  ],
+  "MixedLoewner.FaceUnitTransport": [
+    "MixedLoewner.RealMassParity"
+  ],
+  "MixedLoewner.FineRankWeight": [
+    "MixedLoewner.CutoffM5",
+    "MixedLoewner.BelowDomain"
+  ],
+  "MixedLoewner.FiniteContacts": [
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Nat.Find"
+  ],
+  "MixedLoewner.FiniteDetermination": [
+    "MixedLoewner.MixedJets",
+    "MixedLoewner.TaylorPolynomial",
+    "MixedLoewner.PowerSeriesJet",
+    "MixedLoewner.CoerciveApprox"
+  ],
+  "MixedLoewner.FinitePeriodRotation": [
+    "MixedLoewner.CyclicRolle",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.FinitePuiseux": [
+    "MixedLoewner.ProjectivePreparation"
+  ],
+  "MixedLoewner.FiniteZeroNeighborhoods": [
+    "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.FirstComparison": [
+    "Std"
+  ],
+  "MixedLoewner.FirstShear": [
+    "MixedLoewner.Shear",
+    "Mathlib.Analysis.Calculus.Deriv.Prod"
+  ],
+  "MixedLoewner.FirstWeightComparison": [
+    "MixedLoewner.MeasuredSplit",
+    "MixedLoewner.SpatialPrimitive",
+    "MixedLoewner.GlobalRawShear"
+  ],
+  "MixedLoewner.FittedComparison": [
+    "MixedLoewner.KernelAtNewCenter"
+  ],
+  "MixedLoewner.GeneralBranchEndpoint": [
+    "MixedLoewner.PhysicalPrimitiveReduction",
+    "MixedLoewner.SingleFactorSector"
+  ],
+  "MixedLoewner.GeometricRay": [
+    "MixedLoewner.MainBranchPreparationDefinitions",
+    "MixedLoewner.JointSheetFaces"
+  ],
+  "MixedLoewner.GermPreparation": [
+    "MixedLoewner.ContourPreparation",
+    "Mathlib.Analysis.Complex.AbsMax"
+  ],
+  "MixedLoewner.GermProjectedCharts": [
+    "MixedLoewner.MainSheetDefinitions",
+    "MixedLoewner.RamifiedGermUnit",
+    "MixedLoewner.RamifiedPreparedChart"
+  ],
+  "MixedLoewner.GermReduction": [
+    "MixedLoewner.Analytic",
+    "MixedLoewner.Assembly"
+  ],
+  "MixedLoewner.GlobalPolarChain": [
+    "MixedLoewner.AngularTestInput"
+  ],
+  "MixedLoewner.GlobalRawShear": [
+    "MixedLoewner.RawShear",
+    "MixedLoewner.ContinueProfile",
+    "Mathlib.Analysis.Calculus.MeanValue"
+  ],
+  "MixedLoewner.GlobalTangentRecovery": [
+    "MixedLoewner.StableRayMass",
+    "MixedLoewner.AnalyticFiniteReduction",
+    "MixedLoewner.Normalization",
+    "MixedLoewner.SingleFactorIndex",
+    "MixedLoewner.AdmissibleInputRows"
+  ],
+  "MixedLoewner.GradientArcSign": [
+    "MixedLoewner.AngularBottom"
+  ],
+  "MixedLoewner.GradientBranchPreparation": [
+    "MixedLoewner.ChartDivision",
+    "MixedLoewner.GermPreparation"
+  ],
+  "MixedLoewner.GradientCircle": [
+    "MixedLoewner.GradientFrame",
+    "MixedLoewner.AnalyticFiniteReduction"
+  ],
+  "MixedLoewner.GradientCircular": [
+    "MixedLoewner.GradientArcSign"
+  ],
+  "MixedLoewner.GradientFrame": [
+    "MixedLoewner.AngularSites",
+    "MixedLoewner.HarmonicGermIndex"
+  ],
+  "MixedLoewner.GradientPolynomial": [
+    "MixedLoewner.GradientSheets",
+    "MixedLoewner.Perturbation"
+  ],
+  "MixedLoewner.GradientPolynomialSign": [
+    "MixedLoewner.GradientPolynomial",
+    "MixedLoewner.GradientCircular"
+  ],
+  "MixedLoewner.GradientSheets": [
+    "MixedLoewner.GradientArcSign",
+    "MixedLoewner.FinitePuiseux"
+  ],
+  "MixedLoewner.GradientTransfer": [
+    "MixedLoewner.GradientCircle"
+  ],
+  "MixedLoewner.HalfPlaneIntegral": [
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+  ],
+  "MixedLoewner.Harmonic": [
+    "MixedLoewner.Analytic",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.FDeriv.RestrictScalars",
+    "Mathlib.Tactic.Ring"
+  ],
+  "MixedLoewner.HarmonicGerm": [
+    "MixedLoewner.Harmonic",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic"
+  ],
+  "MixedLoewner.HarmonicGermIndex": [
+    "MixedLoewner.HarmonicGerm",
+    "MixedLoewner.HarmonicIndex",
+    "MixedLoewner.HolomorphicIndex"
+  ],
+  "MixedLoewner.HarmonicIndex": [
+    "MixedLoewner.Harmonic",
+    "MixedLoewner.CircleModes"
+  ],
+  "MixedLoewner.HighMultiplicityLocalCount": [
+    "MixedLoewner.HighMultiplicityPerturbation",
+    "MixedLoewner.PolynomialWeightedModel",
+    "MixedLoewner.ScaledPolynomialRootCount"
+  ],
+  "MixedLoewner.HighMultiplicityLocalPatch": [
+    "MixedLoewner.HighMultiplicityLocalCount",
+    "MixedLoewner.LocalRolleCutoff",
+    "MixedLoewner.EffectiveMultiplicityBound"
+  ],
+  "MixedLoewner.HighMultiplicityPerturbation": [
+    "MixedLoewner.ReciprocalDifferentialChart",
+    "MixedLoewner.KernelJetPerturbation"
+  ],
+  "MixedLoewner.HighTangentProjection": [
+    "MixedLoewner.HighTangentSector"
+  ],
+  "MixedLoewner.HighTangentSector": [
+    "MixedLoewner.CharacteristicSectorTransfer",
+    "MixedLoewner.OutputTangentMultiplicity"
+  ],
+  "MixedLoewner.HigherJetProjectiveBound": [
+    "MixedLoewner.NewtonEdgeTaylor",
+    "MixedLoewner.AntipodalAngularPhase",
+    "MixedLoewner.AntipodalOutputContact",
+    "MixedLoewner.GlobalTangentRecovery"
+  ],
+  "MixedLoewner.HigherJetTangentRecovery": [
+    "MixedLoewner.TransverseNextJet"
+  ],
+  "MixedLoewner.HolomorphicIndex": [
+    "MixedLoewner.Perturbation",
+    "MixedLoewner.CircleModes",
+    "Mathlib.Analysis.Analytic.Order"
+  ],
+  "MixedLoewner.HomogeneousAngularAction": [
+    "MixedLoewner.MainPolynomialDefinitions",
+    "MixedLoewner.AngularRotation",
+    "MixedLoewner.TaylorPolynomial"
+  ],
+  "MixedLoewner.HomogeneousAngularChain": [
+    "MixedLoewner.HomogeneousAngularAction",
+    "MixedLoewner.AngularGlobalFunctions"
+  ],
+  "MixedLoewner.HomogeneousBoundary": [
+    "MixedLoewner.Index",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "MixedLoewner.HomogeneousCoordinates": [
+    "Mathlib.Algebra.Polynomial.BigOperators",
+    "Mathlib.Algebra.Polynomial.Eval.Defs",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Analytic.Basic",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.HomogeneousFactorization": [
+    "MixedLoewner.RegularLeading",
+    "MixedLoewner.HomogeneousCoordinates",
+    "Mathlib.Analysis.Complex.Polynomial.Basic"
+  ],
+  "MixedLoewner.HomogeneousKernelDimension": [
+    "MixedLoewner.TerminalKernelJets",
+    "Mathlib.RingTheory.Polynomial.Basic",
+    "Mathlib.Data.Complex.FiniteDimensional"
+  ],
+  "MixedLoewner.Homotopy": [
+    "MixedLoewner.Perturbation"
+  ],
+  "MixedLoewner.Index": [
+    "Std"
+  ],
+  "MixedLoewner.IndexedPolynomialDrift": [
+    "MixedLoewner.PolynomialExterior",
+    "MixedLoewner.ManuscriptPolynomialSites",
+    "MixedLoewner.SignedInduction"
+  ],
+  "MixedLoewner.InitialTaylorFace": [
+    "MixedLoewner.AxisAttachment",
+    "MixedLoewner.HomogeneousAngularAction"
+  ],
+  "MixedLoewner.InputModeChart": [
+    "MixedLoewner.PhysicalModeMonomial"
+  ],
+  "MixedLoewner.InputResponse": [
+    "MixedLoewner.MeasuredPhysicalMode",
+    "MixedLoewner.InputModeChart"
+  ],
+  "MixedLoewner.Interpolation": [
+    "Mathlib.LinearAlgebra.Lagrange",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "MixedLoewner.IntrinsicMixedBound": [
+    "MixedLoewner.PacketConservation",
+    "MixedLoewner.ExceptionalGeometry"
+  ],
+  "MixedLoewner.IntrinsicSheetOrder": [
+    "MixedLoewner.IntrinsicSheetOrderCore",
+    "MixedLoewner.ShearRamification"
+  ],
+  "MixedLoewner.IntrinsicSheetOrderCore": [
+    "MixedLoewner.ArcCharges",
+    "Mathlib.Analysis.Calculus.Deriv.Slope",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv"
+  ],
+  "MixedLoewner.JointSheetFaces": [
+    "MixedLoewner.CarryProfile",
+    "MixedLoewner.SheetPartition"
+  ],
+  "MixedLoewner.KernelAtNewCenter": [
+    "MixedLoewner.TraceSuperposition",
+    "MixedLoewner.WaveChart"
+  ],
+  "MixedLoewner.KernelComplexMoments": [
+    "MixedLoewner.KernelMomentTransform"
+  ],
+  "MixedLoewner.KernelFitChart": [
+    "MixedLoewner.RawShear",
+    "MixedLoewner.KernelAtNewCenter"
+  ],
+  "MixedLoewner.KernelFixedSign": [
+    "MixedLoewner.KernelSignChanges",
+    "MixedLoewner.EvenRootSign",
+    "MixedLoewner.RealMassParity"
+  ],
+  "MixedLoewner.KernelJetPerturbation": [
+    "MixedLoewner.TerminalKernelJets",
+    "MixedLoewner.RankModeChart",
+    "MixedLoewner.RamifiedF1Cap"
+  ],
+  "MixedLoewner.KernelMomentPairing": [
+    "MixedLoewner.KernelMomentTransform"
+  ],
+  "MixedLoewner.KernelMomentTransform": [
+    "Mathlib.Analysis.Polynomial.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.KernelOperatorAction": [
+    "MixedLoewner.KernelComplexMoments",
+    "MixedLoewner.SlopeOperator"
+  ],
+  "MixedLoewner.KernelOrderExclusion": [
+    "MixedLoewner.KernelFixedSign",
+    "MixedLoewner.KernelMomentPairing"
+  ],
+  "MixedLoewner.KernelRationalIntegrals": [
+    "MixedLoewner.KernelMomentTransform",
+    "MixedLoewner.HalfPlaneIntegral",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+  ],
+  "MixedLoewner.KernelSchoenbergInduction": [
+    "MixedLoewner.KernelOrderExclusion",
+    "MixedLoewner.PolarMultiplicity",
+    "MixedLoewner.PolarRolleEndpoint"
+  ],
+  "MixedLoewner.KernelSignChanges": [
+    "MixedLoewner.KernelMomentTransform"
+  ],
+  "MixedLoewner.KernelStableRepresentation": [
+    "MixedLoewner.KernelOperatorAction",
+    "MixedLoewner.KernelRationalIntegrals",
+    "MixedLoewner.KernelTransformLinearity",
+    "MixedLoewner.SlopeSymbolGeometry",
+    "MixedLoewner.PhysicalSlopeRows"
+  ],
+  "MixedLoewner.KernelTransformLinearity": [
+    "MixedLoewner.KernelMomentTransform"
+  ],
+  "MixedLoewner.LaurentWinding": [
+    "MixedLoewner.HomogeneousFactorization",
+    "MixedLoewner.HolomorphicIndex",
+    "MixedLoewner.CircleExistence"
+  ],
+  "MixedLoewner.LeadingTerm": [
+    "MixedLoewner.CircleModes",
+    "MixedLoewner.Perturbation",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic"
+  ],
+  "MixedLoewner.LocalIndex": [
+    "MixedLoewner.CircleExistence",
+    "MixedLoewner.LeadingTerm"
+  ],
+  "MixedLoewner.LocalRolleCutoff": [
+    "MixedLoewner.WeightedRolleFamilies",
+    "MixedLoewner.WeightedRolleGlobalGluing"
+  ],
+  "MixedLoewner.LocalRollePatchTranslation": [
+    "MixedLoewner.WeightedRolleGlobalGluing",
+    "MixedLoewner.RowTranslation"
+  ],
+  "MixedLoewner.LowDegree": [
+    "MixedLoewner.AngularPolynomialFamily",
+    "MixedLoewner.LaurentWinding",
+    "MixedLoewner.LocalIndex"
+  ],
+  "MixedLoewner.LowDegreeHomogeneousEstimate": [
+    "MixedLoewner.PeriodicZeroCreditTransfer",
+    "MixedLoewner.TerminalMonodromy"
+  ],
+  "MixedLoewner.LowDegreePeriodicProfiles": [
+    "MixedLoewner.TerminalQuotientChain",
+    "MixedLoewner.PhysicalPeriodicProfiles"
+  ],
+  "MixedLoewner.LowDegreeRootFreeAssembly": [
+    "MixedLoewner.LowDegreeHomogeneousEstimate",
+    "MixedLoewner.TerminalKernelBasis",
+    "MixedLoewner.TerminalKernelChebyshev",
+    "MixedLoewner.ScalarMonodromy"
+  ],
+  "MixedLoewner.LowMultiplicityInput": [
+    "MixedLoewner.LowMultiplicityPerturbation",
+    "MixedLoewner.ScaledRolleRootCount",
+    "MixedLoewner.SimpleRealPolynomialProfile"
+  ],
+  "MixedLoewner.LowMultiplicityLocalPatch": [
+    "MixedLoewner.LowMultiplicityReplacement",
+    "MixedLoewner.LocalRolleCutoff"
+  ],
+  "MixedLoewner.LowMultiplicityOutput": [
+    "MixedLoewner.KernelJetPerturbation",
+    "MixedLoewner.AnalyticParityShift"
+  ],
+  "MixedLoewner.LowMultiplicityPerturbation": [
+    "MixedLoewner.KernelJetPerturbation"
+  ],
+  "MixedLoewner.LowMultiplicityReplacement": [
+    "MixedLoewner.LowMultiplicityInput",
+    "MixedLoewner.LowMultiplicityOutput"
+  ],
+  "MixedLoewner.LowRankAbsorption": [
+    "MixedLoewner.LowRankPairedModes",
+    "MixedLoewner.ManuscriptCutoffAbsorption"
+  ],
+  "MixedLoewner.LowRankChartM5": [
+    "MixedLoewner.LowRankPhysicalM5",
+    "MixedLoewner.CompanionReadings"
+  ],
+  "MixedLoewner.LowRankCoefficient": [
+    "MixedLoewner.LowRankPositive"
+  ],
+  "MixedLoewner.LowRankCutoff": [
+    "MixedLoewner.RankCutoff"
+  ],
+  "MixedLoewner.LowRankDriftDomain": [
+    "MixedLoewner.LowRankCoefficient",
+    "MixedLoewner.RetainedCutoffDomain"
+  ],
+  "MixedLoewner.LowRankFace": [
+    "MixedLoewner.LowRankUniqueness"
+  ],
+  "MixedLoewner.LowRankFieldFace": [
+    "MixedLoewner.LowRankFace"
+  ],
+  "MixedLoewner.LowRankFittedComparison": [
+    "MixedLoewner.LowRankModes",
+    "MixedLoewner.LowRankPositive",
+    "MixedLoewner.CutoffM5"
+  ],
+  "MixedLoewner.LowRankModes": [
+    "MixedLoewner.LowRankCutoff",
+    "MixedLoewner.MeasuredPhysicalMode"
+  ],
+  "MixedLoewner.LowRankMovingPolynomial": [
+    "MixedLoewner.LowRankCoefficient",
+    "MixedLoewner.MovingCutoffPolynomial"
+  ],
+  "MixedLoewner.LowRankPairedModes": [
+    "MixedLoewner.LowRankPhysicalM5",
+    "MixedLoewner.ManuscriptCutoffModes"
+  ],
+  "MixedLoewner.LowRankPhysicalM5": [
+    "MixedLoewner.LowRankFittedComparison",
+    "MixedLoewner.LowRankRestriction",
+    "MixedLoewner.LowRankSpectrum"
+  ],
+  "MixedLoewner.LowRankPositive": [
+    "MixedLoewner.RecenteredResponse"
+  ],
+  "MixedLoewner.LowRankProperSplit": [
+    "MixedLoewner.MeasuredPrimitiveSteps",
+    "MixedLoewner.LowRankMovingPolynomial"
+  ],
+  "MixedLoewner.LowRankRawCutoff": [
+    "MixedLoewner.LowRankTerminalCompanion",
+    "MixedLoewner.RetainedCutoffWitness"
+  ],
+  "MixedLoewner.LowRankRestriction": [
+    "MixedLoewner.KernelAtNewCenter",
+    "MixedLoewner.DescendantRaw",
+    "MixedLoewner.PhysicalModeMonomial"
+  ],
+  "MixedLoewner.LowRankSpectrum": [
+    "MixedLoewner.LowRankModes",
+    "MixedLoewner.RankSpectrum"
+  ],
+  "MixedLoewner.LowRankTerminalCompanion": [
+    "MixedLoewner.LowRankChartM5",
+    "MixedLoewner.LowRankCoefficient",
+    "MixedLoewner.LowRankFieldFace",
+    "MixedLoewner.ResidualTransport",
+    "MixedLoewner.RetainedResidualPhysical"
+  ],
+  "MixedLoewner.LowRankUniqueness": [
+    "MixedLoewner.LowRankSpectrum"
+  ],
+  "MixedLoewner.MainBranchDefinitions": [
+    "MixedLoewner.MainDefinitions",
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.MainSheetDefinitions"
+  ],
+  "MixedLoewner.MainBranchPreparationDefinitions": [
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.MainSheetDefinitions"
+  ],
+  "MixedLoewner.MainCoordinateDefinitions": [
+    "MixedLoewner.MainDefinitions"
+  ],
+  "MixedLoewner.MainDefinitions": [
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Analytic.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.CircleMap"
+  ],
+  "MixedLoewner.MainPolynomialDefinitions": [
+    "MixedLoewner.MainCoordinateDefinitions",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Calculus.ContDiff.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.CircleMap"
+  ],
+  "MixedLoewner.MainPrerequisites": [
+    "MixedLoewner.MainDefinitions",
+    "MixedLoewner.MainBranchDefinitions"
+  ],
+  "MixedLoewner.MainSheetDefinitions": [
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Analytic.Constructions"
+  ],
+  "MixedLoewner.MainStatements": [
+    "MixedLoewner.MainPrerequisites"
+  ],
+  "MixedLoewner.ManuscriptBranchCount": [
+    "MixedLoewner.BranchCountDefinitions",
+    "MixedLoewner.BoundedTangentTransfer",
+    "MixedLoewner.TerminalWaveSparseExit"
+  ],
+  "MixedLoewner.ManuscriptConsecutiveFits": [
+    "MixedLoewner.ManuscriptCutoffModes",
+    "MixedLoewner.TerminalCutoffWitness",
+    "MixedLoewner.RankOneWaves",
+    "MixedLoewner.ManuscriptCutoffUniqueness"
+  ],
+  "MixedLoewner.ManuscriptCutoffAbsorption": [
+    "MixedLoewner.ManuscriptCutoffModes",
+    "MixedLoewner.TerminalWaveAllRanks"
+  ],
+  "MixedLoewner.ManuscriptCutoffFaces": [
+    "MixedLoewner.ManuscriptCutoffAbsorption"
+  ],
+  "MixedLoewner.ManuscriptCutoffModes": [
+    "MixedLoewner.PrimitiveAbsorption",
+    "MixedLoewner.CompanionSum",
+    "MixedLoewner.TangentSectorRecovery"
+  ],
+  "MixedLoewner.ManuscriptCutoffUniqueness": [
+    "MixedLoewner.RankUniqueness",
+    "MixedLoewner.TerminalWaveAllRanks"
+  ],
+  "MixedLoewner.ManuscriptDriftChild": [
+    "MixedLoewner.MovingCutoffPolynomial",
+    "MixedLoewner.TerminalWaveDrift",
+    "MixedLoewner.TerminalCutoffWitness",
+    "MixedLoewner.ManuscriptPolynomialSites"
+  ],
+  "MixedLoewner.ManuscriptMeasuredInduction": [
+    "MixedLoewner.TerminalWaveFirstSplit"
+  ],
+  "MixedLoewner.ManuscriptPolynomialSites": [
+    "MixedLoewner.PolynomialDrift",
+    "MixedLoewner.PolynomialExterior"
+  ],
+  "MixedLoewner.ManuscriptProperSplit": [
+    "MixedLoewner.MeasuredPrimitiveSteps",
+    "MixedLoewner.MovingCutoffPolynomial"
+  ],
+  "MixedLoewner.ManuscriptTerminalTransfer": [
+    "MixedLoewner.ManuscriptBranchCount",
+    "MixedLoewner.ManuscriptMeasuredInduction"
+  ],
+  "MixedLoewner.ManuscriptTheoremStatement": [
+    "MixedLoewner.PositiveOrderTwo"
+  ],
+  "MixedLoewner.MatchedSlope": [
+    "MixedLoewner.PacketCoordinate"
+  ],
+  "MixedLoewner.MeasuredChart": [
+    "MixedLoewner.SpatialZeroExit",
+    "MixedLoewner.WholeSheetWindow"
+  ],
+  "MixedLoewner.MeasuredContactTree": [
+    "MixedLoewner.MeasuredSplit",
+    "MixedLoewner.EvenRootSign"
+  ],
+  "MixedLoewner.MeasuredCutoffUniqueness": [
+    "MixedLoewner.ManuscriptCutoffUniqueness",
+    "MixedLoewner.TerminalCutoffWitness"
+  ],
+  "MixedLoewner.MeasuredF1": [
+    "MixedLoewner.MeasuredChart",
+    "Mathlib.Analysis.Analytic.Polynomial"
+  ],
+  "MixedLoewner.MeasuredNextPrimitive": [
+    "MixedLoewner.ManuscriptConsecutiveFits",
+    "MixedLoewner.ManuscriptCutoffFaces",
+    "MixedLoewner.MovingCutoffPolynomial",
+    "MixedLoewner.MeasuredSilentAbsorption",
+    "MixedLoewner.AdjacentCutoffCoefficient"
+  ],
+  "MixedLoewner.MeasuredPhysicalMode": [
+    "MixedLoewner.CutoffOrder"
+  ],
+  "MixedLoewner.MeasuredPrimitiveRow": [
+    "MixedLoewner.IndexedPolynomialDrift",
+    "MixedLoewner.ManuscriptMeasuredInduction"
+  ],
+  "MixedLoewner.MeasuredPrimitiveSteps": [
+    "MixedLoewner.MeasuredPrimitiveRow",
+    "MixedLoewner.ManuscriptPolynomialSites"
+  ],
+  "MixedLoewner.MeasuredSheetPacket": [
+    "MixedLoewner.ArcCharges"
+  ],
+  "MixedLoewner.MeasuredSilentAbsorption": [
+    "MixedLoewner.MeasuredCutoffUniqueness",
+    "MixedLoewner.ManuscriptCutoffModes",
+    "MixedLoewner.MovingCutoffPolynomial",
+    "MixedLoewner.CutoffReadingDomain"
+  ],
+  "MixedLoewner.MeasuredSplit": [
+    "MixedLoewner.MeasuredF1",
+    "MixedLoewner.MeasuredSheetPacket"
+  ],
+  "MixedLoewner.MeasuredTerminalCenter": [
+    "MixedLoewner.MeasuredChart",
+    "MixedLoewner.TerminalCompanionFace"
+  ],
+  "MixedLoewner.MeasuredWeightGrowth": [
+    "MixedLoewner.ManuscriptTerminalTransfer"
+  ],
+  "MixedLoewner.MixedJets": [
+    "MixedLoewner.LeadingTerm"
+  ],
+  "MixedLoewner.Moments": [
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "MixedLoewner.MonicOutputMultiplicity": [
+    "MixedLoewner.TerminalAngularOrder"
+  ],
+  "MixedLoewner.MovingCenterTrace": [
+    "MixedLoewner.AnalyticTraceExistence",
+    "Mathlib.Analysis.Analytic.Constructions",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs"
+  ],
+  "MixedLoewner.MovingCutoffPolynomial": [
+    "MixedLoewner.TerminalWaveAllRanks",
+    "MixedLoewner.RamifiedF1Cap",
+    "MixedLoewner.PolynomialDrift",
+    "MixedLoewner.OrderedPolynomialSites"
+  ],
+  "MixedLoewner.MovingKernel": [
+    "MixedLoewner.OrdinaryWave",
+    "MixedLoewner.MovingCenterTrace",
+    "MixedLoewner.CharacteristicWaves"
+  ],
+  "MixedLoewner.NativeAxisWindow": [
+    "MixedLoewner.AxisAttachment"
+  ],
+  "MixedLoewner.NewtonBranch": [
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+    "Mathlib.Analysis.Normed.Operator.Banach",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.NewtonCentering": [
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Analytic.Constructions",
+    "Mathlib.Algebra.Polynomial.Taylor",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.NewtonEdgeDominance": [
+    "MixedLoewner.TransverseNextJet"
+  ],
+  "MixedLoewner.NewtonEdgeTaylor": [
+    "MixedLoewner.NewtonEdgeDominance",
+    "MixedLoewner.HigherJetTangentRecovery"
+  ],
+  "MixedLoewner.NewtonNormalization": [
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Analytic.Order",
+    "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+    "Mathlib.Data.Nat.Factorial.Basic",
+    "Mathlib.Data.Finset.Max"
+  ],
+  "MixedLoewner.NewtonPuiseux": [
+    "MixedLoewner.RamifiedFactorization",
+    "MixedLoewner.NewtonStep",
+    "MixedLoewner.AnalyticFactorSplit"
+  ],
+  "MixedLoewner.NewtonReconstruction": [
+    "MixedLoewner.NewtonPuiseux",
+    "Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities",
+    "Mathlib.RingTheory.Polynomial.Vieta"
+  ],
+  "MixedLoewner.NewtonStep": [
+    "MixedLoewner.NewtonNormalization",
+    "Mathlib.Algebra.Polynomial.ofFn",
+    "Mathlib.Algebra.Polynomial.Monic"
+  ],
+  "MixedLoewner.Normalization": [
+    "MixedLoewner.EqualFactors",
+    "MixedLoewner.HolomorphicIndex"
+  ],
+  "MixedLoewner.NormalizedMixedOperator": [
+    "MixedLoewner.CharacteristicGeometry"
+  ],
+  "MixedLoewner.OddSheetTree": [
+    "MixedLoewner.PhysicalSheetCharges",
+    "MixedLoewner.FiniteContacts"
+  ],
+  "MixedLoewner.OneOrderFractionalGrowth": [
+    "MixedLoewner.OneOrderGrowth"
+  ],
+  "MixedLoewner.OneOrderGrowth": [
+    "MixedLoewner.TransverseTangentRecovery"
+  ],
+  "MixedLoewner.OrderBounds": [
+    "MixedLoewner.AnalyticOutputOrder"
+  ],
+  "MixedLoewner.OrderedPolynomialSites": [
+    "MixedLoewner.ChartAssembly",
+    "Mathlib.Analysis.Polynomial.Basic",
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.Data.Finset.Sort"
+  ],
+  "MixedLoewner.OrdinaryWave": [
+    "MixedLoewner.RamifiedProfile",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+  ],
+  "MixedLoewner.OrthogonalPolynomials": [
+    "MixedLoewner.Moments",
+    "Mathlib.LinearAlgebra.BilinearForm.Properties",
+    "Mathlib.RingTheory.Polynomial.Basic",
+    "Mathlib.Algebra.Polynomial.Eval.SMul"
+  ],
+  "MixedLoewner.OuterTaylor": [
+    "MixedLoewner.AngularPolynomialFamily",
+    "MixedLoewner.Perturbation"
+  ],
+  "MixedLoewner.OutputTangentMultiplicity": [
+    "MixedLoewner.PolarContact",
+    "MixedLoewner.NormalizedMixedOperator"
+  ],
+  "MixedLoewner.PacketConservation": [
+    "MixedLoewner.AnalyticPacketIdentity",
+    "MixedLoewner.AnalyticDisk"
+  ],
+  "MixedLoewner.PacketCoordinate": [
+    "MixedLoewner.PacketConservation",
+    "MixedLoewner.SlopeChart",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv"
+  ],
+  "MixedLoewner.PacketCount": [
+    "MixedLoewner.AngularPackets"
+  ],
+  "MixedLoewner.PairDeficiency": [
+    "MixedLoewner.RealInputRay"
+  ],
+  "MixedLoewner.PairedMode": [
+    "MixedLoewner.InputResponse"
+  ],
+  "MixedLoewner.PairedRayMass": [
+    "MixedLoewner.ProjectiveTangentBound"
+  ],
+  "MixedLoewner.PaperCutoffInitialization": [
+    "MixedLoewner.PaperFirstAbsorption",
+    "MixedLoewner.PaperFirstAbsent",
+    "MixedLoewner.ManuscriptConsecutiveFits"
+  ],
+  "MixedLoewner.PaperFirstAbsent": [
+    "MixedLoewner.PaperMeasuredRawFit",
+    "MixedLoewner.ManuscriptCutoffModes"
+  ],
+  "MixedLoewner.PaperFirstAbsorption": [
+    "MixedLoewner.PaperMeasuredRawFit",
+    "MixedLoewner.PaperRankZeroResponse",
+    "MixedLoewner.ManuscriptCutoffAbsorption"
+  ],
+  "MixedLoewner.PaperFirstPrimitive": [
+    "MixedLoewner.FirstWeightComparison",
+    "MixedLoewner.RankOneWaves",
+    "MixedLoewner.TerminalWaveAllRanks",
+    "MixedLoewner.PrimitiveAbsorption"
+  ],
+  "MixedLoewner.PaperMeasuredRawFit": [
+    "MixedLoewner.PaperRawFace",
+    "MixedLoewner.RankOneWaves"
+  ],
+  "MixedLoewner.PaperRankZeroResponse": [
+    "MixedLoewner.RecenteredResponse",
+    "MixedLoewner.ContinueProfile",
+    "MixedLoewner.RamifiedF1Cap"
+  ],
+  "MixedLoewner.PaperRawFace": [
+    "MixedLoewner.PaperFirstPrimitive"
+  ],
+  "MixedLoewner.PeriodPairGerms": [
+    "MixedLoewner.PeriodicHolomorphic"
+  ],
+  "MixedLoewner.PeriodicChainAssembly": [
+    "MixedLoewner.PeriodicChainFunctions",
+    "MixedLoewner.PeriodicHolomorphic",
+    "MixedLoewner.AngularChainWinding"
+  ],
+  "MixedLoewner.PeriodicChainFunctions": [
+    "MixedLoewner.AngularGlobalFunctions",
+    "Mathlib.Analysis.Calculus.Deriv.Shift"
+  ],
+  "MixedLoewner.PeriodicHolomorphic": [
+    "MixedLoewner.AngularComparison",
+    "MixedLoewner.CartesianExtension"
+  ],
+  "MixedLoewner.PeriodicScaling": [
+    "MixedLoewner.PeriodicHolomorphic"
+  ],
+  "MixedLoewner.PeriodicZeroCreditTransfer": [
+    "MixedLoewner.EffectiveTerminalWinding"
+  ],
+  "MixedLoewner.PeriodicZeroRotation": [
+    "MixedLoewner.FinitePeriodRotation",
+    "Mathlib.Order.Interval.Set.Infinite"
+  ],
+  "MixedLoewner.Perturbation": [
+    "MixedLoewner.Analytic"
+  ],
+  "MixedLoewner.PhasePassages": [
+    "MixedLoewner.CrossingHomotopy",
+    "Mathlib.Analysis.Calculus.Deriv.Slope"
+  ],
+  "MixedLoewner.PhysicalAxisWindow": [
+    "MixedLoewner.NativeAxisWindow",
+    "MixedLoewner.PreparedTangentShear"
+  ],
+  "MixedLoewner.PhysicalComparison": [
+    "MixedLoewner.DescendantComparison"
+  ],
+  "MixedLoewner.PhysicalCrossings": [
+    "MixedLoewner.CrossingNormalization",
+    "MixedLoewner.AngularRolle",
+    "MixedLoewner.ChartAssembly"
+  ],
+  "MixedLoewner.PhysicalFirstComparison": [
+    "MixedLoewner.PhysicalCrossings",
+    "MixedLoewner.PhasePassages",
+    "MixedLoewner.VariationZeros"
+  ],
+  "MixedLoewner.PhysicalFittedComparisons": [
+    "MixedLoewner.ManuscriptProperSplit",
+    "MixedLoewner.PhysicalPrimitiveEndpoint",
+    "MixedLoewner.CutoffReadingDomain",
+    "MixedLoewner.ManuscriptDriftChild",
+    "MixedLoewner.PaperCutoffInitialization"
+  ],
+  "MixedLoewner.PhysicalIntegralKernelMap": [
+    "MixedLoewner.KernelStableRepresentation",
+    "MixedLoewner.HomogeneousKernelDimension"
+  ],
+  "MixedLoewner.PhysicalIntegralKernelRange": [
+    "MixedLoewner.PhysicalIntegralKernelMap",
+    "MixedLoewner.AngularTerminalKernel"
+  ],
+  "MixedLoewner.PhysicalKernelRootBound": [
+    "MixedLoewner.PhysicalIntegralKernelRange",
+    "MixedLoewner.KernelSchoenbergInduction"
+  ],
+  "MixedLoewner.PhysicalModeMonomial": [
+    "MixedLoewner.BalancedModeChart",
+    "MixedLoewner.PhysicalComparison"
+  ],
+  "MixedLoewner.PhysicalMultiplicity": [
+    "MixedLoewner.GeometricRay",
+    "MixedLoewner.SheetDepth",
+    "MixedLoewner.RepeatedSheets",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Analytic"
+  ],
+  "MixedLoewner.PhysicalPeriodicProfiles": [
+    "MixedLoewner.MainPolynomialDefinitions",
+    "MixedLoewner.GlobalPolarChain",
+    "MixedLoewner.PeriodicChainFunctions"
+  ],
+  "MixedLoewner.PhysicalPrimitiveEndpoint": [
+    "MixedLoewner.ManuscriptTerminalTransfer",
+    "MixedLoewner.TerminalCutoffWitness",
+    "MixedLoewner.PaperMeasuredRawFit",
+    "MixedLoewner.PreparedTaylorCutoff"
+  ],
+  "MixedLoewner.PhysicalPrimitiveReduction": [
+    "MixedLoewner.PhysicalPrimitiveEndpoint",
+    "MixedLoewner.PreparedTaylorCutoff",
+    "MixedLoewner.MeasuredWeightGrowth"
+  ],
+  "MixedLoewner.PhysicalRankM5": [
+    "MixedLoewner.CutoffM5"
+  ],
+  "MixedLoewner.PhysicalRegularWinding": [
+    "MixedLoewner.PhysicalPeriodicProfiles",
+    "MixedLoewner.PeriodicChainAssembly",
+    "MixedLoewner.PeriodPairGerms"
+  ],
+  "MixedLoewner.PhysicalRotatedKernelRoots": [
+    "MixedLoewner.OneOrderFractionalGrowth",
+    "MixedLoewner.RotatedKernelSlope",
+    "MixedLoewner.PhysicalKernelRootBound",
+    "MixedLoewner.AngularInputMultiplicity"
+  ],
+  "MixedLoewner.PhysicalSheetCharges": [
+    "MixedLoewner.PhysicalMultiplicity",
+    "MixedLoewner.PhysicalCrossings"
+  ],
+  "MixedLoewner.PhysicalSlopeRows": [
+    "MixedLoewner.SlopeAllSigns",
+    "MixedLoewner.SlopeSymbolGeometry",
+    "MixedLoewner.AngularChainEvaluation"
+  ],
+  "MixedLoewner.PhysicalStraightening": [
+    "MixedLoewner.MatchedSlope"
+  ],
+  "MixedLoewner.PhysicalZeroExit": [
+    "MixedLoewner.RamifiedF1Cap"
+  ],
+  "MixedLoewner.PolarContact": [
+    "MixedLoewner.AngularInputMultiplicity",
+    "MixedLoewner.EffectiveAngleTrace",
+    "MixedLoewner.CrossingNormalization"
+  ],
+  "MixedLoewner.PolarField": [
+    "MixedLoewner.AngularGauge"
+  ],
+  "MixedLoewner.PolarFieldAction": [
+    "MixedLoewner.PolarField",
+    "MixedLoewner.HomogeneousAngularAction"
+  ],
+  "MixedLoewner.PolarMultiplicity": [
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.Algebra.Polynomial.RingDivision",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.PolarRolleEndpoint": [
+    "MixedLoewner.PolynomialReciprocalRoots"
+  ],
+  "MixedLoewner.PolarRows": [
+    "MixedLoewner.PolarField",
+    "MixedLoewner.AngularRowTests",
+    "MixedLoewner.HomogeneousAngularAction"
+  ],
+  "MixedLoewner.PolynomialDrift": [
+    "MixedLoewner.Drift",
+    "Mathlib.Algebra.Polynomial.Taylor",
+    "Mathlib.Algebra.Polynomial.Degree.TrailingDegree",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "MixedLoewner.PolynomialExterior": [
+    "MixedLoewner.PolynomialJumpSum",
+    "MixedLoewner.MeasuredF1"
+  ],
+  "MixedLoewner.PolynomialJumpSum": [
+    "MixedLoewner.PhysicalCrossings",
+    "MixedLoewner.OrderedPolynomialSites"
+  ],
+  "MixedLoewner.PolynomialMultiplicityRolle": [
+    "MixedLoewner.CyclicRolle",
+    "Mathlib.Analysis.Polynomial.Basic",
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.PolynomialRay": [
+    "MixedLoewner.OrderedPolynomialSites"
+  ],
+  "MixedLoewner.PolynomialReciprocalRoots": [
+    "MixedLoewner.PolynomialMultiplicityRolle",
+    "MixedLoewner.PolarMultiplicity",
+    "Mathlib.Algebra.Polynomial.Reverse",
+    "Mathlib.Algebra.Polynomial.Taylor"
+  ],
+  "MixedLoewner.PolynomialSimpleRolle": [
+    "MixedLoewner.PolynomialMultiplicityRolle",
+    "Mathlib.Algebra.Polynomial.BigOperators"
+  ],
+  "MixedLoewner.PolynomialSymmetricModel": [
+    "MixedLoewner.PolynomialMultiplicityRolle",
+    "Mathlib.Algebra.Polynomial.Expand",
+    "Mathlib.RingTheory.Polynomial.ScaleRoots"
+  ],
+  "MixedLoewner.PolynomialSymmetricSamples": [
+    "MixedLoewner.PolynomialSimpleRolle",
+    "Mathlib.Algebra.Polynomial.Expand",
+    "Mathlib.RingTheory.Polynomial.ScaleRoots"
+  ],
+  "MixedLoewner.PolynomialWeightedModel": [
+    "MixedLoewner.PolynomialSymmetricModel",
+    "MixedLoewner.PolynomialSymmetricSamples",
+    "MixedLoewner.PolynomialSimpleRolle"
+  ],
+  "MixedLoewner.PositiveOrderTwo": [
+    "MixedLoewner.PositivePowers",
+    "MixedLoewner.AnalyticOrderTwo"
+  ],
+  "MixedLoewner.PositivePowers": [
+    "MixedLoewner.MainDefinitions"
+  ],
+  "MixedLoewner.PowerSectors": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.PowerSeriesJet": [
+    "Mathlib.Analysis.Analytic.CPolynomialDef"
+  ],
+  "MixedLoewner.PreparedChart": [
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.PuiseuxFace",
+    "MixedLoewner.WeightedChart"
+  ],
+  "MixedLoewner.PreparedTangentMass": [
+    "MixedLoewner.PreparedTangentShear",
+    "MixedLoewner.InitialTaylorFace",
+    "MixedLoewner.BoundaryLeadingSigns"
+  ],
+  "MixedLoewner.PreparedTangentShear": [
+    "MixedLoewner.MainCoordinateDefinitions",
+    "MixedLoewner.RealGermPair",
+    "MixedLoewner.GradientBranchPreparation"
+  ],
+  "MixedLoewner.PreparedTaylorCutoff": [
+    "MixedLoewner.BoundedTangentTransfer"
+  ],
+  "MixedLoewner.PrimitiveAbsorption": [
+    "MixedLoewner.PairedMode",
+    "MixedLoewner.RamifiedF1Cap"
+  ],
+  "MixedLoewner.ProjectiveCountShift": [
+    "Mathlib.Algebra.BigOperators.Finprod",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Topology.Order.LeftRightNhds",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "MixedLoewner.ProjectivePreparation": [
+    "MixedLoewner.NewtonPuiseux",
+    "Mathlib.Algebra.Polynomial.Reverse"
+  ],
+  "MixedLoewner.ProjectiveSine": [
+    "MixedLoewner.SimpleZeroDivision",
+    "MixedLoewner.WronskianGeometry",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv"
+  ],
+  "MixedLoewner.ProjectiveTangentBound": [
+    "MixedLoewner.EffectiveMultiplicityBound"
+  ],
+  "MixedLoewner.Proofs": [
+    "MixedLoewner.MainStatements",
+    "MixedLoewner.StatementBridge",
+    "MixedLoewner.AllOrderManuscript",
+    "MixedLoewner.AllDegreeFinalReduction",
+    "MixedLoewner.AllDegreeHomogeneousEstimate"
+  ],
+  "MixedLoewner.PuiseuxFace": [
+    "MixedLoewner.MainSheetDefinitions",
+    "MixedLoewner.PuiseuxSheets"
+  ],
+  "MixedLoewner.PuiseuxReality": [
+    "MixedLoewner.PuiseuxSheets",
+    "Mathlib.Algebra.BigOperators.Ring.Nat"
+  ],
+  "MixedLoewner.PuiseuxSheets": [
+    "MixedLoewner.MainSheetDefinitions",
+    "MixedLoewner.NewtonPuiseux",
+    "MixedLoewner.FiniteContacts",
+    "Mathlib.Analysis.Analytic.Uniqueness",
+    "Mathlib.Analysis.Analytic.IsolatedZeros"
+  ],
+  "MixedLoewner.PureMode": [
+    "MixedLoewner.Interpolation",
+    "MixedLoewner.OrthogonalPolynomials",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FieldSimp"
+  ],
+  "MixedLoewner.RamifiedCoordinate": [
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.RamifiedF1Cap": [
+    "MixedLoewner.PhysicalFirstComparison",
+    "MixedLoewner.AngularRecenter",
+    "MixedLoewner.OrderedPolynomialSites",
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial"
+  ],
+  "MixedLoewner.RamifiedFactorization": [
+    "MixedLoewner.MainSheetDefinitions",
+    "MixedLoewner.NewtonCentering"
+  ],
+  "MixedLoewner.RamifiedGermUnit": [
+    "MixedLoewner.GermPreparation",
+    "MixedLoewner.ChartDivision"
+  ],
+  "MixedLoewner.RamifiedMajorant": [
+    "MixedLoewner.RamifiedTrace"
+  ],
+  "MixedLoewner.RamifiedPreparedChart": [
+    "MixedLoewner.MainSheetDefinitions",
+    "MixedLoewner.PreparedChart"
+  ],
+  "MixedLoewner.RamifiedProfile": [
+    "MixedLoewner.RamifiedCoordinate",
+    "Mathlib.Analysis.Analytic.IsolatedZeros"
+  ],
+  "MixedLoewner.RamifiedTrace": [
+    "MixedLoewner.TraceRecursion"
+  ],
+  "MixedLoewner.RankCutoff": [
+    "MixedLoewner.DescendantComparison",
+    "MixedLoewner.PhysicalModeMonomial"
+  ],
+  "MixedLoewner.RankFace": [
+    "MixedLoewner.PhysicalModeMonomial",
+    "Mathlib.Algebra.Polynomial.Degree.Lemmas"
+  ],
+  "MixedLoewner.RankFieldFace": [
+    "MixedLoewner.RankSpectrum",
+    "MixedLoewner.RankFace"
+  ],
+  "MixedLoewner.RankModeChart": [
+    "MixedLoewner.ChartDivision",
+    "MixedLoewner.AngularRecenter",
+    "MixedLoewner.FittedComparison"
+  ],
+  "MixedLoewner.RankOneDecision": [
+    "MixedLoewner.FirstWeightComparison",
+    "MixedLoewner.MeasuredContactTree",
+    "MixedLoewner.PolynomialExterior"
+  ],
+  "MixedLoewner.RankOneInduction": [
+    "MixedLoewner.RankOneDecision"
+  ],
+  "MixedLoewner.RankOneWaves": [
+    "MixedLoewner.RankOneInduction",
+    "MixedLoewner.KernelFitChart"
+  ],
+  "MixedLoewner.RankSpectrum": [
+    "MixedLoewner.RankUniqueness"
+  ],
+  "MixedLoewner.RankUniqueness": [
+    "MixedLoewner.PhysicalRankM5",
+    "MixedLoewner.CompanionSum",
+    "MixedLoewner.SurvivingRank"
+  ],
+  "MixedLoewner.RawFit": [
+    "MixedLoewner.SignedChartWeight",
+    "MixedLoewner.RawTrace"
+  ],
+  "MixedLoewner.RawShear": [
+    "MixedLoewner.RawFit"
+  ],
+  "MixedLoewner.RawTrace": [
+    "MixedLoewner.WeightedChart",
+    "MixedLoewner.FittedComparison",
+    "Mathlib.Analysis.Calculus.MeanValue"
+  ],
+  "MixedLoewner.Ray": [
+    "Std"
+  ],
+  "MixedLoewner.RayBranchUniqueness": [
+    "MixedLoewner.BranchCountDefinitions",
+    "MixedLoewner.BranchCountSum",
+    "MixedLoewner.ShearRamification",
+    "MixedLoewner.IntrinsicSheetOrder",
+    "MixedLoewner.PhysicalAxisWindow"
+  ],
+  "MixedLoewner.RealBoundaryWinding": [
+    "MixedLoewner.AngularComparison"
+  ],
+  "MixedLoewner.RealDiameter": [
+    "MixedLoewner.SemidiskWinding",
+    "MixedLoewner.CrossingPartition",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"
+  ],
+  "MixedLoewner.RealGermFace": [
+    "MixedLoewner.GermProjectedCharts"
+  ],
+  "MixedLoewner.RealGermPair": [
+    "MixedLoewner.GeometricRay",
+    "MixedLoewner.CartesianExtension"
+  ],
+  "MixedLoewner.RealInputRay": [
+    "MixedLoewner.SmallTerminalRay",
+    "Mathlib.Analysis.Calculus.LocalExtr.Polynomial"
+  ],
+  "MixedLoewner.RealMassParity": [
+    "MixedLoewner.OddSheetTree"
+  ],
+  "MixedLoewner.RecenteredResponse": [
+    "MixedLoewner.MovingKernel",
+    "MixedLoewner.AnalyticTraceUniqueness",
+    "MixedLoewner.AngularRecenter"
+  ],
+  "MixedLoewner.ReciprocalChartConfinement": [
+    "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.ReciprocalDifferentialChart": [
+    "MixedLoewner.WeightedRolleScaling"
+  ],
+  "MixedLoewner.ReducedAnalyticSpace": [
+    "MixedLoewner.ChebyshevDivision"
+  ],
+  "MixedLoewner.RegularLeading": [
+    "MixedLoewner.LeadingTerm"
+  ],
+  "MixedLoewner.RelativeRolle": [
+    "MixedLoewner.ChebyshevOperatorFunctions",
+    "MixedLoewner.RelativeRolleStep",
+    "MixedLoewner.SmoothSimpleZeroDivision",
+    "MixedLoewner.FinitePeriodRotation"
+  ],
+  "MixedLoewner.RelativeRolleStep": [
+    "MixedLoewner.CyclicRolle",
+    "Mathlib.Analysis.Calculus.Deriv.Pow"
+  ],
+  "MixedLoewner.RepeatedSheets": [
+    "MixedLoewner.LeadingTerm"
+  ],
+  "MixedLoewner.ResidualKernelGerms": [
+    "MixedLoewner.ResidualNormalization",
+    "MixedLoewner.RankUniqueness"
+  ],
+  "MixedLoewner.ResidualKernelTransport": [
+    "MixedLoewner.ResidualKernelGerms",
+    "MixedLoewner.ResidualTaylorTransport"
+  ],
+  "MixedLoewner.ResidualNormalization": [
+    "MixedLoewner.LowRankRestriction",
+    "MixedLoewner.WaveGerms",
+    "MixedLoewner.CompanionSum"
+  ],
+  "MixedLoewner.ResidualTaylorTransport": [
+    "MixedLoewner.TerminalReadings",
+    "MixedLoewner.RamifiedF1Cap",
+    "MixedLoewner.DescendantRaw"
+  ],
+  "MixedLoewner.ResidualTransport": [
+    "MixedLoewner.ResidualKernelTransport"
+  ],
+  "MixedLoewner.RetainedAdjacentCoefficient": [
+    "MixedLoewner.RetainedCutoffWitness",
+    "MixedLoewner.LowRankPairedModes",
+    "MixedLoewner.AdjacentCutoffCoefficient"
+  ],
+  "MixedLoewner.RetainedConsecutiveFits": [
+    "MixedLoewner.RetainedCutoffWitness",
+    "MixedLoewner.LowRankPairedModes",
+    "MixedLoewner.ManuscriptConsecutiveFits"
+  ],
+  "MixedLoewner.RetainedCorrectedWitness": [
+    "MixedLoewner.RetainedCutoffWitness",
+    "MixedLoewner.LowRankTerminalCompanion"
+  ],
+  "MixedLoewner.RetainedCutoffDomain": [
+    "MixedLoewner.RetainedCutoffWitness",
+    "MixedLoewner.LowRankRestriction",
+    "MixedLoewner.BelowDomain",
+    "MixedLoewner.CutoffReadingDomain"
+  ],
+  "MixedLoewner.RetainedCutoffUniqueness": [
+    "MixedLoewner.RetainedCutoffWitness",
+    "MixedLoewner.MeasuredCutoffUniqueness",
+    "MixedLoewner.ResidualNormalization"
+  ],
+  "MixedLoewner.RetainedCutoffWitness": [
+    "MixedLoewner.TerminalCutoffWitness",
+    "MixedLoewner.LowRankFieldFace"
+  ],
+  "MixedLoewner.RetainedDriftChild": [
+    "MixedLoewner.RetainedCorrectedWitness",
+    "MixedLoewner.LowRankDriftDomain",
+    "MixedLoewner.LowRankMovingPolynomial",
+    "MixedLoewner.ManuscriptDriftChild"
+  ],
+  "MixedLoewner.RetainedFirstPrimitive": [
+    "MixedLoewner.LowRankAbsorption",
+    "MixedLoewner.PaperFirstAbsorption",
+    "MixedLoewner.RetainedConsecutiveFits",
+    "MixedLoewner.PaperFirstAbsent"
+  ],
+  "MixedLoewner.RetainedNextPrimitive": [
+    "MixedLoewner.RetainedConsecutiveFits",
+    "MixedLoewner.RetainedSilentAbsorption",
+    "MixedLoewner.RetainedAdjacentCoefficient",
+    "MixedLoewner.LowRankAbsorption"
+  ],
+  "MixedLoewner.RetainedPhysicalComparisons": [
+    "MixedLoewner.LowRankProperSplit",
+    "MixedLoewner.RetainedSectorEndpoint",
+    "MixedLoewner.RetainedDriftChild",
+    "MixedLoewner.RetainedNextPrimitive",
+    "MixedLoewner.RetainedFirstPrimitive"
+  ],
+  "MixedLoewner.RetainedResidualPhysical": [
+    "MixedLoewner.LowRankFace",
+    "MixedLoewner.LowRankRestriction"
+  ],
+  "MixedLoewner.RetainedSectorEndpoint": [
+    "MixedLoewner.AllDegreeAnalyticBridge",
+    "MixedLoewner.RetainedFirstPrimitive",
+    "MixedLoewner.RetainedCutoffDomain"
+  ],
+  "MixedLoewner.RetainedSilentAbsorption": [
+    "MixedLoewner.RetainedCutoffUniqueness",
+    "MixedLoewner.RetainedCutoffDomain",
+    "MixedLoewner.LowRankMovingPolynomial",
+    "MixedLoewner.MeasuredSilentAbsorption"
+  ],
+  "MixedLoewner.ReverseSign": [
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Data.Fin.Rev",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.RolleGapDisjoint": [
+    "MixedLoewner.CyclicRolle"
+  ],
+  "MixedLoewner.RotatedKernelSlope": [
+    "MixedLoewner.AngularPolynomialKernel",
+    "MixedLoewner.TruncatedPositivePrefix"
+  ],
+  "MixedLoewner.RowTranslation": [
+    "MixedLoewner.TerminalKernelJets"
+  ],
+  "MixedLoewner.ScalarMonodromy": [
+    "MixedLoewner.TerminalAngularOrder",
+    "MixedLoewner.PeriodicZeroRotation"
+  ],
+  "MixedLoewner.ScaledPolynomialRootCount": [
+    "MixedLoewner.ScaledSimpleRootCount",
+    "MixedLoewner.SimpleRealPolynomialProfile"
+  ],
+  "MixedLoewner.ScaledRolleRootCount": [
+    "MixedLoewner.ScaledSimpleRootCount",
+    "MixedLoewner.SmoothFiniteRolle",
+    "MixedLoewner.WeightedRolleFamilies"
+  ],
+  "MixedLoewner.ScaledSimpleRootCount": [
+    "MixedLoewner.AnalyticSimpleRootPersistence",
+    "MixedLoewner.ReciprocalChartConfinement"
+  ],
+  "MixedLoewner.SeamedChain": [
+    "MixedLoewner.AngularChainWinding",
+    "MixedLoewner.AngularAllComparisons"
+  ],
+  "MixedLoewner.SeamedChainAssembly": [
+    "MixedLoewner.PeriodicChainAssembly",
+    "MixedLoewner.SeamedChain"
+  ],
+  "MixedLoewner.SemidiskCrossings": [
+    "MixedLoewner.RealDiameter"
+  ],
+  "MixedLoewner.SemidiskWinding": [
+    "MixedLoewner.AnalyticDisk"
+  ],
+  "MixedLoewner.SeparatedFirstWeight": [
+    "MixedLoewner.FirstWeightComparison"
+  ],
+  "MixedLoewner.Shear": [
+    "MixedLoewner.CharacteristicWaves",
+    "Mathlib.Analysis.Calculus.FDeriv.Symmetric"
+  ],
+  "MixedLoewner.ShearRamification": [
+    "MixedLoewner.SheetPartition",
+    "MixedLoewner.RamifiedCoordinate",
+    "MixedLoewner.MovingCenterTrace"
+  ],
+  "MixedLoewner.ShearedSectorCharge": [
+    "MixedLoewner.ShearedSectorEndpoints",
+    "MixedLoewner.PreparedTangentShear",
+    "MixedLoewner.CrossingHomotopy",
+    "MixedLoewner.AffineChartCharges"
+  ],
+  "MixedLoewner.ShearedSectorEndpoints": [
+    "MixedLoewner.CharacteristicSectorTransfer",
+    "MixedLoewner.AngularInputMultiplicity",
+    "MixedLoewner.PhysicalRegularWinding"
+  ],
+  "MixedLoewner.SheetDepth": [
+    "MixedLoewner.SheetPartition"
+  ],
+  "MixedLoewner.SheetPartition": [
+    "MixedLoewner.MainSheetDefinitions",
+    "MixedLoewner.RealGermFace",
+    "MixedLoewner.PuiseuxReality",
+    "MixedLoewner.PolynomialRay"
+  ],
+  "MixedLoewner.SheetPowerLower": [
+    "MixedLoewner.CartesianExtension",
+    "MixedLoewner.PuiseuxReality"
+  ],
+  "MixedLoewner.SheetWindows": [
+    "MixedLoewner.PhysicalSheetCharges"
+  ],
+  "MixedLoewner.ShiftedWinding": [
+    "MixedLoewner.HomogeneousFactorization"
+  ],
+  "MixedLoewner.SignedChartWeight": [
+    "MixedLoewner.WeightedChart",
+    "MixedLoewner.ChartDivision",
+    "Mathlib.Analysis.Calculus.Deriv.ZPow"
+  ],
+  "MixedLoewner.SignedCrossings": [
+    "MixedLoewner.ShiftedWinding",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+  ],
+  "MixedLoewner.SignedInduction": [
+    "MixedLoewner.Drift",
+    "MixedLoewner.Ray",
+    "MixedLoewner.FirstComparison"
+  ],
+  "MixedLoewner.SimpleRealPolynomialProfile": [
+    "MixedLoewner.PolynomialSimpleRolle",
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial"
+  ],
+  "MixedLoewner.SimpleZeroDivision": [
+    "Mathlib.Analysis.Analytic.IsolatedZeros",
+    "Mathlib.Analysis.Calculus.Deriv.Inv"
+  ],
+  "MixedLoewner.SingleCompanion": [
+    "MixedLoewner.GeometricRay",
+    "MixedLoewner.AngularRecenter"
+  ],
+  "MixedLoewner.SingleFactorIndex": [
+    "MixedLoewner.GradientTransfer",
+    "MixedLoewner.GradientPolynomialSign"
+  ],
+  "MixedLoewner.SingleFactorRay": [
+    "MixedLoewner.SingleRay",
+    "MixedLoewner.SingleCompanion",
+    "MixedLoewner.SpatialZeroExit",
+    "MixedLoewner.RealGermPair"
+  ],
+  "MixedLoewner.SingleFactorSector": [
+    "MixedLoewner.AxisAttachment",
+    "MixedLoewner.SingleFactorRay"
+  ],
+  "MixedLoewner.SingleRay": [
+    "MixedLoewner.EventualRay",
+    "MixedLoewner.SheetWindows"
+  ],
+  "MixedLoewner.SingularPhysicalWinding": [
+    "MixedLoewner.AngularPrincipalParallel",
+    "MixedLoewner.AxisScaling",
+    "MixedLoewner.SeamedChainAssembly"
+  ],
+  "MixedLoewner.SingularQuotientWinding": [
+    "MixedLoewner.LowDegreePeriodicProfiles",
+    "MixedLoewner.AngularPrincipalParallel",
+    "MixedLoewner.AxisScaling",
+    "MixedLoewner.SeamedChainAssembly"
+  ],
+  "MixedLoewner.SlopeAllSigns": [
+    "MixedLoewner.AngularMonicPair",
+    "MixedLoewner.AngularGlobalChain",
+    "MixedLoewner.SlopeMinorQuotient",
+    "MixedLoewner.StableShear"
+  ],
+  "MixedLoewner.SlopeChart": [
+    "MixedLoewner.AngularChartIdentity",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Arctan",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Analytic"
+  ],
+  "MixedLoewner.SlopeMinorQuotient": [
+    "MixedLoewner.SlopeOperatorMinors"
+  ],
+  "MixedLoewner.SlopeOperator": [
+    "MixedLoewner.NormalizedMixedOperator",
+    "Mathlib.Algebra.Polynomial.Taylor",
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+    "Mathlib.Data.Nat.Factorial.Basic"
+  ],
+  "MixedLoewner.SlopeOperatorMinors": [
+    "MixedLoewner.SlopeOperator",
+    "MixedLoewner.AngularSubresultantBase"
+  ],
+  "MixedLoewner.SlopeSymbolGeometry": [
+    "MixedLoewner.SlopeOperator",
+    "MixedLoewner.CharacteristicSymbol",
+    "MixedLoewner.LaurentWinding"
+  ],
+  "MixedLoewner.SlopeTerminalKernel": [
+    "MixedLoewner.HomogeneousKernelDimension",
+    "MixedLoewner.TerminalCommonFactor"
+  ],
+  "MixedLoewner.SmallTerminalRay": [
+    "MixedLoewner.EventualRay",
+    "MixedLoewner.AllRankZero",
+    "MixedLoewner.MeasuredSheetPacket",
+    "MixedLoewner.AxisAttachment"
+  ],
+  "MixedLoewner.SmoothFiniteRolle": [
+    "MixedLoewner.RolleGapDisjoint",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas"
+  ],
+  "MixedLoewner.SmoothJetChange": [
+    "MixedLoewner.AngularJetChange"
+  ],
+  "MixedLoewner.SmoothParameterIntegral": [
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.Calculus.ContDiff.Basic",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Prod",
+    "Mathlib.Analysis.Normed.Group.Bounded",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.SmoothPeriodization": [
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Topology.Algebra.Support",
+    "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Tactic"
+  ],
+  "MixedLoewner.SmoothRowApply": [
+    "MixedLoewner.SmoothJetChange"
+  ],
+  "MixedLoewner.SmoothSimpleZeroDivision": [
+    "MixedLoewner.SimpleZeroDivision",
+    "MixedLoewner.SmoothParameterIntegral",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+  ],
+  "MixedLoewner.SpatialPrimitive": [
+    "MixedLoewner.SpatialZeroExit",
+    "MixedLoewner.PolynomialJumpSum"
+  ],
+  "MixedLoewner.SpatialZeroExit": [
+    "MixedLoewner.AffineChartCharges",
+    "MixedLoewner.SheetWindows"
+  ],
+  "MixedLoewner.StableRayMass": [
+    "MixedLoewner.PairedRayMass"
+  ],
+  "MixedLoewner.StableShear": [
+    "MixedLoewner.CharacteristicSymbol",
+    "MixedLoewner.HomogeneousFactorization"
+  ],
+  "MixedLoewner.StatementBridge": [
+    "MixedLoewner.AdditionalStatements",
+    "MixedLoewner.Analytic",
+    "MixedLoewner.AnalyticBranchSupport",
+    "MixedLoewner.BranchNumberParity",
+    "MixedLoewner.EffectiveInputUniqueness"
+  ],
+  "MixedLoewner.StraightRayIdentity": [
+    "MixedLoewner.PhysicalStraightening",
+    "MixedLoewner.CrossingHomotopy"
+  ],
+  "MixedLoewner.SurvivingRank": [
+    "MixedLoewner.FineRankWeight",
+    "MixedLoewner.RankFace"
+  ],
+  "MixedLoewner.SymbolEvaluation": [
+    "MixedLoewner.Shear",
+    "Mathlib.Algebra.Polynomial.Degree.Lemmas"
+  ],
+  "MixedLoewner.TangentSectorRecovery": [
+    "MixedLoewner.BranchCountDefinitions",
+    "MixedLoewner.HighTangentSector",
+    "MixedLoewner.AntipodalOutputContact",
+    "MixedLoewner.PairedRayMass",
+    "MixedLoewner.DefectiveSector",
+    "MixedLoewner.PreparedTangentMass",
+    "MixedLoewner.AdmissibleInputRows",
+    "MixedLoewner.HighTangentProjection",
+    "MixedLoewner.ShearedSectorCharge",
+    "MixedLoewner.TangentShearCovariance"
+  ],
+  "MixedLoewner.TangentShearCovariance": [
+    "MixedLoewner.PreparedTangentShear",
+    "MixedLoewner.Normalization",
+    "MixedLoewner.AngularRotation"
+  ],
+  "MixedLoewner.TaylorPolynomial": [
+    "MixedLoewner.Perturbation"
+  ],
+  "MixedLoewner.TaylorToeplitz": [
+    "MixedLoewner.AngularHankel",
+    "MixedLoewner.HomogeneousBoundary",
+    "MixedLoewner.AnalyticTraceUniqueness",
+    "Mathlib.LinearAlgebra.Matrix.Block"
+  ],
+  "MixedLoewner.TerminalAngularOrder": [
+    "MixedLoewner.TerminalQuotientChain",
+    "MixedLoewner.OneOrderFractionalGrowth",
+    "MixedLoewner.AngularSites"
+  ],
+  "MixedLoewner.TerminalCommonFactor": [
+    "MixedLoewner.TerminalKernelJets"
+  ],
+  "MixedLoewner.TerminalCompanionFace": [
+    "MixedLoewner.TerminalRankField",
+    "MixedLoewner.DescendantRaw"
+  ],
+  "MixedLoewner.TerminalCutoffWitness": [
+    "MixedLoewner.ManuscriptMeasuredInduction",
+    "MixedLoewner.TerminalWaveAllRanks",
+    "MixedLoewner.MeasuredTerminalCenter"
+  ],
+  "MixedLoewner.TerminalKernelBasis": [
+    "MixedLoewner.TerminalMonodromy",
+    "MixedLoewner.WronskianRowUniqueness"
+  ],
+  "MixedLoewner.TerminalKernelChebyshev": [
+    "MixedLoewner.PhysicalRotatedKernelRoots",
+    "MixedLoewner.AngularChebyshevTransfer"
+  ],
+  "MixedLoewner.TerminalKernelJets": [
+    "MixedLoewner.TruncatedPositivePrefix",
+    "MixedLoewner.AngularChainEvaluation",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+  ],
+  "MixedLoewner.TerminalMonodromy": [
+    "MixedLoewner.TerminalAngularOrder"
+  ],
+  "MixedLoewner.TerminalQuotientChain": [
+    "MixedLoewner.AngularTerminalKernel",
+    "MixedLoewner.PeriodicChainFunctions"
+  ],
+  "MixedLoewner.TerminalRank": [
+    "MixedLoewner.TerminalReadings",
+    "MixedLoewner.RankCutoff"
+  ],
+  "MixedLoewner.TerminalRankField": [
+    "MixedLoewner.TerminalRawFit",
+    "MixedLoewner.RankFieldFace"
+  ],
+  "MixedLoewner.TerminalRawFit": [
+    "MixedLoewner.TerminalSignedModes"
+  ],
+  "MixedLoewner.TerminalReadings": [
+    "MixedLoewner.PhysicalModeMonomial"
+  ],
+  "MixedLoewner.TerminalSignedModes": [
+    "MixedLoewner.TerminalRank",
+    "MixedLoewner.MeasuredPhysicalMode"
+  ],
+  "MixedLoewner.TerminalWaveAllRanks": [
+    "MixedLoewner.ChartM5",
+    "MixedLoewner.DescendantRaw",
+    "MixedLoewner.TerminalCompanionFace"
+  ],
+  "MixedLoewner.TerminalWaveComparison": [
+    "MixedLoewner.TerminalWaveAllRanks",
+    "MixedLoewner.MeasuredTerminalCenter",
+    "MixedLoewner.RankOneWaves"
+  ],
+  "MixedLoewner.TerminalWaveDrift": [
+    "MixedLoewner.TerminalWaveComparison",
+    "MixedLoewner.BelowDomain"
+  ],
+  "MixedLoewner.TerminalWaveFirstSplit": [
+    "MixedLoewner.TerminalWaveRankOne",
+    "MixedLoewner.SeparatedFirstWeight"
+  ],
+  "MixedLoewner.TerminalWaveHigherExit": [
+    "MixedLoewner.TerminalWaveRankOne",
+    "MixedLoewner.SmallTerminalRay",
+    "MixedLoewner.InitialTaylorFace"
+  ],
+  "MixedLoewner.TerminalWaveOrderTwo": [
+    "MixedLoewner.TerminalWaveRankOne",
+    "MixedLoewner.SmallTerminalRay"
+  ],
+  "MixedLoewner.TerminalWaveRankOne": [
+    "MixedLoewner.MeasuredTerminalCenter",
+    "MixedLoewner.RankOneWaves"
+  ],
+  "MixedLoewner.TerminalWaveRawFirst": [
+    "MixedLoewner.MeasuredTerminalCenter",
+    "MixedLoewner.RankOneWaves"
+  ],
+  "MixedLoewner.TerminalWaveSparseExit": [
+    "MixedLoewner.TerminalWaveHigherExit",
+    "MixedLoewner.TerminalWaveFirstSplit",
+    "MixedLoewner.TerminalWaveRawFirst"
+  ],
+  "MixedLoewner.TotalRayCharge": [
+    "MixedLoewner.StraightRayIdentity",
+    "MixedLoewner.IntrinsicMixedBound"
+  ],
+  "MixedLoewner.TraceConvergence": [
+    "MixedLoewner.TraceMatrixBound",
+    "MixedLoewner.TraceRadius"
+  ],
+  "MixedLoewner.TraceMatrixBound": [
+    "MixedLoewner.TraceNorm"
+  ],
+  "MixedLoewner.TraceNorm": [
+    "MixedLoewner.RamifiedMajorant"
+  ],
+  "MixedLoewner.TraceRadius": [
+    "MixedLoewner.TraceNorm",
+    "Mathlib.Topology.Algebra.Ring.Real"
+  ],
+  "MixedLoewner.TraceRecursion": [
+    "MixedLoewner.PureMode",
+    "Mathlib.Analysis.SpecificLimits.Basic"
+  ],
+  "MixedLoewner.TraceSuperposition": [
+    "MixedLoewner.RecenteredResponse"
+  ],
+  "MixedLoewner.TransverseNextJet": [
+    "MixedLoewner.MatchedSlope",
+    "MixedLoewner.PhysicalCrossings"
+  ],
+  "MixedLoewner.TransverseTangentRecovery": [
+    "MixedLoewner.AntipodalOutputContact",
+    "MixedLoewner.GlobalTangentRecovery",
+    "MixedLoewner.TransverseNextJet"
+  ],
+  "MixedLoewner.TruncatedPositivePrefix": [
+    "MixedLoewner.SlopeAllSigns",
+    "MixedLoewner.GlobalPolarChain"
+  ],
+  "MixedLoewner.UpperAngularCoordinate": [
+    "MixedLoewner.AnalyticPacketIdentity"
+  ],
+  "MixedLoewner.UpperWindingTerms": [
+    "MixedLoewner.AngularWindingTerms",
+    "MixedLoewner.DisplacedWinding"
+  ],
+  "MixedLoewner.VanishingChebyshevSubspace": [
+    "MixedLoewner.ChebyshevJetSpace",
+    "Mathlib.LinearAlgebra.Basis.Fin"
+  ],
+  "MixedLoewner.VariationZeros": [
+    "MixedLoewner.AngularRolle"
+  ],
+  "MixedLoewner.WaveChart": [
+    "MixedLoewner.OrdinaryWave"
+  ],
+  "MixedLoewner.WaveGerms": [
+    "MixedLoewner.AutomaticRankModes",
+    "Mathlib.Algebra.BigOperators.Fin"
+  ],
+  "MixedLoewner.WeightedChart": [
+    "MixedLoewner.FirstShear"
+  ],
+  "MixedLoewner.WeightedCreditSums": [
+    "MixedLoewner.ScalarMonodromy"
+  ],
+  "MixedLoewner.WeightedRolle": [
+    "MixedLoewner.WeightedRolleLocalPatch",
+    "MixedLoewner.WeightedRollePatchAssembly",
+    "MixedLoewner.WeightedCreditSums",
+    "MixedLoewner.TerminalAngularOrder"
+  ],
+  "MixedLoewner.WeightedRolleCardinality": [
+    "MixedLoewner.RelativeRolle",
+    "MixedLoewner.EffectiveMultiplicityBound"
+  ],
+  "MixedLoewner.WeightedRolleFamilies": [
+    "MixedLoewner.WeightedRolleGluing"
+  ],
+  "MixedLoewner.WeightedRolleGlobalGluing": [
+    "MixedLoewner.WeightedRolleGluing",
+    "MixedLoewner.SmoothPeriodization",
+    "MixedLoewner.FinitePeriodRotation"
+  ],
+  "MixedLoewner.WeightedRolleGluing": [
+    "MixedLoewner.SmoothJetChange",
+    "MixedLoewner.AngularChainEvaluation",
+    "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension"
+  ],
+  "MixedLoewner.WeightedRolleLocalPatch": [
+    "MixedLoewner.HighMultiplicityLocalPatch",
+    "MixedLoewner.LowMultiplicityLocalPatch",
+    "MixedLoewner.LocalRollePatchTranslation",
+    "MixedLoewner.MonicOutputMultiplicity"
+  ],
+  "MixedLoewner.WeightedRollePatchAssembly": [
+    "MixedLoewner.WeightedRolleGlobalGluing",
+    "MixedLoewner.WeightedRolleCardinality",
+    "MixedLoewner.FiniteZeroNeighborhoods"
+  ],
+  "MixedLoewner.WeightedRolleScaling": [
+    "MixedLoewner.WeightedRolleFamilies",
+    "MixedLoewner.RamifiedF1Cap"
+  ],
+  "MixedLoewner.WholeSheetWindow": [
+    "MixedLoewner.SheetWindows"
+  ],
+  "MixedLoewner.WronskianGeometry": [
+    "MixedLoewner.SmoothJetChange",
+    "MixedLoewner.TerminalKernelJets",
+    "Mathlib.LinearAlgebra.Determinant"
+  ],
+  "MixedLoewner.WronskianMonodromy": [
+    "MixedLoewner.WronskianOperator",
+    "MixedLoewner.ProjectiveSine"
+  ],
+  "MixedLoewner.WronskianOperator": [
+    "MixedLoewner.WronskianGeometry"
+  ],
+  "MixedLoewner.WronskianReduction": [
+    "MixedLoewner.WronskianRowUniqueness",
+    "MixedLoewner.SmoothRowApply"
+  ],
+  "MixedLoewner.WronskianRowUniqueness": [
+    "MixedLoewner.WronskianOperator",
+    "Mathlib.LinearAlgebra.Matrix.Nondegenerate"
+  ]
+}

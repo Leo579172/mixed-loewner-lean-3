@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-06",
+  "repository_base_commit": "78006938b3bbfd2339a783bdc95add1b05dc2926",
+  "manuscript_upload": "Mixed_Loewner_TheoremB_all_degrees_tex.zip",
+  "pdf_sha256": "824ff03c640a886537f059a27ac74718295ee2a2ab4d09a1dc551b44c66a6bc4",
+  "pdf_preserved_byte_for_byte": true,
+  "tex_and_bib_files_preserved": 9,
+  "manuscript_build": {
+    "passed": true,
+    "pages": 77,
+    "unresolved_references": 0,
+    "unresolved_citations": 0,
+    "warning": "hyperref ignores an empty anchor for the unnumbered keywords footnote at main.tex:114"
+  },
+  "lean_source_files_compared": 563,
+  "lean_source_files_unchanged": true,
+  "lean_verification": "Prior successful build and axiom audit preserved; no new Lean build claimed for this documentation/manuscript-only update.",
+  "correspondence": "Theorems A and B retain the verified assumptions and conclusions; the added Titus Remark 1.3 and Lemma 1.4 are not separate audited Lean endpoints.",
+  "updated_files": [
+    "README.md",
+    "manuscript PDF and sources",
+    "manuscript/PROOF_MAP.md",
+    "docs/UPDATE_GITHUB.md",
+    "verification manuscript provenance",
+    "scripts/update_checksums.py",
+    "SHA256SUMS"
+  ]
+}

@@ -1,3 +1,4 @@
+import MixedLoewner.MainCoordinateDefinitions
 import MixedLoewner.PuiseuxFace
 import MixedLoewner.WeightedChart
 
@@ -77,12 +78,10 @@ theorem ofReal_realCenter (b : ℕ → ℝ) (p : ℕ) (t : ℝ) :
     ((realCenter b p t : ℝ) : ℂ) = centerSum (fun j => (b j : ℂ)) p t := by
   simp [realCenter,centerSum,Complex.ofReal_sum]
 
-def embedPair (z : ℝ × ℝ) : ℂ × ℂ := ((z.1 : ℂ), (z.2 : ℂ))
 
 private theorem embedPair_analytic (x : ℝ × ℝ) : AnalyticAt ℝ embedPair x :=
   ((ofRealCLM.analyticAt _).comp analyticAt_fst).prod ((ofRealCLM.analyticAt _).comp analyticAt_snd)
 
-def realInput (F : ℂ × ℂ → ℂ) (w : ℂ) : ℝ := (F ((w.re : ℂ),(w.im : ℂ))).re
 
 def System.realProfile (S : System f n) (u : ℂ × ℂ → ℂ) (b : ℕ → ℝ) (p : ℕ) (z : ℝ × ℝ) : ℝ :=
   (S.unitChart u (fun j => (b j : ℂ)) p (embedPair z)).re

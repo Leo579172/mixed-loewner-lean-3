@@ -10,3 +10,5 @@
 /manuscript/*.blg
 /manuscript/*.synctex.gz
 .Rhistory
+__pycache__/
+*.py[cod]

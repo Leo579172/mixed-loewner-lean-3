@@ -1,3 +1,4 @@
+import MixedLoewner.MainSheetDefinitions
 import MixedLoewner.NewtonCentering
 
 /-! # Operations on convergent ramified factorizations of a monic family
@@ -14,8 +15,6 @@ def branchProduct : List (ℂ → ℂ) → ℂ → ℂ → ℂ
   | [], _, _ => 1
   | h :: hs, t, y => (y-h t) * branchProduct hs t y
 
-def splitPolynomial (hs : List (ℂ → ℂ)) (t : ℂ) : ℂ[X] :=
-  (hs.map (fun h => X-C (h t))).prod
 
 theorem eval_splitPolynomial (hs : List (ℂ → ℂ)) (t y : ℂ) :
     (splitPolynomial hs t).eval y = branchProduct hs t y := by

@@ -335,17 +335,23 @@ by $(-r)^{k-1}$. What remains is the determinant of the columns $D^{k-2}P_2,\dot
 $\coeff_{e+(k-1)-1},\dots,\coeff_{e-(k-1)}$, which is $\Delta_{k-1,e}(P_2,P_3)$.
 \end{proof}
 
-\begin{proposition}[Complete chains]\label{prop:chain}
-Let $R_0,R_1\in\mathcal F[D]$ be monic of degrees $d$ and $d-1$ with real coefficients, and suppose that
-$\Delta_k(R_0,R_1)$ has no zero on $I$ for $k=1,\dots,d$. Then $R_0$ and $R_1$ produce a complete chain
-\eqref{eq:chainrec}, and
+\begin{proposition}[Chains of a given length]\label{prop:chain}
+Let $R_0,R_1\in\mathcal F[D]$ be monic of degrees $d$ and $d-1$ with real coefficients, let $1\le M\le d$, and suppose
+that $\Delta_k(R_0,R_1)$ has no zero on $I$ for $k=1,\dots,M$. Then the algorithm of \cref{sec:chains} runs for $M$
+steps: it produces monic operators $R_0,R_1,\dots,R_M$ with real coefficients, $\deg R_j=d-j$, real functions
+$\alpha_1,\dots,\alpha_{M-1}$ and nowhere vanishing real functions $r_1,\dots,r_{M-1}$ such that
+\begin{equation}\label{eq:partialrec}
+R_{j-1}=(D+\alpha_j)R_j-r_jR_{j+1}\qquad(1\le j\le M-1),
+\end{equation}
+and
 \begin{gather}
-\Delta_k(R_0,R_1)=\prod_{i=1}^{k-1}(-r_i)^{k-i}\qquad(1\le k\le d),\notag\\
-r_k=-\frac{\Delta_{k+1}(R_0,R_1)\,\Delta_{k-1}(R_0,R_1)}{\Delta_k(R_0,R_1)^2}\qquad(1\le k\le d-1).\label{eq:rk}
+\Delta_k(R_0,R_1)=\prod_{i=1}^{k-1}(-r_i)^{k-i}\qquad(1\le k\le M),\notag\\
+r_k=-\frac{\Delta_{k+1}(R_0,R_1)\,\Delta_{k-1}(R_0,R_1)}{\Delta_k(R_0,R_1)^2}\qquad(1\le k\le M-1).\label{eq:rk}
 \end{gather}
-In particular, all remainders $r_k$ are positive on $I$ if and only if $(-1)^{k(k-1)/2}\Delta_k(R_0,R_1)>0$ on $I$ for
-$1\le k\le d$.
+If $M=d$, then $R_0$ and $R_1$ produce a complete chain \eqref{eq:chainrec}. In all cases the remainders
+$r_1,\dots,r_{M-1}$ are positive on $I$ if and only if $(-1)^{k(k-1)/2}\Delta_k(R_0,R_1)>0$ on $I$ for $1\le k\le M$.
 \end{proposition}
+We call $R_0,\dots,R_M$ the \emph{chain of length $M$} produced by $R_0$ and $R_1$; for $M=d$ it is the complete chain.
 \begin{proof}
 Run the algorithm of \cref{sec:chains}. Applying \cref{lem:Thetarec}(ii) repeatedly (with $e=d-1,d-2,\dots$) gives, as
 long as $r_1,\dots,r_{j-1}$ have no zeros,
@@ -353,11 +359,14 @@ long as $r_1,\dots,r_{j-1}$ have no zeros,
 \Delta_{j+1}(R_0,R_1)=\prod_{i=1}^{j-1}(-r_i)^{j+1-i}\;\Delta_{2,d-j+1}(R_{j-1},R_j)
 =\prod_{i=1}^{j-1}(-r_i)^{j+1-i}\cdot(-r_j),
 \]
-using \cref{lem:Thetarec}(i) for the last factor. Since $\Delta_{j+1}$ has no zero, neither has $r_j$, and the
-induction continues up to $j=d-1$. The product formula for $\Delta_k$ was just shown (for $k=1$ it is
-\cref{lem:Thetarec}(i)), and dividing the formulas for $\Delta_{k+1}\Delta_{k-1}$ and $\Delta_k^2$ gives the formula for
-$r_k$. Finally $\prod_{i=1}^{k-1}(-1)^{k-i}=(-1)^{k(k-1)/2}$; so if all $r_i>0$ then $(-1)^{k(k-1)/2}\Delta_k>0$, and
-conversely the formula for $r_k$ and $(-1)^{1+k(k+1)/2+(k-1)(k-2)/2}=1$ give $r_k>0$.
+using \cref{lem:Thetarec}(i) for the last factor. For $j\le M-1$, $\Delta_{j+1}$ has no zero, hence neither has $r_j$, so
+$R_{j+1}=X_j/r_j$ is defined and the induction continues up to $j=M-1$. This produces $R_0,\dots,R_M$ and
+\eqref{eq:partialrec}. If $M=d$, then $R_d$ is monic of degree $0$, i.e.\ $R_d=1$, and the last division gives
+$R_{d-1}=D+\alpha_d$ with remainder $0$ (\cref{lem:division} with $e=0$); this is \eqref{eq:chainrec}. The product
+formula for $\Delta_k$ was just shown (for $k=1$ it is \cref{lem:Thetarec}(i)), and dividing the formulas for
+$\Delta_{k+1}\Delta_{k-1}$ and $\Delta_k^2$ gives the formula for $r_k$. Finally $\prod_{i=1}^{k-1}(-1)^{k-i}=(-1)^{k(k-1)/2}$;
+so if all $r_i>0$ then $(-1)^{k(k-1)/2}\Delta_k>0$, and conversely the formula for $r_k$ and
+$(-1)^{1+k(k+1)/2+(k-1)(k-2)/2}=1$ give $r_k>0$.
 \end{proof}
 
 %======================================================================
@@ -366,8 +375,11 @@ conversely the formula for $r_k$ and $(-1)^{1+k(k+1)/2+(k-1)(k-2)/2}=1$ give $r_
 
 We return to the operators $R_0,R_1$ of \eqref{eq:PQ}. Throughout this section
 \[
-n\ge2d-1,\qquad\text{i.e.}\qquad N=n-d+1\ge d .
+M=\min(d,N),\qquad N=n-d+1 ;
 \]
+thus $M=d$ if and only if $n\ge2d-1$. The determinants of rank $k\le M$ are evaluated below; for $n\le2d-2$ the
+determinants of rank $k>N$ are not needed, and in fact the Euclidean algorithm stops at the step $N$ in that case
+(\cref{sec:kernel}).
 
 \subsection{\texorpdfstring{The determinants of a pair $L_{E_1},L_{E_2}$}{The determinants of a pair L(E1), L(E2)}}
 
@@ -397,7 +409,7 @@ since $E(t+v)=\sum_\ell\hat E_\ell(t)v^\ell$, its $l$-th column is the vector of
 $v^{l-1}E(t+v)$.
 
 \begin{proposition}\label{prop:ThetaLL}
-For $1\le k\le d$ and polynomials $E_1,E_2$ of degree $\le d$, at every point $t$,
+For $1\le k\le M$ and polynomials $E_1,E_2$ of degree $\le d$, at every point $t$,
 \begin{gather*}
 \Delta_k(L_{E_1},L_{E_2})=(-1)^k\,\Omega_k(N)\,\det\bigl(\mathsf S_k(E_1)\ \big|\ \mathsf S_k(E_2)\bigr),\qquad\text{where}\\
 \Omega_k(N)=\frac{\prod_{j=0}^{2k-1}(N-k+j)!}{\prod_{r=0}^{k-1}\bigl((N-k+r)!\bigr)^2}
@@ -411,7 +423,7 @@ by $i=1,\dots,2k$, row $i$ being $\coeff_{d+k-i}$. Then $d+k-i=d+q-\ell$ with $\
 (-1)^{i-l}\ff{N-1+i-k}{i-l}\,\hat E_{i-l}=\Bigl[(-1)^i(N-k+i-1)!\Bigr]\cdot\Bigl[\frac{(-1)^l}{(N-k+l-1)!}\Bigr]\cdot\hat E_{i-l},
 \]
 using $\ff{N-1+i-k}{i-l}=(N-k+i-1)!/(N-k+l-1)!$ for $i\ge l$ (for $i<l$ both sides vanish since $\hat E_{i-l}=0$; all
-factorials are defined because $N\ge d\ge k$). Taking the first bracket out of each row and the second out of each
+factorials are defined because $N\ge k$). Taking the first bracket out of each row and the second out of each
 column of both blocks multiplies the determinant by
 $\prod_{i}(-1)^i(N-k+i-1)!\cdot\prod_l\bigl((N-k+l-1)!\bigr)^{-2}$, and $\prod_{i=1}^{2k}(-1)^i=(-1)^{k(2k+1)}=(-1)^k$. The
 remaining matrix is $\bigl(\mathsf S_k(E_1)\,|\,\mathsf S_k(E_2)\bigr)$.
@@ -446,7 +458,7 @@ gives the matrix $H_k(t)$ and the sign $(-1)^{k(k-1)/2}$.
 Fix a real point $t$, and replace $s$ by $e^{i\varphi}s$ with $\varphi\in\R$ chosen so that both the leading coefficient
 of $s$ and the number $s(t)$ have nonzero imaginary parts \textup{(}this excludes finitely many $\varphi$ modulo $2\pi$,
 and it changes neither $\Top$ nor $R_0,R_1,C$\textup{)}. Write $s=s_1+is_2$ and $h=s_1/s_2$ as in \cref{sec:stable}; thus
-$\deg s_2=d$ and $s_2(t)\ne0$. Then for $1\le k\le d$, at the point $t$,
+$\deg s_2=d$ and $s_2(t)\ne0$. Then for $1\le k\le M$, at the point $t$,
 \[
 \Delta_k(R_0,R_1)=(-1)^{k(k-1)/2}\,K_k\,\frac{\tau_k}{(h')^k},\qquad K_k=\frac{\Omega_k(N)}{N^k}=\prod_{j=1}^{k-1}(N^2-j^2)^{k-j}.
 \]
@@ -467,20 +479,21 @@ so $s_2^2/(C|s|^2)=1/(Nh')$.
 
 \subsection{Positivity}
 
-\begin{theorem}[Complete chain in the affine coordinate]\label{thm:slopechain}
-Assume $n\ge2d-1$. The operators $R_0,R_1$ of \eqref{eq:PQ} produce a complete chain \eqref{eq:chainrec} on $I=\R$, and
-its remainders are, at every real $t$,
+\begin{theorem}[The chain in the affine coordinate]\label{thm:slopechain}
+Let $M=\min(d,N)$. The operators $R_0,R_1$ of \eqref{eq:PQ} produce a chain $R_0,\dots,R_M$ of length $M$ on $I=\R$
+\textup{(}\cref{prop:chain}\textup{)}, and its remainders are, at every real $t$,
 \[
-r_k=(N^2-k^2)\,\frac{\tau_{k+1}\tau_{k-1}}{\tau_k^2}>0\qquad(1\le k\le d-1),
+r_k=(N^2-k^2)\,\frac{\tau_{k+1}\tau_{k-1}}{\tau_k^2}>0\qquad(1\le k\le M-1),
 \]
-with $\tau_k$ formed with a phase chosen at $t$ as in \cref{prop:ThetaPQ}.
+with $\tau_k$ formed with a phase chosen at $t$ as in \cref{prop:ThetaPQ}. If $n\ge2d-1$, then $M=d$ and the chain is
+complete.
 \end{theorem}
 \begin{proof}
-At each real $t$, \cref{prop:ThetaPQ,lem:tau}, $h'(t)>0$ (\cref{sec:stable}) and $K_k>0$ (as $N\ge d\ge k$) show that
-$\Delta_k(R_0,R_1)(t)\ne0$ with sign $(-1)^{k(k-1)/2}$ for $1\le k\le d$. So \cref{prop:chain} applies. Insert the formula
+At each real $t$, \cref{prop:ThetaPQ,lem:tau}, $h'(t)>0$ (\cref{sec:stable}) and $K_k>0$ (as $N\ge M\ge k$) show that
+$\Delta_k(R_0,R_1)(t)\ne0$ with sign $(-1)^{k(k-1)/2}$ for $1\le k\le M$. So \cref{prop:chain} applies. Insert the formula
 of \cref{prop:ThetaPQ} into \eqref{eq:rk}: the powers of $h'$ cancel because $(k+1)+(k-1)-2k=0$, the signs give
 $-(-1)^{[(k+1)k+(k-1)(k-2)-2k(k-1)]/2}=-(-1)^{1}=1$, and $K_{k+1}K_{k-1}/K_k^2=N^2-k^2$ (directly from the product formula).
-Since $k<d\le N$, $N^2-k^2>0$, and the $\tau$'s are positive.
+Since $k<M\le N$, $N^2-k^2>0$, and the $\tau$'s are positive (\cref{lem:tau}, as $k+1\le M\le d$).
 \end{proof}
 
 \begin{remark}\label{rem:schwarzian}
@@ -567,13 +580,13 @@ is $-C^\theta/N$; and $a_d'/a_d=-i\sum_j\frac{1+\beta_je^{2i\theta}}{1-\beta_je^
 $-\sum_j\Re\frac{1+\beta_je^{2i\theta}}{1-\beta_je^{2i\theta}}=-\sum_j\frac{1-|\beta_j|^2}{|1-\beta_je^{2i\theta}|^2}$.
 
 \begin{lemma}\label{lem:chaintransfer}
-Let $R_j$ be the chain of \cref{thm:slopechain} and $R^\theta_j=(R_j)^\theta=q^{d-j-n/2}R_j\circ q^{n/2}$. Then on
-$|\theta|<\pi/2$
+Let $R_0,\dots,R_M$ be the chain of \cref{thm:slopechain} and $R^\theta_j=(R_j)^\theta=q^{d-j-n/2}R_j\circ q^{n/2}$. Then on
+$|\theta|<\pi/2$, for $1\le j\le M-1$,
 \[
 R^\theta_{j-1}=(D_\theta+\alpha^\theta_j)R^\theta_j-r^\theta_jR^\theta_{j+1},\qquad
 \alpha^\theta_j=\Bigl(\frac n2-(d-j)\Bigr)\frac{q'}{q}+q\,\alpha_j,\qquad r^\theta_j=q^2r_j>0 ,
 \]
-and $R^\theta_{d-1}=D_\theta+\alpha^\theta_d$ with $\alpha^\theta_d=\frac n2\frac{q'}q+q\alpha_d$. Explicitly, since $q'/q=2\tan\theta$,
+and, if $M=d$, $R^\theta_{d-1}=D_\theta+\alpha^\theta_d$ with $\alpha^\theta_d=\frac n2\frac{q'}q+q\alpha_d$. Explicitly, since $q'/q=2\tan\theta$,
 \[
 \alpha^\theta_j(\theta)=\bigl(n-2(d-j)\bigr)\tan\theta+\frac{\alpha_j(\tan\theta)}{\cos^2\theta},\qquad
 r^\theta_j(\theta)=\frac{r_j(\tan\theta)}{\cos^4\theta}.
@@ -581,7 +594,7 @@ r^\theta_j(\theta)=\frac{r_j(\tan\theta)}{\cos^4\theta}.
 \end{lemma}
 \begin{proof}
 Let $e=d-j$. By definition $R_j\circ q^{n/2}=\lambda R^\theta_j$ with $\lambda=q^{n/2-e}$, and
-$R_{j+1}\circ q^{n/2}=q^{n/2-e+1}R^\theta_{j+1}$. Multiply the recurrence \eqref{eq:chainrec} on the right by $q^{n/2}$ and on
+$R_{j+1}\circ q^{n/2}=q^{n/2-e+1}R^\theta_{j+1}$. Multiply the recurrence \eqref{eq:partialrec} on the right by $q^{n/2}$ and on
 the left by $q^{e+1-n/2}=q/\lambda$; the left side becomes $R^\theta_{j-1}$. The last term becomes
 $-q^{e+1-n/2}r_jq^{n/2-e+1}R^\theta_{j+1}=-q^2r_jR^\theta_{j+1}$. For the first term, with $D=q^{-1}D_\theta$,
 \[
@@ -595,14 +608,15 @@ and $\lambda'/\lambda=(n/2-e)q'/q$. The last statement is the case $e=0$.
 \subsection{The global chain}
 
 \begin{theorem}[Angular chain]\label{thm:angularchain}
-Assume $n\ge2d-1$. The operators $R^\theta_0,R^\theta_1$ produce a complete chain $R^\theta_0,R^\theta_1,\dots,R^\theta_d$ of
-monic operators in $D_\theta$, $R^\theta_j$ of degree $d-j$, with real analytic $2\pi$-periodic real coefficients: there
-are real analytic $2\pi$-periodic real functions $\alpha^\theta_1,\dots,\alpha^\theta_d$ and $r^\theta_1,\dots,r^\theta_{d-1}>0$
-such that $R^\theta_d=1$, $R^\theta_{d-1}=D_\theta+\alpha^\theta_d$,
+Let $M=\min(d,N)$. The operators $R^\theta_0,R^\theta_1$ produce a chain $R^\theta_0,R^\theta_1,\dots,R^\theta_M$ of length $M$
+of monic operators in $D_\theta$, $R^\theta_j$ of degree $d-j$, whose coefficients are real analytic, real and
+$\pi$-periodic: there are real analytic $\pi$-periodic real functions $\alpha^\theta_1,\dots,\alpha^\theta_{M-1}$ and
+$r^\theta_1,\dots,r^\theta_{M-1}>0$ such that
 \begin{equation}\label{eq:angularchain}
-R^\theta_{j-1}=(D_\theta+\alpha^\theta_j)R^\theta_j-r^\theta_jR^\theta_{j+1}\qquad(1\le j\le d-1),
+R^\theta_{j-1}=(D_\theta+\alpha^\theta_j)R^\theta_j-r^\theta_jR^\theta_{j+1}\qquad(1\le j\le M-1).
 \end{equation}
-and, for every smooth real $2\pi$-periodic $g$,
+If $n\ge2d-1$, then $M=d$ and the chain is complete: $R^\theta_d=1$ and $R^\theta_{d-1}=D_\theta+\alpha^\theta_d$ with a real
+analytic $\pi$-periodic $\alpha^\theta_d$. For every smooth real $2\pi$-periodic $g$,
 \[
 (\B u_g)(\cos\theta,\sin\theta)=a_d(\theta)\bigl(R^\theta_0g+iC^\theta R^\theta_1g\bigr)(\theta),
 \]
@@ -611,7 +625,7 @@ with $C^\theta>0$ given by \eqref{eq:Ctheta}.
 \begin{proof}
 The operators $R^\theta_0,R^\theta_1$ and the function $C^\theta$ are defined on the whole circle and do not depend on any
 choice of chart. On $|\theta|<\pi/2$, \cref{thm:slopechain,lem:chaintransfer} show that the Euclidean algorithm of
-\cref{sec:chains} applied to $R^\theta_0,R^\theta_1$ runs to the end with positive remainders. Now rotate: for $\psi\in\R$
+\cref{sec:chains} applied to $R^\theta_0,R^\theta_1$ runs for $M$ steps with positive remainders. Now rotate: for $\psi\in\R$
 write $z=e^{i\psi}z'$. Then $\partial_{z'}=e^{i\psi}\dz$ and $\partial_{\bar z'}=e^{-i\psi}\dzb$, so
 \[
 \dz+\beta_j\dzb=e^{-i\psi}\bigl(\partial_{z'}+\beta_je^{2i\psi}\partial_{\bar z'}\bigr),
@@ -620,9 +634,17 @@ and $\B$ is $e^{-id\psi}$ times an operator of the same type with parameters $\b
 angle in the new coordinates is $\theta-\psi$, so derivatives in $\theta$ are unchanged, and the operator
 $g\mapsto(\B u_g)(\cos\theta,\sin\theta)$ is multiplied by the constant $e^{-id\psi}$, which cancels in $\Top^\theta$.
 Applying the previous argument in the rotated coordinates shows that the Euclidean algorithm for $R^\theta_0,R^\theta_1$ runs
-with positive remainders on $|\theta-\psi|<\pi/2$. Each step of the algorithm is given by local formulas in the
+for $M$ steps with positive remainders on $|\theta-\psi|<\pi/2$. Each step of the algorithm is given by local formulas in the
 coefficients (\cref{lem:division}), so on overlaps the results coincide; four values of $\psi$ cover the circle. This
-defines the chain globally; its coefficients are real analytic and periodic.
+defines the chain globally; its coefficients are real analytic and $2\pi$-periodic.
+
+They are even $\pi$-periodic. Indeed, the proof of \cref{lem:atop} shows that each coefficient $a_j(\theta)$ is a sum of
+products of exactly $d$ factors, each a linear combination of $\cos\theta$ and $\sin\theta$ (a factor of $\B$ contributes one such
+factor, and differentiating a linear combination of $\cos\theta,\sin\theta$ gives another one). Hence
+$a_j(\theta+\pi)=(-1)^da_j(\theta)$ for all $j$, and the coefficients $a_j/a_d$ of $\Top^\theta$ are $\pi$-periodic; so are those
+of $R^\theta_0$, the function $C^\theta$ and the coefficients of $R^\theta_1$. Replacing $\theta$ by $\theta+\pi$ in the
+coefficients of all operators of the chain gives again a chain produced by $R^\theta_0,R^\theta_1$ with positive remainders,
+and the algorithm determines each step uniquely (\cref{lem:division}); so all coefficients of the chain are $\pi$-periodic.
 \end{proof}
 
 \begin{remark}[Constant coefficients and Loewner's theorem]\label{rem:loewner1948}
@@ -809,6 +831,89 @@ between consecutive terms of a remainder sequence are the basis of Sturm's theor
 at the zeros of $v$.
 \end{remark}
 
+\subsection{The estimate for a positive chain}
+
+For an integer $q\ge1$ and an integer $m\ge1$ put
+\[
+\chi_q(m)=\min(m,\,2q-m)=\begin{cases}m,&m\le q,\\2q-m,&m>q.\end{cases}
+\]
+This weight is negative when $m>2q$.
+
+\begin{proposition}[Chain estimate]\label{prop:chainestimate}
+Let $q\ge1$ and let $Q_0,Q_1,\dots,Q_q$ be monic operators in $D_\theta$, $Q_j$ of degree $q-j$, whose coefficients are
+real analytic, real and $2\pi$-periodic, such that
+\begin{equation}\label{eq:Qchain}
+Q_q=1,\qquad Q_{q-1}=D_\theta+\alpha_q,\qquad Q_{j-1}=(D_\theta+\alpha_j)Q_j-r_jQ_{j+1}\quad(1\le j\le q-1),
+\end{equation}
+with real analytic $2\pi$-periodic real functions $\alpha_j$ and $r_j>0$. Let $C>0$ be real analytic and $2\pi$-periodic, and
+let $h$ be a real analytic real $2\pi$-periodic function such that $\Psi=Q_0h+iCQ_1h\not\equiv0$. Then
+\[
+\Wd(\Psi)\ \ge\ \frac12\sum_{\vartheta}\chi_q(\ord_\vartheta h),
+\]
+the sum over the zeros $\vartheta$ of $h$ in $[0,2\pi)$ \textup{(}the sum is $0$ if $h$ has no real zeros\textup{)}.
+\end{proposition}
+\begin{proof}
+Note that $h\not\equiv0$, since $\Psi\not\equiv0$.
+
+\emph{Step 1: a perturbation making all $Q_jh$ nonzero.} The functions $Q_jh$ can vanish identically (for
+an example see \cref{rem:degenerate}), so we perturb $h$. Let $Z$ be the finite set of
+real zeros (in a period) of $h$ and of $\Psi$, and let $N_0$ be an integer larger than $q$ plus all orders of these
+zeros. Choose $\theta_*\notin Z$. For each $j$, $(Q_jP)(\theta_*)$ is a linear function of the vector
+$(P(\theta_*),\dots,P^{(q)}(\theta_*))\in\R^{q+1}$ whose coefficient of $P^{(q-j)}(\theta_*)$ is $1$; so the vectors on which some
+$(Q_jP)(\theta_*)$ vanishes form a finite union of hyperplanes, and we may fix a vector $\mathbf c$ outside it. There is a
+real trigonometric polynomial $P$ with $(P(\theta_*),\dots,P^{(q)}(\theta_*))=\mathbf c$ and with a zero of order $\ge2N_0$ at every
+point of $Z$: take $P=P_0\cdot Q(\sin(\theta-\theta_*))$ with $P_0=\prod_{\vartheta\in Z}(1-\cos(\theta-\vartheta))^{N_0}$ and a real polynomial
+$Q$ of degree $\le q$. Indeed $1-\cos(\theta-\vartheta)$ has a double zero at $\vartheta$; $P_0(\theta_*)\ne0$, so multiplying by $P_0$ is an
+invertible (triangular) map on the vectors of derivatives of order $\le q$ at $\theta_*$; and since
+$\sin(\theta-\theta_*)=(\theta-\theta_*)+O((\theta-\theta_*)^3)$, these vectors for the functions $Q(\sin(\theta-\theta_*))$ fill $\R^{q+1}$. Then
+$Q_jP\not\equiv0$ for all $j$. Put $h_\eta=h+\eta P$ ($\eta\in\R$). For each $j$, $Q_jh_\eta=Q_jh+\eta Q_jP$
+vanishes identically for at most one value of $\eta$. So for all but finitely many $\eta$, all $Q_jh_\eta\not\equiv0$
+($0\le j\le q$).
+
+\emph{Step 2: the perturbation changes nothing that matters.} (a) For small $|\eta|$, $h_\eta$ has exactly the zeros of $h$,
+with the same orders: near $\vartheta\in Z$ with $h=(\theta-\vartheta)^m\hat h$, $\hat h(\vartheta)\ne0$, we have
+$h_\eta=(\theta-\vartheta)^m(\hat h+\eta(\theta-\vartheta)^{2N_0-m}\hat P)$ with $\hat P$ smooth, and the bracket stays nonzero near $\vartheta$;
+away from small intervals around $Z$, $|h|$ has a positive minimum.
+
+(b) Let $\Psi_\eta=Q_0h_\eta+iCQ_1h_\eta$ (holomorphically extended to a strip), so $\Psi_\eta=\Psi+\eta\Xi$ with
+$\Xi=Q_0P+iCQ_1P$. We show $\Wd(\Psi_\eta)=\Wd(\Psi)$ for small $|\eta|$. The real
+zeros of $\Psi$ lie in $Z$ (modulo $2\pi$). Choose $\theta_0\in\R$ not congruent modulo $2\pi$
+to any point of $Z$, so that $\Psi(\theta_0)\ne0$, and regard $Z$ as a subset of $(\theta_0,\theta_0+2\pi)$. Fix $\delta>0$ and
+$\eps>\delta$ such that \cref{lem:Wprops}(ii) applies to $F=\Psi$ with these $\theta_0$, $Z$ and $\eps'=\eps$, and such that on each closed disc
+$\overline{\Disk}_\vartheta=\{|\theta-\vartheta|\le2\delta\}$, $\vartheta\in Z$, we can write $\Psi=(\theta-\vartheta)^{\mu}\Psi^\flat$ with $\Psi^\flat$
+zero-free on $\overline{\Disk}_\vartheta$ ($\mu=\ord_\vartheta\Psi\ge0$). Since $P$ vanishes to order $\ge2N_0$ at $\vartheta$ and
+$Q_0,Q_1$ have degree $\le q$, $\Xi=(\theta-\vartheta)^{2N_0-q}\Xi^\flat$ with $\Xi^\flat$ holomorphic, and $2N_0-q>\mu$. Hence
+$\Psi_\eta=(\theta-\vartheta)^\mu\bigl(\Psi^\flat+\eta(\theta-\vartheta)^{2N_0-q-\mu}\Xi^\flat\bigr)$ on $\overline{\Disk}_\vartheta$, and for small $|\eta|$ the
+bracket has no zero there. Let $\mathcal K$ be the compact set of $\theta$ with $0\le\Im\theta\le\eps$,
+$\theta_0\le\Re\theta\le\theta_0+2\pi$, outside the open discs $|\theta-\vartheta|<\delta$. Then $\Psi\ne0$ on $\mathcal K$, so
+$|\Psi|\ge c>0$ there, and for $|\eta|\sup_{\mathcal K}|\Xi|<c$ also $\Psi_\eta\ne0$ on $\mathcal K$. Together: $\Psi_\eta$ has no
+zeros with $0<\Im\theta\le\eps$, its real zeros lie in $Z$ (in particular $\Psi_\eta(\theta_0)\ne0$), and \cref{lem:Wprops}(ii) applies to $\Psi_\eta$ with
+the same $\theta_0,Z,\delta,\eps$. On $\gamma_\delta$ we have $|\Psi_\eta-\Psi|<|\Psi|$ for small $|\eta|$ (on the half circles use the
+factorizations above), so by (W4) the windings along $\gamma_\delta$ agree, and hence $\Wd(\Psi_\eta)=\Wd(\Psi)$.
+
+Fix such an $\eta$ with all $Q_jh_\eta\not\equiv0$, and write $h$ for $h_\eta$ from now on; by (a) the right side of the
+proposition is unchanged. Put $G_j=Q_jh$ for $0\le j\le q$; then $G_q=h$, $G_{q-1}=h'+\alpha_qh$, and by
+\cref{lem:localformula,cor:posscale}(i), $\Wd(G_0+iCG_1)=\pW(G_0,CG_1)=\pW(G_0,G_1)$.
+
+\emph{Step 3: going down the chain.} By \eqref{eq:Qchain}, $G_{j-1}=G_j'+\alpha_jG_j-r_jG_{j+1}$ with
+$r_j>0$, for $1\le j\le q-1$. Apply \cref{lem:comparison} to $(u,v,w)=(G_{j-1},G_j,G_{j+1})$. Let $\vartheta$ be a zero of
+$h$ of order $m$. A monic operator of degree $e<m$ maps $h$ to a function vanishing at $\vartheta$ to order exactly $m-e$ (the
+term $h^{(e)}$ dominates). Hence if $q-j\le m-1$, then $\ord_\vartheta G_j=m-(q-j)\ge1$ and $\ord_\vartheta G_{j+1}=m-(q-j)+1$, so
+$\vartheta$ is counted in \cref{lem:comparison}. The number of $j\in\{1,\dots,q-1\}$ with $q-j\le m-1$ is $\min(q-1,m-1)$.
+Summing the inequalities of \cref{lem:comparison} over $j$,
+\[
+\pW(G_0,G_1)\ge\pW(G_{q-1},G_q)+\sum_{\vartheta}\min(q-1,m_\vartheta-1),
+\]
+the sum over the zeros of $h$ in a period, $m_\vartheta$ denoting the order of $\vartheta$. At the bottom, $G_{q-1}=h'+\alpha_qh$ has
+order $m-1$ at a zero of order $m$, and $G_{q-1}h=mc^2(\theta-\vartheta)^{2m-1}+\dots$ ($c\ne0$) has half-jump $1$; so
+$e_\vartheta(G_{q-1},h)=1-(m-1)$ and $\pW(G_{q-1},G_q)=\frac12\sum_\vartheta(2-m_\vartheta)$ (if $h$ has no zeros, both sides are $0$).
+Therefore
+\[
+2\pW(G_0,G_1)\ge\sum_\vartheta\bigl(2-m_\vartheta+2\min(q-1,m_\vartheta-1)\bigr)
+=\sum_\vartheta\chi_q(m_\vartheta).\qedhere
+\]
+\end{proof}
+
 \subsection{The boundary estimate}
 
 Recall $\Phi_0(\theta)=(\B U_n)(\cos\theta,\sin\theta)$ and put $g(\theta)=U_n(\cos\theta,\sin\theta)$, so that $U_n=u_g$. By
@@ -816,77 +921,22 @@ Recall $\Phi_0(\theta)=(\B U_n)(\cos\theta,\sin\theta)$ and put $g(\theta)=U_n(\
 on which $U_n$ vanishes, and $g$ vanishes to order $m_\ell$ at both angles of $\ell$ (\cref{sec:halfbranches}).
 
 \begin{proposition}[Boundary estimate]\label{prop:boundary}
-If $n\ge2d-1$, then
+For every $n\ge d$,
 \[
-\Wd(\Phi_0)\ \ge\ -d+\sum_{\ell:\ m_\ell\le d}m_\ell+\sum_{\ell:\ m_\ell>d}(2d-m_\ell).
+\Wd(\Phi_0)\ \ge\ -d+\sum_{\ell}\chi_d(m_\ell)\ =\ -d+\sum_{\ell:\ m_\ell\le d}m_\ell+\sum_{\ell:\ m_\ell>d}(2d-m_\ell).
 \]
 \end{proposition}
-\begin{proof}
-By \cref{thm:angularchain}, $\Phi_0=a_d\cdot(R^\theta_0g+iC^\theta R^\theta_1g)$, and by \cref{lem:atop,lem:Wprops}(i),(iii),
-$\Wd(\Phi_0)=-d+\Wd(R^\theta_0g+iC^\theta R^\theta_1g)$.
-
-\emph{Step 1: a perturbation making all $R^\theta_jg$ nonzero.} The functions $R^\theta_jg$ can vanish identically (for
-an example with $d=2$ and $U_n=(2x^2+y^2)^{n/2}$ see \cref{rem:degenerate}), so we perturb $g$. Let $Z$ be the finite set of
-real zeros (in a period) of $g$ and of $\Phi_0$, and let $N_0$ be an integer larger than $d$ plus all orders of these
-zeros. Choose $\theta_*\notin Z$. For each $j$, $(R^\theta_jP)(\theta_*)$ is a linear function of the vector
-$(P(\theta_*),\dots,P^{(d)}(\theta_*))\in\R^{d+1}$ whose coefficient of $P^{(d-j)}(\theta_*)$ is $1$; so the vectors on which some
-$(R^\theta_jP)(\theta_*)$ vanishes form a finite union of hyperplanes, and we may fix a vector $\mathbf c$ outside it. There is a
-real trigonometric polynomial $P$ with $(P(\theta_*),\dots,P^{(d)}(\theta_*))=\mathbf c$ and with a zero of order $\ge2N_0$ at every
-point of $Z$: take $P=P_0\cdot Q(\sin(\theta-\theta_*))$ with $P_0=\prod_{\vartheta\in Z}(1-\cos(\theta-\vartheta))^{N_0}$ and a real polynomial
-$Q$ of degree $\le d$. Indeed $1-\cos(\theta-\vartheta)$ has a double zero at $\vartheta$; $P_0(\theta_*)\ne0$, so multiplying by $P_0$ is an
-invertible (triangular) map on the vectors of derivatives of order $\le d$ at $\theta_*$; and since
-$\sin(\theta-\theta_*)=(\theta-\theta_*)+O((\theta-\theta_*)^3)$, these vectors for the functions $Q(\sin(\theta-\theta_*))$ fill $\R^{d+1}$. Then
-$R^\theta_jP\not\equiv0$ for all $j$. Put $g_\eta=g+\eta P$ ($\eta\in\R$). For each $j$, $R^\theta_jg_\eta=R^\theta_jg+\eta R^\theta_jP$
-vanishes identically for at most one value of $\eta$. So for all but finitely many $\eta$, all $R^\theta_jg_\eta\not\equiv0$
-($0\le j\le d$).
-
-\emph{Step 2: the perturbation changes nothing that matters.} (a) For small $|\eta|$, $g_\eta$ has exactly the zeros of $g$,
-with the same orders: near $\vartheta\in Z$ with $g=(\theta-\vartheta)^m\hat g$, $\hat g(\vartheta)\ne0$, we have
-$g_\eta=(\theta-\vartheta)^m(\hat g+\eta(\theta-\vartheta)^{2N_0-m}\hat P)$ with $\hat P$ smooth, and the bracket stays nonzero near $\vartheta$;
-away from small intervals around $Z$, $|g|$ has a positive minimum.
-
-(b) Let $\Psi_\eta=R^\theta_0g_\eta+iC^\theta R^\theta_1g_\eta$ (holomorphically extended to a strip), so $\Psi_\eta=\Psi_0+\eta\Xi$ with
-$\Xi=R^\theta_0P+iC^\theta R^\theta_1P$, and $\Psi_0=\Phi_0/a_d$. We show $\Wd(\Psi_\eta)=\Wd(\Psi_0)$ for small $|\eta|$. The real
-zeros of $\Psi_0$ are real zeros of $\Phi_0$, hence lie in $Z$ (modulo $2\pi$). Choose $\theta_0\in\R$ not congruent modulo $2\pi$
-to any point of $Z$, so that $\Psi_0(\theta_0)\ne0$, and regard $Z$ as a subset of $(\theta_0,\theta_0+2\pi)$. Fix $\delta>0$ and
-$\eps>\delta$ such that \cref{lem:Wprops}(ii) applies to $F=\Psi_0$ with these $\theta_0$, $Z$ and $\eps'=\eps$, and such that on each closed disc
-$\overline{\Disk}_\vartheta=\{|\theta-\vartheta|\le2\delta\}$, $\vartheta\in Z$, we can write $\Psi_0=(\theta-\vartheta)^{\mu}\Psi_0^\flat$ with $\Psi_0^\flat$
-zero-free on $\overline{\Disk}_\vartheta$ ($\mu=\ord_\vartheta\Psi_0\ge0$). Since $P$ vanishes to order $\ge2N_0$ at $\vartheta$ and
-$R^\theta_0,R^\theta_1$ have degree $\le d$, $\Xi=(\theta-\vartheta)^{2N_0-d}\Xi^\flat$ with $\Xi^\flat$ holomorphic, and $2N_0-d>\mu$. Hence
-$\Psi_\eta=(\theta-\vartheta)^\mu\bigl(\Psi_0^\flat+\eta(\theta-\vartheta)^{2N_0-d-\mu}\Xi^\flat\bigr)$ on $\overline{\Disk}_\vartheta$, and for small $|\eta|$ the
-bracket has no zero there. Let $\mathcal K$ be the compact set of $\theta$ with $0\le\Im\theta\le\eps$,
-$\theta_0\le\Re\theta\le\theta_0+2\pi$, outside the open discs $|\theta-\vartheta|<\delta$. Then $\Psi_0\ne0$ on $\mathcal K$, so
-$|\Psi_0|\ge c>0$ there, and for $|\eta|\sup_{\mathcal K}|\Xi|<c$ also $\Psi_\eta\ne0$ on $\mathcal K$. Together: $\Psi_\eta$ has no
-zeros with $0<\Im\theta\le\eps$, its real zeros lie in $Z$ (in particular $\Psi_\eta(\theta_0)\ne0$), and \cref{lem:Wprops}(ii) applies to $\Psi_\eta$ with
-the same $\theta_0,Z,\delta,\eps$. On $\gamma_\delta$ we have $|\Psi_\eta-\Psi_0|<|\Psi_0|$ for small $|\eta|$ (on the half circles use the
-factorizations above), so by (W4) the windings along $\gamma_\delta$ agree, and hence $\Wd(\Psi_\eta)=\Wd(\Psi_0)$.
-
-Fix such an $\eta$ with all $R^\theta_jg_\eta\not\equiv0$, and write $g$ for $g_\eta$ from now on; by (a) the right side of the
-proposition is unchanged. Put $G_j=R^\theta_jg$ for $0\le j\le d$; then $G_d=g$, $G_{d-1}=g'+\alpha^\theta_dg$, and by
-\cref{lem:localformula,cor:posscale}(i), $\Wd(G_0+iC^\theta G_1)=\pW(G_0,C^\theta G_1)=\pW(G_0,G_1)$.
-
-\emph{Step 3: going down the chain.} By \eqref{eq:angularchain}, $G_{j-1}=G_j'+\alpha^\theta_jG_j-r^\theta_jG_{j+1}$ with
-$r^\theta_j>0$, for $1\le j\le d-1$. Apply \cref{lem:comparison} to $(u,v,w)=(G_{j-1},G_j,G_{j+1})$. Let $\vartheta$ be a zero of
-$g$ of order $m$. A monic operator of degree $e<m$ maps $g$ to a function vanishing at $\vartheta$ to order exactly $m-e$ (the
-term $g^{(e)}$ dominates). Hence if $d-j\le m-1$, then $\ord_\vartheta G_j=m-(d-j)\ge1$ and $\ord_\vartheta G_{j+1}=m-(d-j)+1$, so
-$\vartheta$ is counted in \cref{lem:comparison}. The number of $j\in\{1,\dots,d-1\}$ with $d-j\le m-1$ is $\min(d-1,m-1)$.
-Summing the inequalities of \cref{lem:comparison} over $j$,
-\[
-\pW(G_0,G_1)\ge\pW(G_{d-1},G_d)+\sum_{\vartheta}\min(d-1,m_\vartheta-1),
-\]
-the sum over the zeros of $g$ in a period, $m_\vartheta$ denoting the order of $\vartheta$. At the bottom, $G_{d-1}=g'+\alpha^\theta_dg$ has
-order $m-1$ at a zero of order $m$, and $G_{d-1}g=mc^2(\theta-\vartheta)^{2m-1}+\dots$ ($c\ne0$) has half-jump $1$; so
-$e_\vartheta(G_{d-1},g)=1-(m-1)$ and $\pW(G_{d-1},G_d)=\frac12\sum_\vartheta(2-m_\vartheta)$ (if $g$ has no zeros, both sides are $0$).
-Therefore
-\[
-2\pW(G_0,G_1)\ge\sum_\vartheta\bigl(2-m_\vartheta+2\min(d-1,m_\vartheta-1)\bigr)
-=\sum_\vartheta\begin{cases}m_\vartheta,&m_\vartheta\le d,\\2d-m_\vartheta,&m_\vartheta>d.\end{cases}
-\]
-Each line $\ell$ contributes two zeros of order $m_\ell$. This proves the proposition.
+The proof for $n\ge2d-1$ is given now; the case $d\le n\le2d-2$ needs the results of
+\cref{sec:kernel,sec:rolle} and is completed in \cref{sec:lowboundary}.
+\begin{proof}[Proof for $n\ge2d-1$]
+By \cref{thm:angularchain}, $\Phi_0=a_d\cdot(R^\theta_0g+iC^\theta R^\theta_1g)$ with a complete chain $R^\theta_0,\dots,R^\theta_d$, and by
+\cref{lem:atop,lem:Wprops}(i),(iii), $\Wd(\Phi_0)=-d+\Wd(R^\theta_0g+iC^\theta R^\theta_1g)$. \Cref{prop:chainestimate} with $q=d$,
+$Q_j=R^\theta_j$, $C=C^\theta$ and $h=g$ gives $\Wd(R^\theta_0g+iC^\theta R^\theta_1g)\ge\frac12\sum_\vartheta\chi_d(\ord_\vartheta g)$. Each
+line $\ell$ contributes two zeros of $g$ of order $m_\ell$. This proves the proposition.
 \end{proof}
 
 \begin{remark}\label{rem:degenerate}
-The perturbation in Step 1 is needed. Let $d=2$, $\beta_1=0$ and $\beta_2=-\frac13$, so that $\B=\dz(\dz-\frac13\dzb)$ and
+The perturbation in Step 1 of the proof of \cref{prop:chainestimate} is needed. Let $d=2$, $\beta_1=0$ and $\beta_2=-\frac13$, so that $\B=\dz(\dz-\frac13\dzb)$ and
 $s(t)=\frac16(t+i)(t+2i)$, and let $U=(2x^2+y^2)^{n/2}$ with $n\ge4$ even. Then
 $\Im(s'/s)=-\frac{3t^2+6}{(t^2+1)(t^2+4)}$ and $\Im(s''/s)=-\frac{6t}{(t^2+1)(t^2+4)}$. By \eqref{eq:Top},
 $\Top=D^2-N\frac{s'}sD+\frac{N(N+1)}2\frac{s''}{s}$, so
@@ -978,13 +1028,15 @@ By \cref{prop:angularAP}, $\ind_0\B U\ge\Wd(\Phi_0)$, since all $\nu_k\ge0$; by 
 \end{proof}
 
 \begin{remark}\label{rem:ThmAhigh}
-When $n\ge2d-1$, \cref{prop:angularAP,prop:boundary} give
-$\ind_0\B U\ge-d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}(2d-m_\ell)$. This proves Theorem A if no line has multiplicity
-$m_\ell>2d$, and Theorem B if all $m_\ell\le d$, because each ray of a line $\ell$ carries at most $m_\ell$ real roots of $U$, so
-that $b(U)\le\sum_\ell m_\ell$ (\cref{def:bU}). Thus Part~II alone proves both theorems except when some line has multiplicity
-$m_\ell>d$. In general the terms $2d-m_\ell$ can be negative, and they must be compensated by the numbers $\nu_k$ of zeros in
-the upper half discs at the angles of the lines with $m_\ell>d$ (there $\Phi_0$ has a zero of order $m_\ell-d$ by
-\cref{lem:orderPhi0}, so these $m_\ell-d$ zeros of $\Phi_\rho$ are split between the upper and the lower half disc). Part~III
-shows that sufficiently many of them lie in the upper half disc. Theorem A for $n\ge2d-1$ is therefore proved together with
-Theorem B in \cref{sec:assembly} (it is the case $b(U)\ge0$ of Theorem B).
+For every $n>d$, \cref{prop:angularAP,prop:boundary} give
+$\ind_0\B U\ge-d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}(2d-m_\ell)$ (for $d\le n\le2d-2$ this uses the results of
+\cref{sec:kernel,sec:rolle,sec:lowboundary} below). This proves Theorem A if no line has multiplicity $m_\ell>2d$, and Theorem B
+if all $m_\ell\le d$, because each ray of a line $\ell$ carries at most $m_\ell$ real roots of $U$, so that $b(U)\le\sum_\ell m_\ell$
+(\cref{def:bU}). Thus Part~II alone proves both theorems except when some line has multiplicity $m_\ell>d$. (If $n\le2d-2$, a
+line with $m_\ell>d$ has $m_\ell\le n\le2d-2$, so then the terms $2d-m_\ell$ are positive and Theorem A follows from Part~II
+alone; this is also the content of the elementary argument above.) In general the terms $2d-m_\ell$ can be negative, and for
+Theorem B they must be compensated by the numbers $\nu_k$ of zeros in the upper half discs at the angles of the lines with
+$m_\ell>d$ (there $\Phi_0$ has a zero of order $m_\ell-d$ by \cref{lem:orderPhi0}, so these $m_\ell-d$ zeros of $\Phi_\rho$ are split
+between the upper and the lower half disc). Part~III shows that sufficiently many of them lie in the upper half disc. Theorem A
+for $n\ge2d-1$ is therefore proved together with Theorem B in \cref{sec:assembly} (it is the case $b(U)\ge0$ of Theorem B).
 \end{remark}

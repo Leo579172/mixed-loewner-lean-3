@@ -1,68 +1,40 @@
-import MixedLoewner.MainProofs
-import MixedLoewner.PolynomialBranchUniqueness
+import MixedLoewner.Proofs
 import MixedLoewner.BranchNumberParity
+import Lean.Util.CollectAxioms
 
-open MixedLoewner.Analytic
+/-! Print the exact public statements, check that the endpoints have exactly
+these types, and FAIL if an endpoint depends on any axiom other than
+propext, Classical.choice and Quot.sound. The full project audit is in
+VerifyAll.lean. -/
 
 #print MixedLoewner.TheoremA
-#check MixedLoewner.MainTheorems.theoremA
-#print axioms MixedLoewner.MainTheorems.theoremA
-
 #print MixedLoewner.TheoremB
-#check MixedLoewner.MainTheorems.theoremB
-#print axioms MixedLoewner.MainTheorems.theoremB
 
-#check MixedLoewner.existsUnique_effectiveInput
-#print axioms MixedLoewner.existsUnique_effectiveInput
-#check MixedLoewner.HasEffectiveInput.analyticAt_and_mixed_eq
-#check MixedLoewner.branchNumber_congr_germ
-#check MixedLoewner.branchNumber_eq_zero_of_isolatedZero
-#print axioms MixedLoewner.branchNumber_eq_zero_of_isolatedZero
+#check (MixedLoewner.MainTheorems.theoremA : MixedLoewner.TheoremA)
+#check (MixedLoewner.MainTheorems.theoremB : MixedLoewner.TheoremB)
 
-#check MixedLoewner.Characteristic.axisRealCount_eq_of_sheared_germs
-#print axioms MixedLoewner.Characteristic.axisRealCount_eq_of_sheared_germs
-#check MixedLoewner.existsUnique_realRayCount
-#print axioms MixedLoewner.existsUnique_realRayCount
-#check MixedLoewner.HasRealRayCount.unique
-#print axioms MixedLoewner.HasRealRayCount.unique
-#check MixedLoewner.totalRealHalfBranches_eq_of_preparation
-#print axioms MixedLoewner.totalRealHalfBranches_eq_of_preparation
-#check MixedLoewner.branchNumber_eq_nat_of_effectiveInput
-#print axioms MixedLoewner.branchNumber_eq_nat_of_effectiveInput
-#check MixedLoewner.HasEffectiveHalfBranchCount.unique
-#print axioms MixedLoewner.HasEffectiveHalfBranchCount.unique
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let endpoints : List (Name × Name) := [
+    (``MixedLoewner.MainTheorems.theoremA, ``MixedLoewner.TheoremA),
+    (``MixedLoewner.MainTheorems.theoremB, ``MixedLoewner.TheoremB)]
+  for (thm, stmt) in endpoints do
+    let some ci := env.find? thm | throwError "Missing endpoint {thm}"
+    unless ci.isTheorem do throwError "{thm} is not a theorem"
+    unless ci.type == mkConst stmt do
+      throwError "{thm} does not have type {stmt} syntactically: {ci.type}"
+    let (_, st) := ((CollectAxioms.collect thm).run env).run {}
+    for ax in st.axioms do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom dependency of {thm}: {ax}"
+    logInfo m!"{thm} : {stmt}; axioms {st.axioms}"
 
-example : MixedIndexBound := analytic_mixed_loewner
-example : PureIndexBound := pure_of_mixed analytic_mixed_loewner
-
-example (d : ℕ) (hd : 1 ≤ d) (U : ℂ → ℝ) (bs : List ℂ)
-    (deg : bs.length = d) (hU : AnalyticAt ℝ U 0)
-    (admissible : ∀ β ∈ bs, ‖β‖ < 1) (isolated : IsolatedZero (mixed bs (asComplex U))) :
-    ∃! i : ℤ, HasLocalIndex (mixed bs (asComplex U)) i ∧ -(d : ℤ) ≤ i :=
-  mixed_loewner_index d hd U bs deg hU admissible isolated
-
-#check @mixed_loewner_index
-#check @conjugate_mixed_loewner_index
-#check @MixedLoewner.Characteristic.all_order_branch_index
-#print axioms analytic_mixed_loewner
-#print axioms mixed_loewner_index
-#print axioms conjugate_mixed_loewner_index
-#print axioms MixedLoewner.Characteristic.all_order_branch_index
-
-open MixedLoewner.MainTheorems
-
-#print MixedLoewner.AnalyticPureBound
-#check pure_analytic
-#print axioms pure_analytic
-
-#print MixedLoewner.AnalyticMixedBound
-#check mixed_analytic
-#print axioms mixed_analytic
-
-#print MixedLoewner.PolynomialBranchBound
-#check polynomial_branches
-#print axioms polynomial_branches
-
-#print MixedLoewner.Analytic.HomogeneousPolynomialIndexBound
-#check homogeneous_polynomial
-#print axioms homogeneous_polynomial
+-- Bridge lemmas from the proof-side branch number to the public statement.
+#check @MixedLoewner.realRayCount_iff
+#check @MixedLoewner.isRayCount_existsUnique
+#check @MixedLoewner.exists_tangentSupport
+#check @MixedLoewner.branchNumber_eq_halfBranchTotal
+#check @MixedLoewner.halfBranchTotal_eq_of_support
+#check @MixedLoewner.existsUnique_effectiveInput
+#check @MixedLoewner.theoremB_of_branchNumber

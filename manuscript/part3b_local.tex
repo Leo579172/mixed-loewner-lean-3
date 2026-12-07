@@ -2,7 +2,7 @@
 \section{\texorpdfstring{The sign of $Y$ at zeros of $H$: the first comparison}{The sign of Y at zeros of H: the first comparison}}\label{sec:firstcomparison}
 %======================================================================
 
-Throughout this section $(b,p)$ is a chart and $H=x^h(P+o(1))$ on it; by \cref{lem:Hchart}(i), $h\ge d-1$ and
+Throughout this section $(b,p)$ is a chart and $H=x^h(P+o(1))$ on it; by \cref{lem:Hchart}(i), $h\ge n-d$ and
 $h+p>0$.
 
 \subsection{Subtracting the matching characteristic sum}
@@ -52,9 +52,9 @@ $\sum_iw_i=1$. Hence $x^{-(h+p-1)}\sum_iw_ie_iSV_iA=(h+p)I-pvP+o(1)$, while $pvx
 
 \subsection{The three cases}
 
-Write $\Yop K_b=x^\omega(Q+o(1))$ on $(b,p)$ (if $K_b=0$ put $\omega=+\infty$, $Q=0$). Let $\varrho>0$ be larger than the moduli
+Write $\Yop K_b=x^\omega(Q+o(1))$ on $(b,p)$ (if $\Yop K_b\equiv0$ put $\omega=+\infty$, $Q=0$; see \cref{rem:residual}). Let $\varrho>0$ be larger than the moduli
 of all zeros of those of the polynomials $P$, $Q$, $Q'$ that are not identically zero (if $Q$ is constant, then $Q'=0$, and
-if $K_b=0$, then $Q=0$). Every use of Rouch\'e's theorem below concerns a limiting polynomial that is not identically zero. Every crossing arc lying over a finite point of $(b,p)$ lies over a zero of $P$, hence
+if $\Yop K_b\equiv0$, then $Q=0$). Every use of Rouch\'e's theorem below concerns a limiting polynomial that is not identically zero. Every crossing arc lying over a finite point of $(b,p)$ lies over a zero of $P$, hence
 over a point of $(-\varrho,\varrho)$. Let $\Cr _{(b,p)}$ be the sum of the crossing signs of these arcs, $\gamma=\sgn\lc P$, and
 for real $z$ let $\Cr _z$ be the sum of the crossing signs of the arcs lying over $z$.
 
@@ -129,7 +129,8 @@ $K_1=K_b-K_b^{[0]}$, $A_1=U-K_1$. Then on $(b,p)$, $A_1=x^{h+dp}(F_1+o(1))$ with
 $(h+p)F_1^{(d-1)}=C_1$.
 \end{lemma}
 \begin{proof}
-If $K_b^{[0]}=0$, then the leading coefficient $Q$ has no constant term (\cref{prop:components}(iv)), so case (c) means
+If $K_b^{[0]}=0$, then the leading coefficient $Q$ has no constant term (\cref{prop:components}(iv); the residual
+contributes only multiples of $v^{\bar r}$, and $\bar r\ge1$ when the residual is nonzero), so case (c) means
 $\omega>h+p-1$ and $q_0=0$; then $A_1=A$, $F_1=F$ and $(h+p)F^{(d-1)}=(h+p)I=C_1$. Otherwise write
 $(T^{d-1}K_b^{[0]})|_b=x^\sigma(f+o(1))$, $f\ne0$. By \cref{prop:components}(ii), $Z_{0,b}(K_b)=x^{\sigma-1}(\sigma f+o(1))$
 (note $\|p_0\|^2=1$, $\ff\sigma1=\sigma$), so the output exponent of $K_b^{[0]}$ is $\sigma-1\ge\omega\ge h+p-1$, i.e.\
@@ -150,9 +151,9 @@ $(b,p)$
 \[
 A=x^{h+dp}\bigl[F+o(1)\bigr],\qquad \Yop K=x^\omega\bigl[Q+o(1)\bigr]
 \]
-\textup{(}$F,Q$ polynomials, possibly zero; if $K=0$ we take $\omega=+\infty$ and omit the terms involving $Q$\textup{)}. Let
+\textup{(}$F,Q$ polynomials, possibly zero; if $\Yop K\equiv0$ we take $\omega=+\infty$ and omit the terms involving $Q$\textup{)}. Let
 $z\in\R$, let $b_*$ be a real Puiseux series with $b_*-b-zx^p=o(x^p)$, and let $K_*$ be a normalized characteristic sum with
-$(T^lK_*)|_{b_*}=(T^lU)|_{b_*}$ for $0\le l\le d-2$. Then for $1\le r\le d-1$,
+$(T^lK_*)|_{b_*}=(T^lU)|_{b_*}$ for $0\le l\le d-2$. Then for $1\le r\le\bar r$,
 \[
 Z_{r,b_*}(K_*)=x^{\mu_r}\bigl[c_rF^{(d-1-r)}(z)+o(1)\bigr]+x^{\omega-rp}\bigl[Q^{(r)}(z)+o(1)\bigr],
 \]
@@ -173,13 +174,13 @@ $\sigma_l=h+(d-l)p$: for $l<L_r$,
 \]
 while $\sigma_{L_r}=h+(r+1)p$ and $\sigma_{L_r}-2r-1=\mu_r$. So
 $Z_{r,b_*}(K_*-K)=x^{\mu_r}[\|p_r\|^2\ff{h+(r+1)p}{2r+1}F^{(d-1-r)}(z)+o(1)]$. The constant $c_r$ is positive because
-$h+(r+1)p>(d-1)+(r+1)\ge2r+1$.
+$h+(r+1)p>(n-d)+(r+1)\ge2r+1$, by \cref{lem:Hchart}(i), $p>1$ and $r\le\bar r\le n-d$.
 
 \emph{The second term.} On $(b,p)$, $T^a\Yop K=x^{\omega-ap}[Q^{(a)}+o(1)]$, so
 $(T^a\Yop K)|_{b_*}=x^{\omega-ap}[Q^{(a)}(z)+o(1)]$. By (Z2) with $\varsigma_a=\omega-ap$,
 $Z_{r,b_*}(K)-(T^r\Yop K)|_{b_*}=O(x^{\lambda'})$ with
 $\lambda'=\min_{a<r}\bigl(\omega-ap-(r-a)\bigr)=\min_{a<r}\bigl(\omega-rp+(r-a)(p-1)\bigr)>\omega-rp$.
-Hence $Z_{r,b_*}(K)=x^{\omega-rp}[Q^{(r)}(z)+o(1)]$.
+Hence $Z_{r,b_*}(K)=x^{\omega-rp}[Q^{(r)}(z)+o(1)]$. (If $\Yop K\equiv0$, then $Z_{r,b_*}(K)=0$ by (Z1).)
 \end{proof}
 
 \begin{remark}[Ties]\label{rem:ties}
@@ -191,20 +192,72 @@ does not give the order of $Z_{r,b_*}(K_*)$. This is why \cref{cor:rank}(a) assu
 \cref{cor:rank}(b) passes to the higher rank $k+s$, where the competing input exponent exceeds the surviving output
 exponent $\lambda-sp$ by at least $2s(p-1)$. On a finer chart of scale $q>p$, the ranks $r$ above the surviving rank $k$ have
 the additional gap $(r-k)(q-p)$; this gives part (ii) of the rank condition below, which concerns all finer charts.
+If $n\le2d-2$, the residual has the additional gap $(\bar r-k)(q-p)$ by \cref{lem:restransport} below; this gives part (iii).
 \end{remark}
 
+\begin{lemma}[Transport of the residual]\label{lem:restransport}
+In the situation of \cref{lem:transport} assume $n\le2d-2$, and let $K_*^{\mathrm{res}}$ be the residual of $K_*$ on $b_*$
+\textup{(}\cref{prop:components}\textup{)}. Then on every chart $(b_*,q)$ with $q>p$,
+\[
+\Yop K_*^{\mathrm{res}}=O\bigl(x^{\min(\mu_{\bar r},\ \omega-\bar rp)+\bar rq}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Recall $L_{\bar r}=d-1-\bar r\le d-2$. By definition, $K_*^{\mathrm{res}}$ solves the rank-$\bar r$ problem on $b_*$ with zero
+output data and input data $(T^lK_*)|_{b_*}=(T^lU)|_{b_*}=(T^lA)|_{b_*}+(T^lK)|_{b_*}$, $l\le L_{\bar r}$. By linearity
+(\cref{thm:Tr}(a)), $K_*^{\mathrm{res}}=R_A+R_K$, where $R_A$ and $R_K$ solve the rank-$\bar r$ problem on $b_*$ with zero
+output data and with input data $(T^lA)|_{b_*}$, resp.\ $(T^lK)|_{b_*}$, $l\le L_{\bar r}$. (These data are admissible:
+$(T^lK)|_{b_*}$ because $K$ is normalized, $(T^lU)|_{b_*}$ as in \cref{def:Kb}, and hence also their difference.) As in the
+proof of \cref{prop:components}(iii), for a characteristic sum $G$ the coefficient of $v^k$ in the chart expansion of $\Yop G$
+on $(b_*,q)$ is $(T^k\Yop G)|_{b_*}\,x^{qk}/k!$. As $R_A$ and $R_K$ have vanishing output restrictions of orders $<\bar r$, it
+suffices to show that for every $k\ge\bar r$
+\begin{equation}\label{eq:resk}
+(T^k\Yop R_A)|_{b_*}\,x^{qk}=O\bigl(x^{\mu_{\bar r}+\bar rq}\bigr),\qquad
+(T^k\Yop R_K)|_{b_*}\,x^{qk}=O\bigl(x^{\omega-\bar rp+\bar rq}\bigr).
+\end{equation}
+
+\emph{The part $R_A$.} As in the proof of \cref{lem:transport}, $(T^lA)|_{b_*}=O(x^{h+(d-l)p})$. Since $p>1$ and $l<d$, we have
+$h+(d-l)p+l>h+d\ge n\ge d+\bar r$ (\cref{lem:Hchart}(i)), so \cref{thm:Tr}(b) applies to each datum, and by linearity the
+$\phi_i$ of $R_A$ are $O(\xi^{E_A})$ with
+\[
+E_A=\min_{l\le L_{\bar r}}\bigl(h+(d-l)p+l\bigr)=h+(\bar r+1)p+L_{\bar r},
+\]
+the minimum being attained at $l=L_{\bar r}$ because $h+(d-l)p+l=h+dp-l(p-1)$ decreases in $l$. Hence
+$(T^k\Yop R_A)|_{b_*}=O(x^{E_A-d-k})$, and for $k\ge\bar r$
+\[
+E_A-d-k+qk\ \ge\ E_A-d+\bar r(q-1)=h+(\bar r+1)p-(2\bar r+1)+\bar rq=\mu_{\bar r}+\bar rq .
+\]
+
+\emph{The part $R_K$.} If $\Yop K\equiv0$, then $K$ itself solves the problem defining $R_K$, so $R_K=K$, $\Yop R_K\equiv0$,
+and there is nothing to prove. Otherwise put $D=K-R_K$; it solves the rank-$\bar r$ problem on $b_*$ with zero input data
+and output data $(T^a\Yop K)|_{b_*}$, $a<\bar r$. On $(b,p)$, $T^a\Yop K=x^{\omega-ap}[Q^{(a)}+o(1)]$ (\cref{lem:leadderiv}), so
+$(T^a\Yop K)|_{b_*}=O(x^{\omega-ap})$ for every $a\ge0$. By \cref{thm:Tr}(b) (if $\omega-ap$ is below the admissibility bound,
+the bound itself gives a stronger estimate, as in the proof of (Z2)), the $\phi_i$ of $D$ are $O(\xi^{E_D})$ with
+\[
+E_D=\min_{a<\bar r}\bigl(\omega-ap+d+a\bigr)=\omega+d-(\bar r-1)(p-1),
+\]
+the minimum being attained at $a=\bar r-1$. So $(T^k\Yop D)|_{b_*}=O(x^{E_D-d-k})$, and for $k\ge\bar r$
+\[
+E_D-d-k+qk\ \ge\ E_D-d+\bar r(q-1)=\omega-\bar rp+\bar rq+(p-1).
+\]
+On the other hand, for $k\ge\bar r$, $(T^k\Yop K)|_{b_*}\,x^{qk}=O(x^{\omega+k(q-p)})\subseteq O(x^{\omega-\bar rp+\bar rq})$
+because $q>p$. Since $R_K=K-D$, the second estimate in \eqref{eq:resk} follows.
+\end{proof}
+
 \begin{definition}[Rank condition]\label{def:rank}
-Let $(b_0,p_0)$ be a chart, $a\in\R$, $1\le L\le d-1$ and $c_0\in\{1,-1\}$. We say that \emph{$(L,c_0)$ is a rank condition
+Let $(b_0,p_0)$ be a chart, $a\in\R$, $1\le L\le r^*$ and $c_0\in\{1,-1\}$. We say that \emph{$(L,c_0)$ is a rank condition
 at $(b_0,p_0;a)$} if for every chart $(b_*,q)\in\mathrm{Ch}(b_0,p_0;a)$:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $Z_{L,b_*}(K_{b_*})\ne0$ and its leading coefficient has sign $c_0$;
-\item for every $r$ with $L<r\le d-1$: $\ord Z_{r,b_*}(K_{b_*})+rq>\ord Z_{L,b_*}(K_{b_*})+Lq$.
+\item for every $r$ with $L<r\le r^*$: $\ord Z_{r,b_*}(K_{b_*})+rq>\ord Z_{L,b_*}(K_{b_*})+Lq$;
+\item if $n\le2d-2$: the leading exponent on $(b_*,q)$ of $\Yop K^{\mathrm{res}}$, where $K^{\mathrm{res}}$ is the residual of
+$K_{b_*}$ on $b_*$, is $>\ord Z_{L,b_*}(K_{b_*})+Lq$ \textup{(}$+\infty$ allowed\textup{)}.
 \end{enumerate}
 \end{definition}
 
 In terms of \cref{prop:components}: on every chart $(b_*,q)\in\mathrm{Ch}(b_0,p_0;a)$, the rank-$L$ component of $K_{b_*}$ is
 nonzero, the leading coefficient of its $\Yop$ has sign $c_0$, and its output exponent is strictly smaller than that of
-every component of higher rank. Since $\mathrm{Ch}(b,p;z)\subseteq\mathrm{Ch}(b_0,p_0;a)$ for $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$:
+every component of higher rank and than the leading exponent of $\Yop$ of the residual. Since $\mathrm{Ch}(b,p;z)\subseteq\mathrm{Ch}(b_0,p_0;a)$ for $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$:
 
 \begin{lemma}[Inheritance]\label{lem:inherit}
 If $(L,c_0)$ is a rank condition at $(b_0,p_0;a)$ and $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$, then $(L,c_0)$ is a rank condition at
@@ -212,27 +265,31 @@ $(b,p;z)$ for every $z\in\R$.
 \end{lemma}
 
 \begin{corollary}[Producing rank conditions]\label{cor:rank}
-In the situation of \cref{lem:transport}, fix $1\le k\le d-1$, put $\lambda=\min(\mu_k,\omega-kp)$ and
+In the situation of \cref{lem:transport}, fix $1\le k\le r^*$, put $\lambda=\min(\mu_k,\omega-kp)$ and
 \[
 C=\one_{\mu_k=\lambda}\,c_kF^{(d-1-k)}+\one_{\omega-kp=\lambda}\,Q^{(k)} .
 \]
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item If $C(z)\ne0$, then $(k,\sgn C(z))$ is a rank condition at $(b,p;z)$.
-\item If $C(z)=0$, $\omega-kp=\lambda$, $R:=Q^{(k+1)}\ne0$, and $s:=1+\ord_zR$ satisfies $k+s\le d-1$, then
+\item If $C(z)=0$, $\omega-kp=\lambda$, $R:=Q^{(k+1)}\ne0$, and $s:=1+\ord_zR$ satisfies $k+s\le r^*$, then
 $(k+s,\sgn R^{(s-1)}(z))$ is a rank condition at $(b,p;z)$.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-Let $(b_*,q)\in\mathrm{Ch}(b,p;z)$ and $K_*=K_{b_*}$; it satisfies the hypothesis of \cref{lem:transport}. For $r\ge k$,
+Let $(b_*,q)\in\mathrm{Ch}(b,p;z)$ and $K_*=K_{b_*}$; it satisfies the hypothesis of \cref{lem:transport}. For $k\le r\le\bar r$,
 \[
 \mu_r=\mu_k+(r-k)(p-2)\ge\lambda-(r-k)p,\qquad \omega-rp=(\omega-kp)-(r-k)p\ge\lambda-(r-k)p,
 \]
-so $Z_{r,b_*}(K_*)=O(x^{\lambda-(r-k)p})$.
-(a) For $r=k$ the lemma gives $Z_{k,b_*}(K_*)=x^\lambda[C(z)+o(1)]$, nonzero with sign $\sgn C(z)$. For $r>k$,
-$\ord Z_{r,b_*}(K_*)+rq\ge\lambda-(r-k)p+rq=\lambda+kq+(r-k)(q-p)>\lambda+kq$.
+so $Z_{r,b_*}(K_*)=O(x^{\lambda-(r-k)p})$ for $k\le r\le\bar r$; and if $n\le2d-2$, the residual $K_*^{\mathrm{res}}$ of $K_*$ on $b_*$
+satisfies $\Yop K_*^{\mathrm{res}}=O(x^{\lambda-(\bar r-k)p+\bar rq})$ on $(b_*,q)$, by \cref{lem:restransport} and the case $r=\bar r$
+of the last display.
+(a) For $r=k$ the lemma gives $Z_{k,b_*}(K_*)=x^\lambda[C(z)+o(1)]$, nonzero with sign $\sgn C(z)$. For $k<r\le r^*$,
+$\ord Z_{r,b_*}(K_*)+rq\ge\lambda-(r-k)p+rq=\lambda+kq+(r-k)(q-p)>\lambda+kq$. If $n\le2d-2$, then $\bar r=r^*+1>k$, and the
+leading exponent of $\Yop K_*^{\mathrm{res}}$ is $\ge\lambda+kq+(\bar r-k)(q-p)>\lambda+kq$.
 (b) Let $L'=k+s$. Then $\omega-L'p=\lambda-sp$ and $\mu_{L'}\ge\lambda+s(p-2)=\lambda-sp+2s(p-1)>\lambda-sp$, so
-$Z_{L',b_*}(K_*)=x^{\lambda-sp}[Q^{(L')}(z)+o(1)]$, and $Q^{(L')}(z)=R^{(s-1)}(z)\ne0$. For $r>L'$,
-$\ord Z_{r,b_*}(K_*)+rq\ge\lambda-(r-k)p+rq=(\lambda-sp+L'q)+(r-L')(q-p)$, which exceeds $\lambda-sp+L'q$.
+$Z_{L',b_*}(K_*)=x^{\lambda-sp}[Q^{(L')}(z)+o(1)]$, and $Q^{(L')}(z)=R^{(s-1)}(z)\ne0$. For $L'<r\le r^*$, and for the residual
+with $r=\bar r>L'$ when $n\le2d-2$, the exponent to be compared is at least $\lambda-(r-k)p+rq=(\lambda-sp+L'q)+(r-L')(q-p)$,
+which exceeds $\lambda-sp+L'q$.
 \end{proof}
 
 %======================================================================
@@ -262,7 +319,7 @@ chart, over which fewer than $\nu$ crossing arcs lie.
 $\Cr _a\le \nu \le L$; in both cases \eqref{eq:signed} holds. So let $\nu \ge L+1\ge2$.
 
 \emph{Step 1: the separation chart.} Let $\mathcal A$ be the set of crossing arcs over $a$ and $(b,p)$ its separation chart;
-$(b,p)\in\mathrm{Ch}(b_0,p_0;a)$ by \cref{lem:sepchart}. Let $H=x^h(P+o(1))$ on $(b,p)$, so $h\ge d-1$. By
+$(b,p)\in\mathrm{Ch}(b_0,p_0;a)$ by \cref{lem:sepchart}. Let $H=x^h(P+o(1))$ on $(b,p)$, so $h\ge n-d$. By
 \cref{lem:packet}, the crossing arcs over finite points of $(b,p)$ are those of $\mathcal A$, so $\Cr _a=\Cr _{(b,p)}$ in the
 notation of \cref{prop:firstcomparison}; moreover $\deg P\equiv \nu $, $\gamma:=\sgn\lc P=\gamma_a$, and for each real $z$ the
 number $\nu _z$ of crossing arcs over $z$ on $(b,p)$ is $<\nu $. Let $m_z=\ord_zP$, $\gamma_z$ the right sign of $P$ at $z$ and
@@ -272,10 +329,12 @@ induction hypothesis:
 \text{for every rank condition }(L',c')\text{ at }(b,p;z):\qquad \Cr _z\le L'+\one_{m_z\equiv L'+1}\,\gamma_zc' .
 \end{equation}
 
-\emph{Step 2: the components of $K_b$.} Let $K_b=\sum_rK^{[r]}$ be the components on $b$, and for $0\le k\le L$ let
-$K_k=\sum_{r\ge k}K^{[r]}$ and $A_k=U-K_k$. Since $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$, the rank condition says that $K^{[L]}\ne0$ and
-that on $(b,p)$ its output exponent is smaller than that of every $K^{[r]}$ with $r>L$, and the leading coefficient of
-$\Yop K^{[L]}$ has sign $c_0$. Hence by \cref{prop:components}(iv), $\Yop K_k=x^{\omega_k}(Q_k+o(1))$ with
+\emph{Step 2: the components of $K_b$.} Let $K_b=\sum_{r\le r^*}K^{[r]}+K^{\mathrm{res}}$ be the decomposition of
+\cref{prop:components} on $b$, and for $0\le k\le L$ let $K_k=\sum_{k\le r\le r^*}K^{[r]}+K^{\mathrm{res}}$ and $A_k=U-K_k$; so
+$K_0=K_b$. Since $(b,p)\in\mathrm{Ch}(b_0,p_0;a)$, the rank condition says that $K^{[L]}\ne0$, that on $(b,p)$ its output
+exponent is smaller than that of every $K^{[r]}$ with $L<r\le r^*$ and than the leading exponent of $\Yop K^{\mathrm{res}}$,
+and that the leading coefficient of $\Yop K^{[L]}$ has sign $c_0$. Hence by \cref{prop:components}(iii), (iv) (whose proof
+applies verbatim to the partial sum $K_k$), $\Yop K_k=x^{\omega_k}(Q_k+o(1))$ with
 \begin{equation}\label{eq:Qk}
 Q_k=\sum_{k\le r\le L}q_{k,r}v^r,\qquad \deg Q_k\le L,\qquad\deg Q_k=L\ \Rightarrow\ \sgn\lc Q_k=c_0 .
 \end{equation}
@@ -378,7 +437,7 @@ u_k(z)\le\jump_z(C_kC)+r_z+\jump_z(CR)\qquad(z\in\R).
 $r_z=0$ then $\jump_z(CR)=0$; if $r_z\ge1$ then $r_z+\jump_z(CR)\ge0$.
 \item \emph{$z$ common, $C(z)=0$.} Let $m=m_z$. If $r_z<m+k$: since $\ord_zC_k=m+k$, $C'$ has order $r_z$ at $z$ with the
 leading coefficient of $R$; so $C$ has order $r_z+1$ and right sign $\tau=\sgn R^{(r_z)}(z)$, and $\jump_z(CR)=1$. Let
-$j=k+1+r_z$; then $j\le k+1+r_0\le L\le d-1$, and \cref{cor:rank}(b) (with $s=1+r_z$) shows that $(j,\tau)$ is a rank
+$j=k+1+r_z$; then $j\le k+1+r_0\le L\le r^*$, and \cref{cor:rank}(b) (with $s=1+r_z$) shows that $(j,\tau)$ is a rank
 condition at $(b,p;z)$. By \eqref{eq:IH}, $\Cr _z-j\le\one_{m\equiv j+1}\gamma_z\tau=\jump_z(C_kC)$, the last equality because
 $C_kC$ has order $m+k+r_z+1$ at $z$ and right sign $\gamma_z\tau$. Hence $u_k(z)=\Cr _z-k\le\jump_z(C_kC)+r_z+1$, which is
 \eqref{eq:drift}. If $r_z\ge m+k$: both jumps are $\ge-1$, and $u_k(z)=\Cr _z-k\le m-k\le r_z-2k\le r_z-2$ (using $\Cr _z\le \nu _z\le m$).
@@ -411,6 +470,20 @@ branch with \eqref{eq:signed}. Every use of \eqref{eq:IH} concerns a point $z$ o
 so the induction is legitimate.
 \end{proof}
 
+Rank conditions exist only for $L\le r^*$. For larger $L$ the conclusion of \cref{thm:signed} holds for a trivial reason,
+because few roots of $H$ lie near the ray:
+
+\begin{lemma}[High ranks]\label{lem:highrank}
+Let $(b_0,p_0)$ be a chart, $H=x^{h_0}(P_0+o(1))$ on it, $a\in\R$, and let $\nu$, $\Cr_a$, $\gamma_a$ be as in \cref{thm:signed}.
+Then \eqref{eq:signed} holds for every integer $L\ge n-d$ and every $c_0\in\{1,-1\}$.
+\end{lemma}
+\begin{proof}
+The crossing arcs over $a$ are distinct roots of $H$ near the ray, and by \eqref{eq:Hfact} there are $m-d\le n-d$ such roots,
+counted with repetition. So $\nu\le n-d\le L$. Since $\Cr_a$ is a sum of $\nu$ signs, $\Cr_a\le\nu$ and
+$\Cr_a\equiv\nu\pmod2$. If $\nu\equiv L\pmod2$, then $\Cr_a\le\nu\le L$. If $\nu\equiv L+1\pmod2$, then $\nu\ne L$, so
+$\nu\le L-1$ and $\Cr_a\le L-1\le L+\gamma_ac_0$. In both cases \eqref{eq:signed} holds.
+\end{proof}
+
 %======================================================================
 \section{Proof of the local estimate}\label{sec:R1}
 %======================================================================
@@ -433,7 +506,7 @@ $(b,p)$ are exactly the elements of $\mathcal G$. On $(b,p)$
 \[
 U=x^{h+dp}\bigl(g(v)+o(1)\bigr),\qquad g(v)=C\prod_{\eta\in\mathcal G}(v-a_\eta),\qquad C\in\R\setminus\{0\},
 \]
-where $a_\eta=\lim(\eta-b)x^{-p}$, and $H=x^h(g^{(d)}+o(1))$; in particular $h\ge d-1$, and exactly $s-d$ roots of $H$ lie
+where $a_\eta=\lim(\eta-b)x^{-p}$, and $H=x^h(g^{(d)}+o(1))$; in particular $h\ge n-d$, and exactly $s-d$ roots of $H$ lie
 over finite points of $(b,p)$.
 \end{lemma}
 \begin{proof}
@@ -449,7 +522,7 @@ $y-\eta=(b-\eta)(1+o(1))$ with $b-\eta=c_\eta x^{q_\eta}(1+o(1))$, $c_\eta\ne0$.
 Multiplying, the leading coefficient of $U$ on $(b,p)$ is a nonzero constant times $\prod_{\eta\in\mathcal G}(v-a_\eta)$; it is a
 real polynomial because $U(x,b+x^pv)$ is real for real $v$, and $\prod(v-a_\eta)$ is real because the $a_\eta$ form a
 conjugation-invariant list; so $C$ is real. Denote the leading exponent by $h+dp$. Since $\deg g=s>d$, $g^{(d)}\ne0$ and
-\cref{cor:Hlead} gives $H=x^h(g^{(d)}+o(1))$; so $h$ is also the leading exponent of $H$, and $h\ge d-1$ and the count of roots
+\cref{cor:Hlead} gives $H=x^h(g^{(d)}+o(1))$; so $h$ is also the leading exponent of $H$, and $h\ge n-d$ and the count of roots
 of $H$ follow from \cref{lem:Hchart}.
 \end{proof}
 
@@ -476,15 +549,22 @@ of the crossing arcs over $a$ add up to $\jump_ag^{(d)}$, so $\Cr _a=\sgn g^{(d-
 \end{proof}
 
 \begin{lemma}[Higher levels]\label{lem:higherlevel}
-If $j\ge2$ is least with $g^{(d-j)}(a)\ne0$, then $(j-1,\sgn g^{(d-j)}(a))$ is a rank condition at $(b,p;a)$, and therefore
+If $j\ge2$ is least with $g^{(d-j)}(a)\ne0$, then
 \[
 \Cr _a\le(j-1)+\one_{l\ \mathrm{odd}}\,\gamma_a\sgn g^{(d-j)}(a),\qquad l=\ord_ag^{(d-j+1)} .
 \]
+If moreover $j-1\le r^*$, then $(j-1,\sgn g^{(d-j)}(a))$ is a rank condition at $(b,p;a)$.
 \end{lemma}
 \begin{proof}
-Apply \cref{lem:transport} and \cref{cor:rank}(a) with $K=0$ (so $A=U$, $F=g$, $\omega=+\infty$) and $k=j-1$: then
-$\lambda=\mu_{j-1}$ and $C=c_{j-1}g^{(d-j)}$, with $C(a)\ne0$. Then \cref{thm:signed} applies at $(b,p;a)$, with $P_0=g^{(d)}$.
-The number $\nu $ of crossing arcs over $a$ satisfies $\nu \equiv\ord_ag^{(d)}=l-(j-1)$, so $\nu \equiv(j-1)+1$ if and only if $l$ is odd.
+The number $\nu $ of crossing arcs over $a$ satisfies $\nu \equiv\ord_ag^{(d)}=l-(j-1)$ (\cref{lem:Hchart}(iii)), so
+$\nu \equiv(j-1)+1$ if and only if $l$ is odd. So the inequality is \eqref{eq:signed} at $(b,p;a)$ with $P_0=g^{(d)}$, $L=j-1$
+and $c_0=\sgn g^{(d-j)}(a)$.
+
+If $j-1\le r^*$, apply \cref{lem:transport} and \cref{cor:rank}(a) with $K=0$ (so $A=U$, $F=g$, $\omega=+\infty$) and $k=j-1$:
+then $\lambda=\mu_{j-1}$ and $C=c_{j-1}g^{(d-j)}$, with $C(a)\ne0$. So $(j-1,\sgn g^{(d-j)}(a))$ is a rank condition at
+$(b,p;a)$, and \cref{thm:signed} gives the inequality.
+
+If $j-1>r^*$, then, since $j-1\le d-1$, we have $n\le2d-2$ and $j-1\ge r^*+1=n-d$; the inequality is \cref{lem:highrank}.
 \end{proof}
 
 \subsection{The derivative sum}
