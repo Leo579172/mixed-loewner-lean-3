@@ -18,13 +18,13 @@ $$
 **Theorem A.** If $BU$ has an isolated zero at the origin, then
 
 $$
-\operatorname{ind}_0(BU)\ge-d.
+\text{ind}_0(BU)\ge-d.
 $$
 
 **Theorem B.** Under the same hypotheses, write $U=\sum_{j\ge0}U_j$, where $U_j$ is a homogeneous polynomial of degree $j$. Let $n$ be the first degree for which $BU_n$ is not identically zero, and set $U^{\mathrm{eff}}=\sum_{j\ge n}U_j$. Then
 
 $$
-\operatorname{ind}_0(BU)\ge b(U^{\mathrm{eff}})-d.
+\text{ind}_0(BU)\ge b(U^{\mathrm{eff}})-d.
 $$
 
 Here $2b(U^{\mathrm{eff}})$ is the total multiplicity of the real zero half-branches of $U^{\mathrm{eff}}$ through the origin. An isolated real zero contributes no half-branches. The count is intrinsic, finite and even, so $b$ is a nonnegative integer.
@@ -38,17 +38,17 @@ $$
 \partial_{\bar z}=\tfrac12(\partial_x+i\partial_y).
 $$
 
-For a complex-valued field $F$ with an isolated zero at the origin, its index $\operatorname{ind}_0F$ is its winding number on a sufficiently small counterclockwise circle. Thus $z^m$ has index $m$, whereas $\bar z^{\,m}$ has index $-m$.
+For a complex-valued field $F$ with an isolated zero at the origin, its index $\text{ind}_0F$ is its winding number on a sufficiently small counterclockwise circle. Thus $z^m$ has index $m$, whereas $\bar z^{\,m}$ has index $-m$.
 
 **Loewner's analytic index conjecture** asserts that, for real-valued real analytic $U$ and $d\ge1$,
 
 $$
-\operatorname{ind}_0(\partial_{\bar z}^{\,d}U)\le d
+\text{ind}_0(\partial_{\bar z}^{\,d}U)\le d
 $$
 
 whenever the field has an isolated zero. The case $d=1$ concerns gradients. The case $d=2$ supplies the local index estimate used in the classical reduction of the analytic Carathéodory conjecture on umbilic points. That surface-geometric reduction is background, outside the Lean formalization here. See [Titus (1973), introduction](https://doi.org/10.1007/BF02392036) and [Gasull, §6.3, Problem 25](https://arxiv.org/abs/2012.02524).
 
-For real $U$, complex conjugation relates $\partial_z^dU$ and $\partial_{\bar z}^{\,d}U$ and reverses their indices. Loewner's inequality is therefore equivalent to $\operatorname{ind}_0(\partial_z^dU)\ge-d$.
+For real $U$, complex conjugation relates $\partial_z^dU$ and $\partial_{\bar z}^{\,d}U$ and reverses their indices. Loewner's inequality is therefore equivalent to $\text{ind}_0(\partial_z^dU)\ge-d$.
 
 In [§12, Remark 2 of his 1973 paper](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6153-11511_2006_Article_BF02392036.pdf#page=33), **Titus proposed a mixed-operator strengthening**, replacing the pure power by
 
