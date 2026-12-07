@@ -1,3 +1,4 @@
+import MixedLoewner.MainSheetDefinitions
 import MixedLoewner.NewtonPuiseux
 import MixedLoewner.FiniteContacts
 import Mathlib.Analysis.Analytic.Uniqueness
@@ -15,14 +16,6 @@ open Polynomial Filter Complex
 open scoped Topology ComplexConjugate
 namespace MixedLoewner.PuiseuxSheets
 
-structure System (f : ℂ → ℂ[X]) (n : ℕ) where
-  ramification : ℕ
-  positive : 0 < ramification
-  sheets : List (ℂ → ℂ)
-  length_eq : sheets.length = n
-  expansion : Fin sheets.length → FormalMultilinearSeries ℂ ℂ ℂ
-  convergent : ∀ i, HasFPowerSeriesAt (sheets.get i) (expansion i) 0
-  factors : ∀ᶠ t in 𝓝 0, f (t^ramification) = RamifiedFactorization.splitPolynomial sheets t
 
 /-- Monicity and the degree need only hold near zero. Polynomial
 representatives away from the center may be arbitrary. -/
@@ -54,7 +47,6 @@ theorem exists_system {f : ℂ → ℂ[X]} {n : ℕ}
 
 variable {f : ℂ → ℂ[X]} {n : ℕ}
 
-def System.coefficients (S : System f n) (i : Fin S.sheets.length) := (S.expansion i).coeff
 
 def System.values (S : System f n) (t : ℂ) : Multiset ℂ := (S.sheets.map fun h => h t : List ℂ)
 

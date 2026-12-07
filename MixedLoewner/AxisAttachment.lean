@@ -1,3 +1,4 @@
+import MixedLoewner.MainBranchPreparationDefinitions
 import MixedLoewner.SheetWindows
 import MixedLoewner.SpatialZeroExit
 import MixedLoewner.TotalRayCharge
@@ -14,9 +15,6 @@ open scoped Topology
 namespace MixedLoewner.PuiseuxSheets
 open Crossings
 
-def GermPair.axisMass (A : GermPair) := (A.P.system.contactPacket 0 (A.P.e+1)).card
-
-def GermPair.axisRealCount (A : GermPair) := (A.P.system.realPacket 0 (A.P.e+1)).card
 
 def GermPair.axisNode (A : GermPair) (h : A.cs.length < A.axisMass) : A.Node where
   b := 0

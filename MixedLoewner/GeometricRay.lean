@@ -1,3 +1,4 @@
+import MixedLoewner.MainBranchPreparationDefinitions
 import MixedLoewner.JointSheetFaces
 
 /-! # The ray estimate on jointly prepared actual input and projected germs
@@ -13,19 +14,6 @@ open scoped Topology
 namespace MixedLoewner.PuiseuxSheets
 open PolynomialSites
 
-structure GermPair where
-  input : ℂ × ℂ → ℂ
-  output : ℂ × ℂ → ℂ
-  P : PreparedGerm input
-  Q : PreparedGerm output
-  common : P.e = Q.e
-  analyticInput : AnalyticAt ℂ input (0,0)
-  analyticOutput : AnalyticAt ℂ output (0,0)
-  realInputGerm : ∀ᶠ z : ℝ × ℝ in 𝓝 (0,0), (input (embedPair z)).im = 0
-  realOutputGerm : ∀ᶠ z : ℝ × ℝ in 𝓝 (0,0), (output (embedPair z)).im = 0
-  cs : List ℝ
-  projection : Characteristic.directions (cs.map Characteristic.transDirection)
-    (realInput input) =ᶠ[𝓝 0] realInput output
 
 structure GermPair.Node (A : GermPair) where
   b : ℕ → ℝ

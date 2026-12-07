@@ -65,7 +65,11 @@ $|\mu|<1$, of the theory of quasiconformal mappings \cite{Ahlfors2006}. An opera
 $|a_j|>|b_j|$ is a nonzero constant multiple of an operator \eqref{eq:B} (divide by $\prod_ja_j$), and multiplying the output
 by a nonzero constant does not change any of the quantities studied below; so such operators are covered as well. It is
 natural to ask whether the second form of Loewner's conjecture holds for $\B$: if $\B u$ has an isolated zero at $0$, is its
-index at least $-d$? This is Theorem~A below.
+index at least $-d$? This question was first proposed by Titus, in Remark~2 of Section~12 of his paper on Loewner's
+conjecture \cite[\S12, Remark~2]{Titus1973}. There it is stated as ``another Loewner Conjecture'' for smooth functions, with
+the comment that it was unsettled and that an affirmative answer already for real analytic functions would be of use in
+differential geometry. The real analytic case is Theorem~A below; \cref{rem:titus} explains why Titus's formulation and
+Theorem~A are equivalent.
 
 A function $U$ defined near $0\in\R^2$ is \emph{real analytic} at $0$ if it is given near $0$ by a power series
 $\sum_{a,b\ge0}u_{ab}x^ay^b$ that converges absolutely in some neighbourhood of $0$; see \cref{sec:analytic} for the facts we
@@ -126,11 +130,16 @@ Let $U$ be real valued and real analytic near $0\in\R^2$ and suppose that $\B U$
 \end{theoremA}
 
 \begin{theoremB}
-In the situation of Theorem~A, let $n$ and $U^{\mathrm{eff}}=\sum_{j\ge n}U_j$ be as in \cref{lem:Mexists}. If $n\ge 2d-1$, then
+In the situation of Theorem~A, let $n$ and $U^{\mathrm{eff}}=\sum_{j\ge n}U_j$ be as in \cref{lem:Mexists}. Then
 \[
 \ind_0 \B U\ \ge\ b(U^{\mathrm{eff}})-d .
 \]
 \end{theoremB}
+
+There is no restriction on the effective degree $n$. (An isolated zero at $0$ forces $n>d$, see \cref{rem:homogeneous}.)
+For $n\ge2d-1$ the proof uses Parts II and III; the range $d<n\le2d-2$ needs in addition
+\cref{sec:kernel,sec:rolle,sec:lowboundary}, which use the background of \cref{sec:ode,sec:rollePS}.
+
 
 After the normalization \eqref{eq:effective} the conclusion reads $\ind_0\B U\ge b(U)-d$; this is the form proved in
 \cref{sec:assembly}.
@@ -141,6 +150,143 @@ $\dzb^dU=\overline{\dz^dU}$; complex conjugation reverses winding numbers, so Th
 Loewner's conjecture $\ind_0(\dzb^dU)\le d$ of \cref{sec:loewnerconj}.
 \end{remark}
 
+\begin{remark}[Titus's formulation]\label{rem:titus}
+Theorem~A was first proposed by Titus in Remark~2 of Section~12 of \cite{Titus1973}. Titus writes $n$ for the order of the
+operator; here it is called $d$, because $n$ already denotes the effective degree of \cref{lem:Mexists}. In this notation
+Titus considers a homogeneous polynomial
+\begin{equation}\label{eq:titusL}
+\mathcal L(z,\bar z)=\sum_{\sigma=0}^{d}c_\sigma z^{d-\sigma}\bar z^{\,\sigma},\qquad c_\sigma\in\C,
+\end{equation}
+and the operator $\mathcal L(\dz,\dzb)$ obtained by substituting $\dz$ for $z$ and $\dzb$ for $\bar z$. He interprets
+$\mathcal L$ as a map of the real projective line $P(\R)$ (the set of lines through $0$ in $\R^2$) to itself and denotes its
+topological degree by $\delta\mathcal L$. Writing $\mathcal L=c\,(A+iB)$ with $c\in\C$ and real polynomials $A(x,y)$,
+$B(x,y)$, he states that ``with a little algebra'' one can establish that $\delta\mathcal L=-d$ holds if and only if
+\begin{equation}\label{eq:titusfactor}
+\mathcal L(z,\bar z)=\prod_{\sigma=1}^{d}\bigl(a_\sigma z+b_\sigma\bar z\bigr),\qquad a_\sigma,b_\sigma\in\C,\quad
+a_\sigma\bar a_\sigma-b_\sigma\bar b_\sigma>0,
+\end{equation}
+and if and only if the polynomial $B(x,1)$ separates $A(x,1)$ positively (an interlacing condition on real roots, of the
+Hermite--Biehler type met in \cref{sec:operator}). His ``other Loewner Conjecture'' then reads: \emph{if $u\in C^\infty(D,\R)$,
+where $D$ is the closed unit disc, $\delta\mathcal L=-d$, and $\mathcal L(\dz,\dzb)u$ has an isolated singular point at the
+origin, then}
+\begin{equation}\label{eq:titusconj}
+\Omega_0\,\mathcal L(\dz,\dzb)u\ \ge\ -d .
+\end{equation}
+He adds that this conjecture is unsettled, and that an affirmative answer even for real analytic $u$ would be of considerable
+use for differential geometric conjectures. Titus's formulation differs from the present one in four respects.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The index.} $\Omega_0F$ is Titus's notation for the index at the origin of a planar vector field $F$, with the
+plane identified with $\C$ in its standard orientation and circles oriented counterclockwise. This is $\ind_0F$ of
+\cref{def:index}. The sign convention is the same as in Theorem~A: Titus's main result, his ``Dual Theorem'', is a lower
+bound $\Omega_0\dz^du\ge-d+(\dots)$ for the pure power $\dz^d$, which is the case $\mathcal L=z^d$ of \eqref{eq:titusconj}
+and the case $\beta_1=\dots=\beta_d=0$ of Theorem~A (\cref{rem:purepower}).
+\item \emph{Operator form.} By \cref{lem:titus}(iii) below, the operators $\mathcal L(\dz,\dzb)$ with $\mathcal L$ as in
+\eqref{eq:titusfactor} are exactly the nonzero constant multiples $c\B$ of the operators \eqref{eq:B}, with
+$\beta_\sigma=b_\sigma/a_\sigma$. The condition $a_\sigma\bar a_\sigma-b_\sigma\bar b_\sigma>0$ says $|a_\sigma|>|b_\sigma|$,
+that is, $|\beta_\sigma|<1$.
+\item \emph{Orientation and conjugation in the degree condition.} The factorization \eqref{eq:titusfactor} singles out the
+class of operators of Theorem~A. If the degree of the map $P(\R)\to P(\R)$ induced by $\mathcal L$ is computed literally, with
+the orientation of $P(\R)$ induced by that of the plane, then by \cref{lem:titus}(i),(ii) the polynomials
+\eqref{eq:titusfactor} have degree $+d$, and the polynomials of degree $-d$ are the products $\prod(a_\sigma z+b_\sigma\bar z)$
+with $|b_\sigma|>|a_\sigma|$. The value $-d$ is instead the degree of the \emph{symbol} of the operator. On a plane wave
+$e^{i(\xi x+\eta y)}$, with $\zeta=\xi+i\eta$, the operators $\dz$ and $\dzb$ act as multiplication by $\frac i2\bar\zeta$ and
+$\frac i2\zeta$, so the symbol of $\mathcal L(\dz,\dzb)$ is $(\frac i2)^d\mathcal L(\bar\zeta,\zeta)$. In it $z$ is replaced by
+the conjugate variable $\bar\zeta$, and conjugating the variable reverses the direction in which the unit circle is traversed,
+which changes the sign of the degree. The literal reading cannot be the intended one: for $\mathcal L=\bar z^{\,d}$, which
+has literal degree $-d$, and $u=\Re(z^{3d})=\frac12(z^{3d}+\bar z^{\,3d})$, one has
+$\mathcal L(\dz,\dzb)u=\dzb^du=\frac{(3d)!}{2(2d)!}\bar z^{\,2d}$, which has an isolated zero of index $-2d<-d$. So
+\eqref{eq:titusconj} is to be read for the class \eqref{eq:titusfactor}, which contains Titus's own case $\mathcal L=z^d$.
+The separation condition is a third description of the same class and is not needed below.
+\item \emph{Hypotheses.} Titus asks for $u$ smooth on the closed unit disc $D$, while Theorem~A asks for $U$ real analytic
+near $0$. The index is defined by small circles, so the size of the domain plays no role (\cref{lem:titus}(iv)), and
+Theorem~A is exactly the real analytic case of Titus's conjecture, the case he singles out as useful. The smooth case is not
+covered: the smooth counterexamples to Loewner's conjecture reported by Ando and Umehara \cite{AndoUmehara2026}, which are
+flat at the origin, give, after complex conjugation as in \cref{rem:purepower}, counterexamples to \eqref{eq:titusconj} for
+$\mathcal L=z^d$.
+\end{enumerate}
+\end{remark}
+
+The following lemma supplies the facts used in \cref{rem:titus}. For a homogeneous polynomial \eqref{eq:titusL} put
+$q(t)=\sum_{\sigma=0}^dc_\sigma t^\sigma$, a polynomial in one variable of degree at most $d$. Treating $z$ and $\bar z$ as
+independent variables $Z$ and $W$, one has $\mathcal L(Z,W)=Z^dq(W/Z)$ for $Z\neq0$; in particular $q(t)=\mathcal L(1,t)$.
+
+\begin{lemma}\label{lem:titus}
+Let $d\ge1$ and let $\mathcal L\neq0$ be as in \eqref{eq:titusL}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathcal L(z,\bar z)$ has no zero on the unit circle if and only if $q$ has none there. In that case let $N$ be the
+number of zeros of $q$ in the open unit disc, counted with their orders, and let $w(\mathcal L)$ be the winding number of
+$\theta\mapsto\mathcal L(e^{i\theta},e^{-i\theta})$, $\theta\in[0,2\pi]$. Then $w(\mathcal L)=d-2N$, and $w(\mathcal L)$ is
+also the degree of the map $P(\R)\to P(\R)$ that sends the line through $z$ to the line through $\mathcal L(z,\bar z)$.
+\item $\mathcal L$ has a factorization \eqref{eq:titusfactor} with $|a_\sigma|>|b_\sigma|$ for all $\sigma$ if and only if
+$\mathcal L$ has no zero on the unit circle and $w(\mathcal L)=d$. It has a factorization $\prod_\sigma(a_\sigma z+b_\sigma\bar z)$
+with $|b_\sigma|>|a_\sigma|$ for all $\sigma$ if and only if $\mathcal L$ has no zero on the unit circle and $w(\mathcal L)=-d$.
+\item If \eqref{eq:titusfactor} holds, then $\mathcal L(\dz,\dzb)=c\,\B$ with $c=\prod_\sigma a_\sigma\neq0$ and
+$\beta_\sigma=b_\sigma/a_\sigma$, $|\beta_\sigma|<1$. Conversely every $\B$ in \eqref{eq:B} equals $\mathcal L(\dz,\dzb)$ for
+$\mathcal L=\prod_j(z+\beta_j\bar z)$, which satisfies \eqref{eq:titusfactor}.
+\item For a fixed $d\ge1$, Theorem~A holds if and only if \eqref{eq:titusconj} holds for every $\mathcal L$ as in
+\eqref{eq:titusfactor} and every real valued $u$ that is real analytic on a neighbourhood of $D$ and for which
+$\mathcal L(\dz,\dzb)u$ has an isolated zero at $0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $z=e^{i\theta}$ one has $z^{d-\sigma}\bar z^{\,\sigma}=e^{i(d-2\sigma)\theta}=e^{id\theta}\bigl(e^{-2i\theta}\bigr)^\sigma$, so
+\[
+\mathcal L(e^{i\theta},e^{-i\theta})=e^{id\theta}\,q\bigl(e^{-2i\theta}\bigr).
+\]
+As $\theta$ runs over $[0,2\pi]$, the point $e^{-2i\theta}$ runs over the whole unit circle; this gives the first claim. Assume
+now that $q$ has no zero on the unit circle. By (W1), $w(\mathcal L)=d+\wind\bigl(\theta\mapsto q(e^{-2i\theta})\bigr)$. On each of
+the intervals $[0,\pi]$ and $[\pi,2\pi]$ the point $e^{-2i\theta}$ goes once around the unit circle clockwise, so on each of
+them the increment of the argument of $q(e^{-2i\theta})$ is $-2\pi$ times the winding number of $s\mapsto q(e^{is})$,
+$s\in[0,2\pi]$ (traversing a path in the opposite direction negates the increment of the argument). By the argument principle
+\textup{(b)} of \cref{sec:winding} that winding number is $N$. Hence $\wind\bigl(\theta\mapsto q(e^{-2i\theta})\bigr)=-2N$ and
+$w(\mathcal L)=d-2N$.
+
+For the degree on $P(\R)$: since $\mathcal L(-z,-\bar z)=(-1)^d\mathcal L(z,\bar z)$, the line through $\mathcal L(z,\bar z)$
+depends only on the line through $z$, and the map $P(\R)\to P(\R)$ is well defined. Parametrize $P(\R)$ by the angle of a line
+modulo $\pi$, and let $\varphi$ be a continuous argument of $\theta\mapsto\mathcal L(e^{i\theta},e^{-i\theta})$ on $[0,2\pi]$
+(\cref{lem:arg}). The map sends the angle $\theta$ to the angle $\varphi(\theta)$ modulo $\pi$. As $\theta$ runs once around
+$P(\R)$, from $0$ to $\pi$, the image angle changes by $\varphi(\pi)-\varphi(0)$, so the degree is
+$(\varphi(\pi)-\varphi(0))/\pi$. Since $\mathcal L(e^{i(\theta+\pi)},e^{-i(\theta+\pi)})=(-1)^d\mathcal L(e^{i\theta},e^{-i\theta})$,
+the functions $\theta\mapsto\varphi(\theta+\pi)$ and $\theta\mapsto\varphi(\theta)+d\pi$ are continuous arguments of the same
+function on $[0,\pi]$. By \cref{lem:arg} they differ by a constant, so $\varphi(2\pi)-\varphi(\pi)=\varphi(\pi)-\varphi(0)$.
+Hence $2\pi\,w(\mathcal L)=\varphi(2\pi)-\varphi(0)=2(\varphi(\pi)-\varphi(0))$, and the degree equals $w(\mathcal L)$.
+
+(ii) Suppose $\mathcal L=\prod_\sigma(a_\sigma z+b_\sigma\bar z)$. Setting $Z=1$, $W=t$ gives $q(t)=\prod_\sigma(a_\sigma+b_\sigma t)$.
+If $|a_\sigma|>|b_\sigma|$ for all $\sigma$, each factor is either a nonzero constant ($b_\sigma=0$) or vanishes only at
+$t=-a_\sigma/b_\sigma$, which has modulus $>1$; so $q$ has no zero in the closed unit disc, and by (i) $\mathcal L$ has no zero
+on the circle and $w(\mathcal L)=d$. If $|b_\sigma|>|a_\sigma|$ for all $\sigma$, each factor vanishes at $-a_\sigma/b_\sigma$,
+which has modulus $<1$; so $q$ has $d$ zeros in the open disc and none on the circle, and $w(\mathcal L)=-d$.
+
+Conversely, suppose $\mathcal L$ has no zero on the unit circle. Let $k=\deg q$ and factor $q(t)=c_k\prod_{j=1}^k(t-t_j)$. Then,
+for $Z\neq0$,
+\[
+\mathcal L(Z,W)=Z^dq(W/Z)=c_k\,Z^{d-k}\prod_{j=1}^{k}\bigl(W-t_jZ\bigr),
+\]
+and since both sides are polynomials, this is an identity of polynomials. If $w(\mathcal L)=d$, then $N=0$ by (i), so
+$|t_j|>1$ for all $j$. The factors $Z$ (with $a=1$, $b=0$) and $W-t_jZ$ (with $a=-t_j$, $b=1$) all satisfy $|a|>|b|$; there are
+$d\ge1$ of them, and the constant $c_k\neq0$ can be absorbed into one of them by multiplying its $a$ and $b$ by $c_k$. This is
+a factorization \eqref{eq:titusfactor}. If $w(\mathcal L)=-d$, then $N=d$ by (i); since $N\le k\le d$, it follows that $k=d$
+and $|t_j|<1$ for all $j$, and the factors $W-t_jZ$ satisfy $|b|=1>|a|$.
+
+(iii) Constant coefficient operators commute, so substituting $\dz$ and $\dzb$ for $Z$ and $W$ respects sums and products of
+polynomials. Hence
+$\mathcal L(\dz,\dzb)=\prod_\sigma(a_\sigma\dz+b_\sigma\dzb)=\bigl(\prod_\sigma a_\sigma\bigr)\prod_\sigma(\dz+\beta_\sigma\dzb)$,
+where $a_\sigma\ne0$ because $|a_\sigma|>|b_\sigma|\ge0$. The converse is the case $a_\sigma=1$, $b_\sigma=\beta_\sigma$.
+
+(iv) Let $\mathcal L$ be as in \eqref{eq:titusfactor} and write $\mathcal L(\dz,\dzb)=c\B$ as in (iii). The functions $c\,\B u$
+and $\B u$ have the same zeros, and by (W2) the same index; so \eqref{eq:titusconj} for $\mathcal L$ and $u$ says exactly
+$\ind_0\B u\ge-d$. If Theorem~A holds, this inequality holds for every real valued $u$ that is real analytic near $D$, since
+such a $u$ is real analytic near $0$. Conversely, assume \eqref{eq:titusconj} for all such $\mathcal L$ and $u$, and let $U$ be
+real valued and real analytic near $0$, with an isolated zero of $\B U$ at $0$. Its power series converges for
+$x^2+y^2<r_0^2$ for some $r_0>0$; choose $0<r<r_0$ such that $\B U$ has no zero on $\{0<x^2+y^2\le r^2\}$, and put
+$v(x,y)=U(rx,ry)$. The power series of $v$ converges for $x^2+y^2<(r_0/r)^2$, so $v$ is real analytic on a neighbourhood of
+$D$. By the chain rule $\partial_xv=r(\partial_xU)(rx,ry)$ and $\partial_yv=r(\partial_yU)(rx,ry)$, hence $\dz v=r(\dz U)(rx,ry)$
+and $\dzb v=r(\dzb U)(rx,ry)$; applying this $d$ times gives $\B v(x,y)=r^d(\B U)(rx,ry)$. So $\B v$ has an isolated zero at
+$0$, and for small $\rho>0$ the curve $\theta\mapsto\B v(\rho\cos\theta,\rho\sin\theta)$ is $r^d$ times the curve
+$\theta\mapsto\B U(r\rho\cos\theta,r\rho\sin\theta)$. By (W2) and \cref{def:index}, $\ind_0\B v=\ind_0\B U$. Applying
+\eqref{eq:titusconj} to $v$ and $\mathcal L=\prod_j(z+\beta_j\bar z)$ gives $\ind_0\B U=\ind_0\B v\ge-d$, which is Theorem~A.
+\end{proof}
+
 \begin{remark}[The normalization is necessary]\label{rem:normalization}
 Discarding the homogeneous parts of degree $<n$ does not change $\B U$, but it can change the zero set of $U$ and hence the
 branch count. For $d\ge2$ let $\B=\dz^d$ and $U=x+(x^2+y^2)^d=x+z^d\bar z^{\,d}$. Then $\dz^dx=0$, so $n=2d$ and
@@ -150,7 +296,8 @@ For $U^{\mathrm{eff}}=|z|^{2d}$ we have $b(U^{\mathrm{eff}})=0$, in accordance w
 \end{remark}
 
 \begin{remark}[Sharpness]\label{rem:sharp}
-Both inequalities are attained: (i) and (ii) give equality in Theorem~B, and (iii) gives equality in Theorem~A.
+Both inequalities are attained: (i) and (ii) give equality in Theorem~B, in every degree $n>d$, and (iii) gives
+equality in Theorem~A.
 (i) Let $n>d$ and $U=\Re(z^n)=\frac12(z^n+\bar z^{n})$. Each factor $\dz+\beta\dzb$ sends $z^k$ to $kz^{k-1}$ and $\bar
 z^{\,k}$ to $\beta k\bar z^{\,k-1}$, so
 \[
@@ -203,15 +350,20 @@ $\theta\mapsto\Phi_0(\theta+i\eps)$, $0\le\theta\le2\pi$, for small $\eps>0$. Th
 where $\vartheta$ runs over the real zeros of $\Phi_0$ in one period and $\nu_\vartheta\ge0$ is the number of zeros of
 $\Phi_\rho$ in the upper half of a small disc around $\vartheta$.
 
-\item \emph{The homogeneous estimate} (\cref{sec:operator,sec:euclid,sec:determinants,sec:circle,sec:displaced}). If
-$n\ge2d-1$, then
+\item \emph{The homogeneous estimate}
+(\cref{sec:operator,sec:euclid,sec:determinants,sec:circle,sec:displaced,sec:kernel,sec:rolle,sec:lowboundary}). For every
+$n\ge d$,
 \[
 \Wd(\Phi_0)\ \ge\ -d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}(2d-m_\ell),
 \]
 where $\ell$ runs over the real lines through $0$ on which $U_n$ vanishes and $m_\ell$ is the multiplicity of $\ell$. The
 tool is a factorization of the angular form of $\B$ into a euclidean chain of real operators linked by recurrences with
 \emph{positive} coefficients. The positivity comes from Hankel determinants of a Pick function attached to the stable
-polynomial $s(t)=b(-t,1)$, where $b$ is the symbol of $\B$, and ultimately from sums of squares.
+polynomial $s(t)=b(-t,1)$, where $b$ is the symbol of $\B$, and ultimately from sums of squares. If $n\le2d-2$, the
+chain has only $N=n-d+1$ steps and ends with an operator of degree $d-N$. The solutions of that operator are the restrictions
+to the circle of the real homogeneous solutions $F$ of $\B F=0$ of degree $n$. They have few zeros (a Chebyshev property,
+which we derive from a lemma of P\'olya and Schoenberg), and a Rolle theorem on the circle for operators with this property,
+a special case of a theorem of Barner on convex curves, supplies the missing part of the estimate.
 
 \item \emph{The local estimate near a direction of high multiplicity}
 (\cref{sec:ray,sec:charts,sec:traces,sec:firstcomparison,sec:transport,sec:signed,sec:R1}). Let $\ell$ be a line with
@@ -224,7 +376,7 @@ zeros of $U$ on the segment, with multiplicity. Then
 2\nu_\vartheta=(m-d)-\Cr\qquad\text{and}\qquad \Cr\le d-r .
 \]
 \item \emph{Assembly} (\cref{sec:assembly}). Combining the three steps gives Theorem B. Since $b(U)\ge0$, Theorem B contains
-Theorem A when $n\ge2d-1$. When $d\le n\le2d-2$, Theorem A follows from Step 1, $\nu_\vartheta\ge0$, and the elementary
+Theorem A. When $d<n\le2d-2$, Theorem A also follows directly from Step 1, $\nu_\vartheta\ge0$, and the elementary
 estimate $\Wd(\Phi_0)\ge-(n-d)$ (\cref{prop:lowM}).
 \end{enumerate}
 Note that Step 3 is needed even for Theorem A when some line has multiplicity $m_\ell>2d$: then the terms $2d-m_\ell$ in
@@ -239,13 +391,20 @@ fixes the signs.
 
 \medskip
 \noindent\textbf{How the text is organized.}
-Part~I (\cref{sec:winding,sec:analytic,sec:jumps}) collects background: winding numbers, the argument principle and
-Rouch\'e's theorem, real analytic functions, the Weierstrass preparation theorem, Puiseux series and Puiseux's theorem
-(with proofs), and an elementary calculus of sign changes. Part~II
+Part~I (\cref{sec:winding,sec:analytic,sec:jumps,sec:ode,sec:rollePS}) collects background: winding numbers, the argument
+principle and Rouch\'e's theorem, real analytic functions, the Weierstrass preparation theorem, Puiseux series and Puiseux's
+theorem (with proofs), an elementary calculus of sign changes, and, for the low degrees only, linear differential equations
+and Wronskians, Rolle's theorem with multiplicities, and a lemma of P\'olya and Schoenberg on the real zeros of polynomials
+given by integrals (\cref{lem:PS}). Part~II
 (\cref{sec:operator,sec:euclid,sec:determinants,sec:circle,sec:displaced,sec:angularAP}) treats the homogeneous part
 $U_n$: stable polynomials and the Hermite--Biehler theorem, the Euclidean algorithm for differential operators and its
 determinants, the positivity of the remainders, the chain on the circle, the pair index and the comparison lemma, the
-angular argument principle, and the proof of Theorem A for $n\le2d-2$. Part~III
+angular argument principle, and the elementary proof of Theorem A for $n\le2d-2$.
+\Cref{sec:kernel,sec:rolle,sec:lowboundary}, at the end of Part~II, complete the homogeneous estimate for $d\le n\le2d-2$:
+the real homogeneous solutions of $\B F=0$ and the terminal operator of the chain, their Chebyshev property, a Rolle theorem
+on the circle, and the boundary estimate in low degrees. The Rolle theorem (\cref{prop:relrolle}) is a special case of
+Barner's theorem on flattening points of convex curves in projective space (\cref{rem:barner}); we prove it directly by
+induction on the degree. Part~III
 (\cref{sec:ray,sec:charts,sec:traces,sec:firstcomparison,sec:transport,sec:signed,sec:R1}) proves the local estimate.
 Part~IV (\cref{sec:assembly,sec:examples}) proves Theorem B and discusses examples.
 

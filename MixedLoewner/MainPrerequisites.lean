@@ -1,20 +1,22 @@
-import MixedLoewner.AnalyticBranchDefinitions
 import MixedLoewner.MainDefinitions
-import MixedLoewner.PolynomialBranchDefinitions
-import MixedLoewner.MainPolynomialMultiplicity
+import MixedLoewner.MainBranchDefinitions
 
-/-! # Definitions used in the main Loewner theorems
+/-! # Complete project definition dependencies of Theorems A and B
 
-* `MainDefinitions` defines the Wirtinger derivatives, their pure and mixed
-  products, an isolated zero, and the local index on counterclockwise circles.
-* `AnalyticBranchDefinitions` defines the effective input and the branch number
-  b of Theorem B for a real analytic germ.
-* `PolynomialBranchDefinitions` defines a polynomial on the real plane, its
-  first effective degree, and the real half-branch count of its effective input.
-  `BranchCountDefinitions` specifies how a real sheet contributes to that count.
-* `MainPolynomialDefinitions` realizes a homogeneous polynomial as the diagonal
-  of a real multilinear form and restricts it to the unit circle.
-  `MainPolynomialMultiplicity` counts its real zero directions with multiplicity.
+This is the entire public definition entry point. Its project-import closure
+consists of exactly these files:
 
-Open a name in `MainStatements` with **Go to Definition** to read its Lean definition.
+* `MainDefinitions` (imports only Mathlib): Wirtinger derivatives, mixed
+  products, isolated zero, small-circle winding, local index, effective degree.
+* `MainCoordinateDefinitions` (imports `MainDefinitions`): directional
+  derivatives, transverse shear, rotation, Cartesian restriction, `angle`.
+* `MainSheetDefinitions` (imports only Mathlib): analytic sheet systems,
+  contact packets, real sheets, `PreparedGerm`.
+* `MainBranchDefinitions` (imports the three files above): effective input,
+  `RealRayCount`, `IsRayCount`, `IsTangentSupport`, `halfBranchTotal`.
+
+No project proof module is imported anywhere in this closure. No branch count
+is defined by a fallback value, and the total is an ordinary finite sum.
+The capped contact order in `MainSheetDefinitions` uses `Nat.find` only to
+locate a first unequal coefficient, with the cap returned when none exists.
 -/

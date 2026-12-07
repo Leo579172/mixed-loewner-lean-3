@@ -1,0 +1,25 @@
+Compiling only the six statement modules in a fresh directory.
+Original project proof sources and olean paths are absent.
+CHECK MixedLoewner.MainDefinitions
+CHECK MixedLoewner.MainCoordinateDefinitions
+CHECK MixedLoewner.MainSheetDefinitions
+CHECK MixedLoewner.MainBranchDefinitions
+CHECK MixedLoewner.MainPrerequisites
+CHECK MixedLoewner.MainStatements
+MainStatements imports exactly 5 project definition modules and no proof modules.
+MixedLoewner.TheoremA : Prop
+MixedLoewner.TheoremB : Prop
+MixedLoewner.Analytic.dz (f : ℂ → ℂ) (z : ℂ) : ℂ
+MixedLoewner.Analytic.dbar (f : ℂ → ℂ) (z : ℂ) : ℂ
+MixedLoewner.Analytic.mixed : List ℂ → (ℂ → ℂ) → ℂ → ℂ
+MixedLoewner.Analytic.IsolatedZero (f : ℂ → ℂ) : Prop
+MixedLoewner.Analytic.circleWinding (f : ℂ → ℂ) (r : ℝ) (k : ℤ) : Prop
+MixedLoewner.Analytic.HasLocalIndex (f : ℂ → ℂ) (k : ℤ) : Prop
+MixedLoewner.Analytic.EffectiveDegree (p : FormalMultilinearSeries ℝ ℂ ℝ) (bs : List ℂ) (M : ℕ) : Prop
+MixedLoewner.HasEffectiveInput (U : ℂ → ℝ) (bs : List ℂ) (n : ℕ) (F : ℂ → ℝ) : Prop
+MixedLoewner.RealRayCount (F : ℂ → ℝ) (t : ℝ) (h : ℕ) : Prop
+MixedLoewner.IsRayCount (F : ℂ → ℝ) (r : ℝ → ℕ) : Prop
+MixedLoewner.IsTangentSupport (r : ℝ → ℕ) (T : Finset ℝ) : Prop
+MixedLoewner.halfBranchTotal (r : ℝ → ℕ) (T : Finset ℝ) : ℕ
+MixedLoewner.PuiseuxSheets.PreparedGerm (F : ℂ × ℂ → ℂ) : Type
+PASS: isolated public statements compiled; definition-boundary check passed.

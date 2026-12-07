@@ -5,9 +5,14 @@ def MixedLoewner.TheoremA : Prop :=
       bs.length = d →
         AnalyticAt ℝ U 0 →
           (∀ β ∈ bs, ‖β‖ < 1) →
-            IsolatedZero (mixed bs (asComplex U)) → ∃! k, HasLocalIndex (mixed bs (asComplex U)) k ∧ -↑d ≤ k
-MixedLoewner.MainTheorems.theoremA : MixedLoewner.TheoremA
-'MixedLoewner.MainTheorems.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+            MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) →
+              (∃! k,
+                  MixedLoewner.Analytic.HasLocalIndex
+                    (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) k) ∧
+                ∀ (k : ℤ),
+                  MixedLoewner.Analytic.HasLocalIndex
+                      (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) k →
+                    -↑d ≤ k
 def MixedLoewner.TheoremB : Prop :=
 ∀ (d : ℕ),
   1 ≤ d →
@@ -15,131 +20,48 @@ def MixedLoewner.TheoremB : Prop :=
       bs.length = d →
         AnalyticAt ℝ U 0 →
           (∀ β ∈ bs, ‖β‖ < 1) →
-            IsolatedZero (mixed bs (asComplex U)) →
-              ∀ (n : ℕ) (Ueff : ℂ → ℝ),
-                MixedLoewner.HasEffectiveInput U bs n Ueff →
-                  2 * d - 1 ≤ n →
-                    ∃! k, HasLocalIndex (mixed bs (asComplex U)) k ∧ MixedLoewner.branchNumber Ueff - ↑d ≤ ↑k
+            MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) →
+              (∃! nf, MixedLoewner.HasEffectiveInput U bs nf.1 nf.2) ∧
+                ∀ (n : ℕ) (Ueff : ℂ → ℝ),
+                  MixedLoewner.HasEffectiveInput U bs n Ueff →
+                    (∃! k,
+                        MixedLoewner.Analytic.HasLocalIndex
+                          (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) k) ∧
+                      (∃! r, MixedLoewner.IsRayCount Ueff r) ∧
+                        (∀ (r : ℝ → ℕ), MixedLoewner.IsRayCount Ueff r → ∃ T, MixedLoewner.IsTangentSupport r T) ∧
+                          ∀ (k : ℤ) (r : ℝ → ℕ) (T : Finset ℝ),
+                            MixedLoewner.Analytic.HasLocalIndex
+                                (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) k →
+                              MixedLoewner.IsRayCount Ueff r →
+                                MixedLoewner.IsTangentSupport r T → ↑(MixedLoewner.halfBranchTotal r T) / 2 - ↑d ≤ ↑k
+MixedLoewner.MainTheorems.theoremA : MixedLoewner.TheoremA
 MixedLoewner.MainTheorems.theoremB : MixedLoewner.TheoremB
-'MixedLoewner.MainTheorems.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
-MixedLoewner.existsUnique_effectiveInput {U : ℂ → ℝ} (ha : AnalyticAt ℝ U 0) (bs : List ℂ)
-  (hi : IsolatedZero (mixed bs (asComplex U))) : ∃! nf, MixedLoewner.HasEffectiveInput U bs nf.1 nf.2
-'MixedLoewner.existsUnique_effectiveInput' depends on axioms: [propext, Classical.choice, Quot.sound]
-MixedLoewner.HasEffectiveInput.analyticAt_and_mixed_eq {U F : ℂ → ℝ} {bs : List ℂ} {n : ℕ}
-  (h : MixedLoewner.HasEffectiveInput U bs n F) :
-  AnalyticAt ℝ F 0 ∧ mixed bs (asComplex F) =ᶠ[nhds 0] mixed bs (asComplex U)
-MixedLoewner.branchNumber_congr_germ {F G : ℂ → ℝ} (h : F =ᶠ[nhds 0] G) :
-  MixedLoewner.branchNumber F = MixedLoewner.branchNumber G
-MixedLoewner.branchNumber_eq_zero_of_isolatedZero {F : ℂ → ℝ} (hi : IsolatedZero (asComplex F)) :
-  MixedLoewner.branchNumber F = 0
-'MixedLoewner.branchNumber_eq_zero_of_isolatedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
-MixedLoewner.Characteristic.axisRealCount_eq_of_sheared_germs (A B : MixedLoewner.PuiseuxSheets.GermPair) (τ σ : ℝ)
-  {F : ℂ → ℝ}
-  (ha : MixedLoewner.PuiseuxSheets.realInput A.input =ᶠ[nhds 0] F ∘ ⇑(MixedLoewner.Characteristic.tangentShear τ))
-  (hb : MixedLoewner.PuiseuxSheets.realInput B.input =ᶠ[nhds 0] F ∘ ⇑(MixedLoewner.Characteristic.tangentShear σ)) :
-  A.axisRealCount = B.axisRealCount
-'MixedLoewner.Characteristic.axisRealCount_eq_of_sheared_germs' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-MixedLoewner.existsUnique_realRayCount {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ} (hp : HasFPowerSeriesAt U p 0)
-  (bs : List ℂ) (hd : 0 < bs.length) (hb : ∀ β ∈ bs, ‖β‖ < 1) {n : ℕ} (he : EffectiveDegree p bs n)
-  (hi : IsolatedZero (mixed bs (asComplex U))) (t : ℝ) :
-  ∃! h, MixedLoewner.HasRealRayCount (MixedLoewner.effectiveInput U p n) t h
-'MixedLoewner.existsUnique_realRayCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-MixedLoewner.HasRealRayCount.unique {F : ℂ → ℝ} {t : ℝ} {a b : ℕ} (ha : MixedLoewner.HasRealRayCount F t a)
-  (hb : MixedLoewner.HasRealRayCount F t b) : a = b
-'MixedLoewner.HasRealRayCount.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-MixedLoewner.totalRealHalfBranches_eq_of_preparation {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ} {bs : List ℂ}
-  {n : ℕ} (he : EffectiveDegree p bs n) {r : ℝ → ℕ}
-  (hr : MixedLoewner.Characteristic.ActualRayBranches U p bs (n - bs.length) r) (T : Finset ℝ)
-  (hT : ∀ (t : ℝ), t ∈ T ↔ t ∈ Set.Ioc 0 Real.pi ∧ MixedLoewner.SlopeOperator.angularInput (p n) t = 0) :
-  MixedLoewner.totalRealHalfBranches (MixedLoewner.effectiveInput U p n) = ∑ t ∈ T, (↑(r t) + ↑(r (t + Real.pi)))
-'MixedLoewner.totalRealHalfBranches_eq_of_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
-MixedLoewner.branchNumber_eq_nat_of_effectiveInput {U F : ℂ → ℝ} {bs : List ℂ} {n : ℕ}
-  (effective : MixedLoewner.HasEffectiveInput U bs n F) (hd : 0 < bs.length) (inside : ∀ a ∈ bs, ‖a‖ < 1)
-  (isolated : IsolatedZero (mixed bs (asComplex U))) : ∃ b, MixedLoewner.branchNumber F = ↑b
-'MixedLoewner.branchNumber_eq_nat_of_effectiveInput' depends on axioms: [propext, Classical.choice, Quot.sound]
-MixedLoewner.HasEffectiveHalfBranchCount.unique {P : MvPolynomial (Fin 2) ℝ} {bs : List ℂ} {n h k : ℕ}
-  (hh : MixedLoewner.HasEffectiveHalfBranchCount P bs n h) (hk : MixedLoewner.HasEffectiveHalfBranchCount P bs n k) :
-  h = k
-'MixedLoewner.HasEffectiveHalfBranchCount.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-mixed_loewner_index : ∀ (d : ℕ),
-  1 ≤ d →
-    ∀ (U : ℂ → ℝ) (bs : List ℂ),
-      bs.length = d →
-        AnalyticAt ℝ U 0 →
-          (∀ b ∈ bs, ‖b‖ < 1) →
-            IsolatedZero (mixed bs (asComplex U)) → ∃! i, HasLocalIndex (mixed bs (asComplex U)) i ∧ -↑d ≤ i
-conjugate_mixed_loewner_index : ∀ (d : ℕ),
-  1 ≤ d →
-    ∀ (U : ℂ → ℝ) (bs : List ℂ),
-      bs.length = d →
-        AnalyticAt ℝ U 0 →
-          (∀ b ∈ bs, ‖b‖ < 1) →
-            IsolatedZero (positiveMixed bs (asComplex U)) →
-              ∃! i, HasLocalIndex (positiveMixed bs (asComplex U)) i ∧ i ≤ ↑d
-@MixedLoewner.Characteristic.all_order_branch_index : ∀ {U : ℂ → ℝ} {p : FormalMultilinearSeries ℝ ℂ ℝ},
-  HasFPowerSeriesAt U p 0 →
-    ∀ (b : ℂ) (bs : List ℂ),
-      (∀ v ∈ b :: bs, ‖v‖ < 1) →
-        ∀ {M : ℕ},
-          EffectiveDegree p (b :: bs) M →
-            2 * (b :: bs).length - 1 ≤ M →
-              IsolatedZero (mixed (b :: bs) (asComplex U)) →
-                let d := (b :: bs).length;
-                ∃ k,
-                  HasLocalIndex (mixed (b :: bs) (asComplex U)) k ∧
-                    (∃ r, MixedLoewner.Characteristic.ActualRayBranches U p (b :: bs) (M - d) r) ∧
-                      ∀ (r : ℝ → ℕ),
-                        MixedLoewner.Characteristic.ActualRayBranches U p (b :: bs) (M - d) r →
-                          ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
-                            ∃ T,
-                              (∀ (t : ℝ),
-                                  t ∈ T ↔
-                                    t ∈ Set.Ioo 0 Real.pi ∧ MixedLoewner.SlopeOperator.angularInput (p M) (t + s) = 0) ∧
-                                ∑ t ∈ T, (↑(r (t + s)) + ↑(r (t + s + Real.pi))) ≤ 2 * (k + ↑d)
-'MixedLoewner.Analytic.analytic_mixed_loewner' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MixedLoewner.Analytic.mixed_loewner_index' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MixedLoewner.Analytic.conjugate_mixed_loewner_index' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MixedLoewner.Characteristic.all_order_branch_index' depends on axioms: [propext, Classical.choice, Quot.sound]
-def MixedLoewner.AnalyticPureBound : Prop :=
-∀ (d : ℕ),
-  1 ≤ d →
-    ∀ (U : ℂ → ℝ),
-      AnalyticAt ℝ U 0 →
-        IsolatedZero (positivePowers d (asComplex U)) → ∃! k, HasLocalIndex (positivePowers d (asComplex U)) k ∧ k ≤ ↑d
-MixedLoewner.MainTheorems.pure_analytic : MixedLoewner.AnalyticPureBound
-'MixedLoewner.MainTheorems.pure_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
-@[reducible] def MixedLoewner.AnalyticMixedBound : Prop :=
-MixedLoewner.TheoremA
-MixedLoewner.MainTheorems.mixed_analytic : MixedLoewner.AnalyticMixedBound
-'MixedLoewner.MainTheorems.mixed_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
-def MixedLoewner.PolynomialBranchBound : Prop :=
-∀ (P : MvPolynomial (Fin 2) ℝ) (b : ℂ) (bs : List ℂ) (M : ℕ),
-  let ops := b :: bs;
-  let d := ops.length;
-  let F := mixed ops (asComplex (MixedLoewner.realPolynomialInput P));
-  (∀ v ∈ ops, ‖v‖ < 1) →
-    MixedLoewner.HasPolynomialEffectiveDegree P ops M →
-      2 * d - 1 ≤ M →
-        IsolatedZero F →
-          ∃ k,
-            HasLocalIndex F k ∧
-              (∃ h, MixedLoewner.HasEffectiveHalfBranchCount P ops M h) ∧
-                ∀ (h : ℕ), MixedLoewner.HasEffectiveHalfBranchCount P ops M h → ↑h ≤ 2 * (k + ↑d)
-MixedLoewner.MainTheorems.polynomial_branches : MixedLoewner.PolynomialBranchBound
-'MixedLoewner.MainTheorems.polynomial_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
-def MixedLoewner.Analytic.HomogeneousPolynomialIndexBound : Prop :=
-∀ (b : ℂ) (bs : List ℂ),
-  let d := (b :: bs).length;
-  (∀ a ∈ b :: bs, ‖a‖ < 1) →
-    ∀ (M : ℕ),
-      2 * d - 1 ≤ M →
-        ∀ (P : ContinuousMultilinearMap ℝ (fun x => ℂ) ℝ),
-          (∀ (t : ℝ),
-              mixed (b :: bs) (MixedLoewner.SlopeOperator.inputDiagonal P) (MixedLoewner.SlopeOperator.angle t) ≠ 0) →
-            ∃ k,
-              HasLocalIndex (mixed (b :: bs) (MixedLoewner.SlopeOperator.inputDiagonal P)) k ∧
-                realDirectionMultiplicity P - ↑d ≤ k
-MixedLoewner.MainTheorems.homogeneous_polynomial : HomogeneousPolynomialIndexBound
-'MixedLoewner.MainTheorems.homogeneous_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedLoewner.MainTheorems.theoremA : MixedLoewner.TheoremA; axioms [propext, Quot.sound, Classical.choice]
+MixedLoewner.MainTheorems.theoremB : MixedLoewner.TheoremB; axioms [propext, Quot.sound, Classical.choice]
+@MixedLoewner.realRayCount_iff : ∀ {F : ℂ → ℝ} {t : ℝ} {h : ℕ},
+  MixedLoewner.RealRayCount F t h ↔ MixedLoewner.HasRealRayCount F t h
+@MixedLoewner.isRayCount_existsUnique : ∀ {U Ueff : ℂ → ℝ} {bs : List ℂ} {n : ℕ},
+  MixedLoewner.HasEffectiveInput U bs n Ueff →
+    0 < bs.length →
+      (∀ β ∈ bs, ‖β‖ < 1) →
+        MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) →
+          ∃! r, MixedLoewner.IsRayCount Ueff r
+@MixedLoewner.exists_tangentSupport : ∀ {U Ueff : ℂ → ℝ} {bs : List ℂ} {n : ℕ},
+  MixedLoewner.HasEffectiveInput U bs n Ueff →
+    0 < bs.length →
+      (∀ β ∈ bs, ‖β‖ < 1) →
+        MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) →
+          ∀ {r : ℝ → ℕ}, MixedLoewner.IsRayCount Ueff r → ∃ T, MixedLoewner.IsTangentSupport r T
+@MixedLoewner.branchNumber_eq_halfBranchTotal : ∀ {F : ℂ → ℝ} {r : ℝ → ℕ} {T : Finset ℝ},
+  MixedLoewner.IsRayCount F r →
+    MixedLoewner.IsTangentSupport r T → MixedLoewner.branchNumber F = ↑(MixedLoewner.halfBranchTotal r T) / 2
+@MixedLoewner.halfBranchTotal_eq_of_support : ∀ {F : ℂ → ℝ} {r : ℝ → ℕ} {T S : Finset ℝ},
+  MixedLoewner.IsRayCount F r →
+    MixedLoewner.IsTangentSupport r T →
+      MixedLoewner.IsTangentSupport r S → MixedLoewner.halfBranchTotal r T = MixedLoewner.halfBranchTotal r S
+@MixedLoewner.existsUnique_effectiveInput : ∀ {U : ℂ → ℝ},
+  AnalyticAt ℝ U 0 →
+    ∀ (bs : List ℂ),
+      MixedLoewner.Analytic.IsolatedZero (MixedLoewner.Analytic.mixed bs (MixedLoewner.Analytic.asComplex U)) →
+        ∃! nf, MixedLoewner.HasEffectiveInput U bs nf.1 nf.2
+MixedLoewner.theoremB_of_branchNumber : MixedLoewner.TheoremBBranchNumber → MixedLoewner.TheoremB

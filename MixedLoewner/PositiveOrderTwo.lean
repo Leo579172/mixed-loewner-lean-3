@@ -1,3 +1,4 @@
+import MixedLoewner.PositivePowers
 import MixedLoewner.AnalyticOrderTwo
 
 /-! The order-two index bound in the conjugate Wirtinger convention. -/

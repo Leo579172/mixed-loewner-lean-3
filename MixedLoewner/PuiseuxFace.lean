@@ -1,3 +1,4 @@
+import MixedLoewner.MainSheetDefinitions
 import MixedLoewner.PuiseuxSheets
 
 /-! # The polynomial input face from actual convergent Puiseux sheets
@@ -40,8 +41,6 @@ theorem prefix_tailAt {h : ℂ → ℂ} {A : FormalMultilinearSeries ℂ ℂ ℂ
     simp only [he,centerSum,Finset.sum_range_succ,pow_succ] at ih ⊢
     linear_combination ih - t^k * hd
 
-def contact (a b : ℕ → ℂ) (p : ℕ) : ℕ :=
-  if h : ∃ j, j < p ∧ a j ≠ b j then Nat.find h else p
 
 theorem contact_le (a b : ℕ → ℂ) (p : ℕ) : contact a b p ≤ p := by
   classical
@@ -119,8 +118,6 @@ theorem normalizedFactor_analytic {h : ℂ → ℂ} {A : FormalMultilinearSeries
 
 variable {f : ℂ → ℂ[X]} {n : ℕ}
 
-def System.contactPacket (S : System f n) (b : ℕ → ℂ) (p : ℕ) : Finset (Fin S.sheets.length) :=
-  Finset.univ.filter (fun i => contact (S.coefficients i) b p = p)
 
 def System.outsideConstant (S : System f n) (b : ℕ → ℂ) (p : ℕ) : ℂ :=
   ∏ i ∈ Finset.univ.filter (fun i => ¬ contact (S.coefficients i) b p = p),

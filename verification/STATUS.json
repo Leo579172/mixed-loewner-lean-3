@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "scope": "Self-contained public Theorems A and B and their complete proof development",
+  "platform_checked": "Linux",
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "complete_main_theorems_formalization": true,
+  "theorem_A": {
+    "statement": "MixedLoewner.TheoremA",
+    "proof": "MixedLoewner.MainTheorems.theoremA",
+    "proved": true
+  },
+  "theorem_B": {
+    "statement": "MixedLoewner.TheoremB",
+    "proof": "MixedLoewner.MainTheorems.theoremB",
+    "proved_all_degrees": true,
+    "extra_public_hypotheses": [],
+    "explicit_conclusions": [
+      "unique effective degree and input",
+      "unique local index",
+      "unique ray-count function",
+      "finite tangent support",
+      "bound for every valid index, count function and support"
+    ]
+  },
+  "checked_theorems": 5945,
+  "checked_kernel_safe_declarations": 7638,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "retained_project_modules": 558,
+  "public_definition_modules": 5,
+  "public_statement_closure_modules": 6,
+  "broader_readable_definition_modules": 9,
+  "public_transitive_import_modules": 3768,
+  "unresolved_public_imports": [],
+  "statement_isolation_compilation_passed": true,
+  "dependency_regression_tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "mathlib_working_tree_unmodified": true,
+  "validation_commands": [
+    "lake build",
+    "lake env lean VerifyMainDefinitions.lean",
+    "python3 scripts/check_statement_isolation.py",
+    "lake env lean VerifyManuscript.lean",
+    "lake env lean VerifyAll.lean",
+    "lake env python3 scripts/check_dependencies.py --write --require-resolved",
+    "python3 scripts/test_dependency_checks.py",
+    "THEOREM_INDEX_FILE=verification/THEOREMS.tsv lake env lean ExportTheoremIndex.lean"
+  ],
+  "proof_correspondence": "manuscript/PROOF_MAP.md",
+  "auxiliary_scope_qualification": "Paper Proposition 14.1 is formalized for analytic coefficients/kernel spaces and smooth test functions; this suffices for the unrestricted analytic Theorem B."
+}

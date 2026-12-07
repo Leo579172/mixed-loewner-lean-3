@@ -423,3 +423,204 @@ Between consecutive sign changes the sign of $\Phi$ is constant (zeros of even o
 so the right sign at $z_i$ is the left sign at $z_{i+1}$, i.e.\ minus the right sign at $z_{i+1}$. The sum
 of an alternating sequence of $\pm1$ telescopes to the stated value.
 \end{proof}
+
+%======================================================================
+\section{Linear differential equations and Wronskians}\label{sec:ode}
+%======================================================================
+
+This section and the next one are used only in \cref{sec:kernel,sec:rolle,sec:lowboundary}, that is, for the degrees
+$d\le n\le2d-2$. They contain the standard facts on linear differential equations that we need
+\cite[Ch.~3 and 4]{CoddingtonLevinson1955}, with proofs. We write $D=\frac d{dt}$.
+
+\subsection{Existence and uniqueness}
+
+A \emph{monic linear differential operator of degree $k\ge1$} on a set $\Omega$ is an operator
+\[
+\mathcal A=D^k+\sum_{j=0}^{k-1}a_j(t)D^j,\qquad \mathcal Af=f^{(k)}+\sum_{j<k}a_jf^{(j)},
+\]
+with coefficients $a_j$ defined on $\Omega$. We consider two cases: \textup{(R)} $\Omega$ is an open interval of $\R$ and the
+$a_j$ are continuous real functions; \textup{(C)} $\Omega$ is an open disc in $\C$ and the $a_j$ are holomorphic.
+
+\begin{theorem}[Linear initial value problems]\label{thm:ode}
+Let $g$ be a function on $\Omega$, continuous and real in case \textup{(R)}, holomorphic in case \textup{(C)}. For every $t_0\in\Omega$
+and every $c=(c_0,\dots,c_{k-1})$, real in case \textup{(R)} and complex in case \textup{(C)}, there is exactly one function $y$ on
+$\Omega$, of class $C^k$ in case \textup{(R)} and holomorphic in case \textup{(C)}, such that
+\[
+\mathcal Ay=g\ \text{ on }\Omega,\qquad y^{(j)}(t_0)=c_j\quad(0\le j<k).
+\]
+In case \textup{(R)}, if the $a_j$ and $g$ are smooth, then so is $y$. In case \textup{(C)}, if the disc is centered at a real point,
+the $a_j$ and $g$ are real on the real diameter, $t_0$ is real and $c$ is real, then $y$ is real on the real diameter.
+\end{theorem}
+\begin{proof}
+Put $Y=(y,y',\dots,y^{(k-1)})^{\mathsf T}$. The equation $\mathcal Ay=g$ is equivalent to $Y'=M(t)Y+G(t)$, where $M$ is the
+companion matrix (entries $1$ just above the diagonal, last row $(-a_0,\dots,-a_{k-1})$, all other entries $0$) and
+$G=(0,\dots,0,g)^{\mathsf T}$. Let $K\subseteq\Omega$ be a compact interval, resp.\ a closed disc, containing $t_0$; it is
+convex, and in case \textup{(C)} integrals from $t_0$ to $t\in K$ are taken along the segment $[t_0,t]$. Let $C\ge1$ bound the
+norm of $M$ and $|g|$ on $K$, and define $Y_0=c$ and
+\[
+Y_{i+1}(t)=c+\int_{t_0}^t\bigl(M(s)Y_i(s)+G(s)\bigr)\,ds\qquad(t\in K).
+\]
+By induction, $|Y_{i+1}(t)-Y_i(t)|\le B\,C^i|t-t_0|^{i+1}/(i+1)!$ with $B=C(|c|+1)$: for $i=0$ this is the bound on the
+integrand, and the step follows from $|Y_{i+1}-Y_i|(t)\le C\bigl|\int_{t_0}^t|Y_i-Y_{i-1}|\,|ds|\bigr|$. Hence $Y_i$ converges
+uniformly on $K$ to a continuous $Y$ with $Y(t)=c+\int_{t_0}^t(MY+G)\,ds$. In case \textup{(C)} each $Y_i$ is holomorphic (on
+a convex set, $t\mapsto\int_{t_0}^tf\,ds$ is a primitive of a holomorphic $f$), and so is the uniform limit $Y$. In both cases
+$Y'=MY+G$ and $Y(t_0)=c$, so the first component $y$ of $Y$ is a solution on $K$. If $Y$ and $\tilde Y$ are two solutions on $K$
+and $S=\sup_K|Y-\tilde Y|$, the same estimate gives $|Y-\tilde Y|(t)\le S\,C^i|t-t_0|^i/i!$ for every $i$, so $Y=\tilde Y$.
+Exhausting $\Omega$ by an increasing sequence of such sets $K$, and using uniqueness on each of them, we obtain exactly one
+solution on $\Omega$. If the $a_j$ and $g$ are of class $C^r$, then $y^{(k)}=g-\sum_ja_jy^{(j)}$ shows inductively that $y$
+is of class $C^{k+r}$. Finally, in the real situation described at the end of case \textup{(C)}, the disc is symmetric about
+$\R$, the functions $t\mapsto\overline{a_j(\bar t)}$ and $t\mapsto\overline{g(\bar t)}$ are holomorphic and coincide with $a_j$ and $g$
+on the real diameter, hence everywhere; so $t\mapsto\overline{y(\bar t)}$ is a solution with the same initial data, equal to $y$
+by uniqueness, and $y$ is real on the real diameter.
+\end{proof}
+
+\begin{corollary}\label{cor:odespace}
+The solutions of $\mathcal Ay=0$ on $\Omega$ form a vector space of dimension $k$, and for every $t_0\in\Omega$ the map
+$y\mapsto\bigl(y(t_0),\dots,y^{(k-1)}(t_0)\bigr)$ is an isomorphism of this space onto $\R^k$, resp.\ $\C^k$. In particular, a
+nonzero solution has at every point a zero of order at most $k-1$.
+\end{corollary}
+\begin{proof}
+The map is linear, injective by uniqueness and surjective by existence in \cref{thm:ode}.
+\end{proof}
+
+\subsection{Wronskians}
+
+For functions $f_1,\dots,f_k$ of class $C^{k-1}$ on an interval, the \emph{Wronskian} is
+\[
+\Wr(f_1,\dots,f_k)=\det\bigl(f_j^{(i)}\bigr)_{0\le i\le k-1,\ 1\le j\le k} .
+\]
+
+\begin{lemma}\label{lem:wronski}
+Let $J$ be an open interval.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\mathcal A$ be monic of degree $k$ with continuous coefficients on $J$, and $\phi_1,\dots,\phi_k$ a basis of the solutions
+of $\mathcal Ay=0$. Then $\Wr(\phi_1,\dots,\phi_k)$ has no zero on $J$, and for every $f\in C^k(J)$
+\[
+\mathcal Af=\frac{\Wr(\phi_1,\dots,\phi_k,f)}{\Wr(\phi_1,\dots,\phi_k)} .
+\]
+\item Conversely, let $\phi_1,\dots,\phi_k$ be smooth on $J$ with $\Wr(\phi_1,\dots,\phi_k)$ without zeros. Then
+$f\mapsto\Wr(\phi_1,\dots,\phi_k,f)/\Wr(\phi_1,\dots,\phi_k)$ is a monic operator of degree $k$ with smooth coefficients, its
+solutions are exactly the linear combinations of $\phi_1,\dots,\phi_k$, and it is the only monic operator of degree $k$ with
+continuous coefficients that annihilates $\phi_1,\dots,\phi_k$.
+\item For smooth functions $g,f_1,\dots,f_k$, $\ \Wr(gf_1,\dots,gf_k)=g^k\,\Wr(f_1,\dots,f_k)$.
+\item If $\phi$ is smooth without zeros on $J$ and $\mathcal Q=D+a$ is monic of degree $1$ with $\mathcal Q\phi=0$, then
+$\mathcal Qu=\phi\,(u/\phi)'$ for every $u\in C^1(J)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $\Wr(\phi_1,\dots,\phi_k)$ vanished at $t_0$, the columns of the matrix $(\phi_j^{(i)}(t_0))$ would be dependent, and a
+nonzero combination $\phi=\sum_jc_j\phi_j$ would have $\phi^{(i)}(t_0)=0$ for $i<k$; then $\phi=0$ by \cref{cor:odespace}, a
+contradiction. Expanding $\Wr(\phi_1,\dots,\phi_k,f)$ along its last column gives $\sum_{i=0}^kC_if^{(i)}$, where the functions
+$C_i$ do not depend on $f$ and $C_k=\Wr(\phi_1,\dots,\phi_k)$. So $\mathcal Lf=\Wr(\phi_1,\dots,\phi_k,f)/\Wr(\phi_1,\dots,\phi_k)$ defines a
+monic operator of degree $k$ with continuous coefficients, and $\mathcal L\phi_j=0$ (a determinant with two equal columns). The
+operator $\mathcal A-\mathcal L=\sum_{i<k}e_iD^i$ annihilates every $\phi_j$; at each $t$ this says that the row
+$(e_0(t),\dots,e_{k-1}(t))$ is in the left kernel of the invertible matrix $(\phi_j^{(i)}(t))$. So all $e_i$ vanish and
+$\mathcal A=\mathcal L$.
+(b) As in (a), $\mathcal L$ is monic of degree $k$, with smooth coefficients, and annihilates the $\phi_j$. These are linearly
+independent, because their Wronskian is not zero, so by \cref{cor:odespace} they form a basis of the solutions of $\mathcal L$.
+The uniqueness of $\mathcal L$ is proved as in (a).
+(c) By Leibniz' rule $(gf_j)^{(i)}=\sum_{r\le i}\binom ir g^{(i-r)}f_j^{(r)}$, so the matrix $\bigl((gf_j)^{(i)}\bigr)_{i,j}$ is the product of
+the lower triangular matrix $\bigl(\binom irg^{(i-r)}\bigr)_{i,r}$, whose diagonal entries are all equal to $g$, with
+$\bigl(f_j^{(r)}\bigr)_{r,j}$.
+(d) $\mathcal Q\phi=0$ means $a=-\phi'/\phi$, so $\mathcal Qu=u'-\phi'u/\phi=\phi\,(u/\phi)'$.
+\end{proof}
+
+%======================================================================
+\section{Rolle's theorem and real zeros of integrals}\label{sec:rollePS}
+%======================================================================
+
+\begin{lemma}[Rolle's theorem with multiplicities]\label{lem:rolle}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $G\not\equiv0$ be real analytic on an open interval $I$, with finitely many zeros in $I$, of total multiplicity
+$l\ge1$, the smallest being $a$ and the largest $b$. Then $G'$ has at least $l-1$ zeros in $[a,b]$, counted with multiplicity.
+\item Let $f$ be a smooth $T$-periodic real function and let $t_1<t_2<\dots<t_z$ \textup{(}$z\ge1$\textup{)} be zeros of $f$ in
+$[t_1,t_1+T)$. Then $f'$ has a zero in each of the open intervals $(t_1,t_2),\dots,(t_{z-1},t_z),(t_z,t_1+T)$. In particular $f'$ has at
+least $z$ distinct zeros in a period, none of them congruent to some $t_i$ modulo $T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $a=a_1<\dots<a_p=b$ be the distinct zeros, of orders $m_1,\dots,m_p$, so that $\sum m_i=l$. Then $G'$ has a zero of order
+$m_i-1$ at $a_i$, and by Rolle's theorem a zero in each interval $(a_i,a_{i+1})$; in all at least $\sum_i(m_i-1)+(p-1)=l-1$.
+(b) Apply Rolle's theorem on $[t_i,t_{i+1}]$ and on $[t_z,t_1+T]$, using $f(t_1+T)=f(t_1)=0$. The open intervals are disjoint
+and contained in $(t_1,t_1+T)$.
+\end{proof}
+
+The next lemma is due to P\'olya and Schoenberg \cite[\S2, Lemma~4]{PolyaSchoenberg1958}, who prove it for every integrable
+function $A$ with finitely many sign changes; it is an integral form of Sylvester's extension of Descartes' rule of
+signs \cite[\S1, Lemma~1]{PolyaSchoenberg1958}. We need it only when $A$ is a polynomial times a positive function, and we
+reproduce their proof in this case.
+
+\begin{lemma}[P\'olya--Schoenberg]\label{lem:PS}
+Let $m\ge1$ be an integer, $w$ a positive continuous function on $\R$, and $q\ne0$ a real polynomial with
+$\int_\R(1+|t|)^m|q(t)|\,w(t)\,dt<\infty$. Put $A=qw$ and
+\[
+P(x)=\int_\R(x-t)^mA(t)\,dt .
+\]
+Let $v$ be the number of distinct real zeros of $q$ of odd order \textup{(}the points where $A$ changes sign\textup{)}, let
+$\sigma_+$ and $\sigma_-$ be the signs of $A(t)$ for all large positive and all large negative $t$, and put
+\[
+\eta=\tfrac12\bigl|\sigma_+-(-1)^m\sigma_-\bigr|\in\{0,1\},\qquad V=v+\eta .
+\]
+If $P\not\equiv0$, then $P$ has at most $V$ real zeros, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+Expanding $(x-t)^m$, $P(x)=\sum_{j=0}^mb_jx^{m-j}$ with $b_j=\binom mj(-1)^j\int t^jA(t)\,dt$ (absolutely convergent integrals), and
+$P'(x)=m\int(x-t)^{m-1}A(t)\,dt$. Let $z$ be the number of real zeros of $P$, with multiplicity. Note that $\sigma_+=\sgn\lc q$,
+$\sigma_-=(-1)^{\deg q}\sigma_+$, and that $v\equiv\deg q\pmod 2$. We use induction on $V$, for all $m$, $w$ and $q$ at once.
+
+\emph{(a) Easy cases.} If $V\ge m$, then $z\le\deg P\le m\le V$. If $v=0$, then $q$ has a constant sign away from its zeros,
+$\sigma_+=\sigma_-$ and $\eta=\one_{m\ \mathrm{odd}}$. For $m$ even, the integrand of $P(x)$ has the constant sign $\sigma_+$ and is not
+identically zero, so $P$ has no real zero: $z=0=V$. For $m$ odd the same holds for $P'$, so $P$ is strictly monotone and
+$z\le1=V$. This covers $V=0$, and in the remaining cases
+\begin{equation}\label{eq:PSrange}
+1\le v\le V\le m-1 .
+\end{equation}
+
+\emph{(b) Choice of a sign change $c$.} Let $c_1<\dots<c_v$ be the real zeros of $q$ of odd order. We choose one of them, $c$, as
+follows. If $b_0=\int A\,dt=0$, let $c$ be any $c_i$. If $b_0\ne0$, choose $c$ with $\int(c-t)A(t)\,dt\ne0$. This is possible: if
+$v=1$, the function $(c_1-t)q(t)$ has a constant sign and is not identically zero; if $v\ge2$, then
+$\int(c_1-t)A\,dt-\int(c_2-t)A\,dt=(c_1-c_2)b_0\ne0$, so the two integrals do not both vanish.
+
+\emph{(c) The order of $P$ at $c$.} We claim that $P^{(j)}(c)\ne0$ for some $1\le j\le m-1$. Otherwise, since
+$P^{(j)}(c)=\ff mj\int(c-t)^{m-j}A(t)\,dt$, we would have $\int(t-c)^\mu A(t)\,dt=0$ for $1\le\mu\le m-1$, hence
+$\int(t-c)R(t)A(t)\,dt=0$ for every polynomial $R$ of degree $\le m-2$. Take $R=\prod_{c_i\ne c}(t-c_i)$, of degree $v-1\le m-2$
+by \eqref{eq:PSrange}. Then $(t-c)R(t)q(t)$ has only real zeros of even order, so it has a constant sign; it is not identically
+zero, and $w>0$; so its integral against $w$ is not $0$, a contradiction. In particular $P\not\equiv0$, and the order $k$ of $P$ at $c$
+\textup{(}$k=0$ if $P(c)\ne0$\textup{)} satisfies $k\le m-1$.
+
+\emph{(d) The reduced problem.} Put $q^*(t)=m(t-c)q(t)$, $A^*=q^*w$ and
+\[
+P^*(x)=\int_\R(x-t)^{m-1}A^*(t)\,dt=(x-c)P'(x)-mP(x),
+\]
+the last equality because $m(x-t)^{m-1}(t-c)=(x-c)\cdot m(x-t)^{m-1}-m(x-t)^m$. The data $m-1\ge1$, $w$, $q^*$ satisfy the
+hypotheses of the lemma, since $(1+|t|)^{m-1}|t-c|\le C(1+|t|)^m$. The point $c$ is a zero of $q^*$ of even order and the other
+zeros keep their parities, so $v^*=v-1$; moreover $\sigma_+^*=\sigma_+$, $\sigma_-^*=-\sigma_-$, hence $\eta^*=\eta$ and $V^*=V-1$. Write
+$P(x)=(x-c)^k\bigl(p_k+O(x-c)\bigr)$ with $p_k\ne0$. Then
+\[
+P^*(x)=(x-c)^k\bigl((k-m)p_k+O(x-c)\bigr),
+\]
+and $k-m\ne0$ by (c). So $P^*\not\equiv0$, $P^*$ has a zero of order exactly $k$ at $c$, and by the induction hypothesis $P^*$
+has at most $V-1$ real zeros.
+
+\emph{(e) Zeros away from $c$.} Put $G(x)=P(x)(x-c)^{-m}$ on $I_-=(-\infty,c)$ and on $I_+=(c,\infty)$; then
+$G'(x)=P^*(x)(x-c)^{-m-1}$. On $I_\pm$ the zeros of $P$ and $G$ agree, with multiplicities, and so do those of $P^*$ and $G'$.
+Let $l_\pm$ and $l_\pm^*$ be the numbers of zeros of $P$ and of $P^*$ in $I_\pm$. By \cref{lem:rolle}(a), $l_\pm^*\ge l_\pm-1$. We
+say that \emph{no zero is lost on $I_-$} if $l_-^*\ge l_-$, and similarly on $I_+$. No zero is lost on $I_-$ if $G$ and $G'$ have
+the same sign for all large negative $x$. Indeed, this is clear if $l_-=0$; otherwise let $a$ be the smallest zero of $G$ and
+$\epsilon$ the sign of $G$ on $(-\infty,a)$. Choose $x_1<a$ with $\sgn G'(x_1)=\epsilon$. By the mean value theorem,
+$G(a)-G(x_1)=-G(x_1)=G'(\xi)(a-x_1)$ for some $\xi\in(x_1,a)$, so $\sgn G'(\xi)=-\epsilon$, and $G'$ has a zero in $(x_1,\xi)$. This zero lies
+to the left of $a$, so it is not among the $l_--1$ zeros of \cref{lem:rolle}(a), which lie in $[a,b]$. In the same way, no zero is
+lost on $I_+$ if $G$ and $G'$ have opposite signs for all large positive $x$.
+
+\emph{(f) Behaviour at infinity.} If $b_0=0$, let $s\ge1$ be least with $b_s\ne0$ (it exists, as $P\not\equiv0$). Then
+$G(x)=b_sx^{-s}(1+O(x^{-1}))$ and $G'(x)/G(x)=-s/x+O(x^{-2})$ as $|x|\to\infty$; so $G'/G>0$ for large negative $x$ and $G'/G<0$ for
+large positive $x$, and no zero is lost on either side. If $b_0\ne0$, then, since $(x-c)^{-m}=x^{-m}(1+mc/x+O(x^{-2}))$,
+\[
+G(x)=b_0+\frac{mcb_0+b_1}{x}+O(x^{-2}),\qquad G'(x)=-\frac{mcb_0+b_1}{x^2}+O(x^{-3}),
+\]
+and $mcb_0+b_1=m\int(c-t)A(t)\,dt\ne0$ by the choice of $c$. So $x^2G'(x)/G(x)$ tends to the same nonzero limit as $x\to+\infty$ and
+as $x\to-\infty$. So the sign condition of (e) holds on one of the two sides, and no zero is lost there. In both cases
+$l_-^*+l_+^*\ge l_-+l_+-1$.
+
+\emph{(g) Conclusion.} By (d) and (f), $V-1\ge k+l_-^*+l_+^*\ge k+l_-+l_+-1=z-1$, so $z\le V$.
+\end{proof}

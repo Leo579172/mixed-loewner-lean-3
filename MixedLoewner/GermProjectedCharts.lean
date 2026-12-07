@@ -1,3 +1,4 @@
+import MixedLoewner.MainSheetDefinitions
 import MixedLoewner.RamifiedGermUnit
 import MixedLoewner.RamifiedPreparedChart
 
@@ -12,24 +13,12 @@ open Polynomial Complex Filter
 open scoped Topology
 namespace MixedLoewner.PuiseuxSheets
 
-structure PreparedGerm (F : ℂ × ℂ → ℂ) where
-  e : ℕ
-  positive : 0 < e
-  roots : List (ℂ → ℂ)
-  analytic : ∀ h ∈ roots, AnalyticAt ℂ h 0
-  through_origin : ∀ h ∈ roots, h 0 = 0
-  unit : ℂ × ℂ → ℂ
-  analyticUnit : AnalyticAt ℂ unit (0,0)
-  nonzeroUnit : unit (0,0) ≠ 0
-  factorization : (fun z : ℂ × ℂ => F (z.1^e,z.2)) =ᶠ[𝓝 (0,0)]
-    fun z => unit z * (roots.map (fun h => z.2-h z.1)).prod
 
 def prepareGerm {F : ℂ × ℂ → ℂ} (hF : AnalyticAt ℂ F (0,0))
     (hr : ¬ ∀ᶠ z : ℂ in 𝓝 0, F (0,z) = 0) : PreparedGerm F := Classical.choice (by
   obtain ⟨e,he,hs,ha,u,hu,hu0,hfac⟩ := Analytic.germ_puiseux_unit_factorization hF hr
   exact ⟨⟨e,he,hs,fun h hh => (ha h hh).1,fun h hh => (ha h hh).2,u,hu,hu0,hfac⟩⟩)
 
-def PreparedGerm.system {F} (P : PreparedGerm F) := System.fromSheets P.roots P.analytic
 
 theorem regular_germ_chart {F : ℂ × ℂ → ℂ} (hF : AnalyticAt ℂ F (0,0))
     (hr : ¬ ∀ᶠ z : ℂ in 𝓝 0, F (0,z) = 0) (b : ℕ → ℂ) {p : ℕ}

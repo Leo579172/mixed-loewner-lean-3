@@ -1,0 +1,14 @@
+test_attributed_theorem_in_public_file_rejected (__main__.DependencyBoundaryTests.test_attributed_theorem_in_public_file_rejected) ... ok
+test_entry_point_cycle_rejected (__main__.DependencyBoundaryTests.test_entry_point_cycle_rejected) ... ok
+test_missing_import_rejected (__main__.DependencyBoundaryTests.test_missing_import_rejected) ... ok
+test_nested_comments_strings_and_multiple_imports (__main__.DependencyBoundaryTests.test_nested_comments_strings_and_multiple_imports) ... ok
+test_optional_definition_boundary_escape_rejected (__main__.DependencyBoundaryTests.test_optional_definition_boundary_escape_rejected) ... ok
+test_project_cycle_rejected (__main__.DependencyBoundaryTests.test_project_cycle_rejected) ... ok
+test_statement_boundary_escape_rejected (__main__.DependencyBoundaryTests.test_statement_boundary_escape_rejected) ... ok
+test_unused_module_rejected (__main__.DependencyBoundaryTests.test_unused_module_rejected) ... ok
+test_valid_utf8_sources (__main__.DependencyBoundaryTests.test_valid_utf8_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.750s
+
+OK

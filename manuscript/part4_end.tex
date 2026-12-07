@@ -3,9 +3,10 @@
 \addcontentsline{toc}{part}{Part IV. Conclusion}
 %======================================================================
 
-\section{\texorpdfstring{Proof of Theorem B (and of Theorem A for $n\ge2d-1$)}{Proof of Theorem B (and of Theorem A for n >= 2d-1)}}\label{sec:assembly}
+\section{Proof of Theorems A and B}\label{sec:assembly}
 
-Let $U$ be normalized as in \eqref{eq:effective} (so $U=U^{\mathrm{eff}}$) with $n\ge2d-1$, and let $\B U$ have an isolated zero at $0$. By
+Let $U$ be normalized as in \eqref{eq:effective} (so $U=U^{\mathrm{eff}}$), and let $\B U$ have an isolated zero at $0$; then
+$n>d$ (see the beginning of Part III), and no other restriction on $n$ is needed. By
 \cref{prop:angularAP},
 \[
 \ind_0\B U=\Wd(\Phi_0)+\sum_k\nu_k ,
@@ -18,20 +19,29 @@ $\{y=0,x>0\}$, \cref{prop:I4} and \cref{thm:R1} give
 2\nu _{\vartheta^\pm}=(m_\ell-d)-\Cr _{R^\pm}\ \ge\ m_\ell-2d+r_{R^\pm}.
 \]
 (A rotation multiplies $\Phi_\rho$ by a nonzero constant and shifts $\theta$, so the counts $\nu _k$ are the same in the
-rotated coordinates.) Discarding all other $\nu _k\ge0$ and using \cref{prop:boundary},
+rotated coordinates.) Discarding all other $\nu _k\ge0$ and using \cref{prop:boundary} (valid for every $n\ge d$),
 \begin{align*}
 \ind_0\B U\ &\ge\ -d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}(2d-m_\ell)+\sum_{m_\ell>d}\Bigl(m_\ell-2d+\frac{r_{R^+}+r_{R^-}}2\Bigr)\\
 &=\ -d+\sum_{m_\ell\le d}m_\ell+\sum_{m_\ell>d}\frac{r_{R^+}+r_{R^-}}2 .
 \end{align*}
 Since $r_{R^\pm}\le m_\ell$ for every line, the right side is at least $-d+\frac12\sum_\ell(r_{R^+}+r_{R^-})=b(U)-d$
-(\cref{def:bU}). This proves Theorem B. Since $b(U)\ge0$, it also proves Theorem A when $n\ge2d-1$; the case $d\le n\le2d-2$
-was treated in \cref{sec:angularAP}. \qed
+(\cref{def:bU}). This proves Theorem B. Since $b(U)\ge0$, it also proves Theorem A. (For $d<n\le2d-2$, Theorem A also has the elementary
+proof of \cref{sec:angularAP}, which uses neither Part III nor \cref{sec:kernel,sec:rolle,sec:lowboundary}.) \qed
 
 \begin{remark}[What was used where]
-The hypothesis $n\ge2d-1$ was used in two places: in \cref{thm:slopechain} (through $N=n-d+1\ge d$, which makes the
-coefficients $N^2-k^2$ of the chain positive), and in Part III to make the restrictions $(T^lU)|_b$ admissible data for the
-restriction problem (\cref{def:Kb}) and to have $h\ge d-1$ for the leading exponent of $H$ on every chart (which makes the
-factorials $\ff{h+(r+1)p}{2r+1}$ positive). The real analyticity of $U$ was used through the Weierstrass preparation theorem
+The degree $n$ enters in the following places. In Part II, the chain of \cref{thm:slopechain} has length $M=\min(d,N)$,
+$N=n-d+1$, because its remainders contain the factors $N^2-k^2$. For $n\ge2d-1$ the chain is complete and the boundary
+estimate follows from \cref{prop:chainestimate} alone. For $d\le n\le2d-2$ the chain stops at the terminal operator
+$R^\theta_N$. Its solutions are the restrictions to the circle of the real homogeneous solutions of $\B F=0$
+(\cref{prop:terminal}). The missing part of the estimate comes from two facts: these restrictions have few zeros
+(\cref{prop:chebyshev}, which rests on the P\'olya--Schoenberg lemma, \cref{lem:PS}), and a Rolle theorem on the circle
+holds (\cref{thm:weightedrolle}, which rests on the relative Rolle theorem, \cref{prop:relrolle}, a special case of
+Barner's theorem). In Part III the degree enters in three ways. It fixes the normalization $d+\bar r=\min(n,2d-1)$ of
+characteristic sums, which makes the restrictions $(T^lU)|_b$ admissible data (\cref{def:Kb}). It gives $h\ge n-d$ for
+the leading exponent of $H$ on every chart, which makes the factorials $\ff{h+(r+1)p}{2r+1}$ positive for $r\le\bar r$.
+Finally, for $n\le2d-2$ it limits components and rank conditions to ranks $\le r^*=n-d-1$; the missing ranks are handled
+by the residual (\cref{lem:restransport}) and by the bound $\nu\le n-d$ on the number of crossing arcs over a point
+(\cref{lem:highrank}). The real analyticity of $U$ was used through the Weierstrass preparation theorem
 and Puiseux's theorem: they provide the factorizations \eqref{eq:Ufact}, \eqref{eq:Hfact}, the finitely many arcs along which
 signs are constant, and the convergent expansions on charts. Some hypothesis of this kind is necessary: the smooth
 counterexamples to Loewner's conjecture reported by Ando and Umehara \cite{AndoUmehara2026} are built from functions that are

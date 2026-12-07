@@ -1,12 +1,14 @@
-import MixedLoewner.BranchCountDefinitions
-import MixedLoewner.MainDefinitions
+import MixedLoewner.MainBranchPreparationDefinitions
+import MixedLoewner.MainBranchDefinitions
 import Mathlib.Algebra.BigOperators.Finprod
 
-/-! # The effective germ and the branch number in Theorem B
+/-! # Proof-side branch number
 
-The effective input is the tail starting with the first homogeneous Taylor term
-on which the mixed derivative acts nontrivially. The branch number is half the
-number of real half-branches of its zero set at the origin, with multiplicities.
+These definitions are no longer part of the public statement layer. The public
+Theorem B uses the relational counts of `MainBranchDefinitions`;
+`StatementBridge` proves `RealRayCount ↔ HasRealRayCount` and
+`branchNumber F = halfBranchTotal r T / 2`. `effectiveInput` and
+`HasEffectiveInput` moved, unchanged, to `MainBranchDefinitions`.
 -/
 
 noncomputable section
@@ -15,17 +17,6 @@ open scoped Topology BigOperators Classical
 
 namespace MixedLoewner
 open Analytic Characteristic PuiseuxSheets SlopeOperator
-
-/-- Removing the homogeneous terms of degrees strictly less than `n` gives
-the germ of the convergent Taylor tail ∑_{j ≥ n} Uⱼ. -/
-def effectiveInput (U : ℂ → ℝ) (p : FormalMultilinearSeries ℝ ℂ ℝ)
-    (n : ℕ) : ℂ → ℝ :=
-  U - p.partialSum n
-
-/-- `n` and `F` are the effective degree and effective input of Lemma 1.1. -/
-def HasEffectiveInput (U : ℂ → ℝ) (bs : List ℂ) (n : ℕ) (F : ℂ → ℝ) : Prop :=
-  ∃ p : FormalMultilinearSeries ℝ ℂ ℝ, HasFPowerSeriesAt U p 0 ∧
-    EffectiveDegree p bs n ∧ F = effectiveInput U p n
 
 /-- The positive horizontal real Puiseux sheets of the rotated effective germ
 `F` have total multiplicity `h` in a transverse preparation. Equal sheets are

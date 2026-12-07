@@ -1,3 +1,4 @@
+import MixedLoewner.MainSheetDefinitions
 import MixedLoewner.PreparedChart
 
 /-! # Prepared charts with an analytic unit after ramification
@@ -11,15 +12,6 @@ open Polynomial Complex Filter
 open scoped Topology
 namespace MixedLoewner.PuiseuxSheets
 
-def System.fromSheets (hs : List (ℂ → ℂ)) (ha : ∀ h ∈ hs, AnalyticAt ℂ h 0) :
-    System (RamifiedFactorization.splitPolynomial hs) hs.length where
-  ramification := 1
-  positive := by decide
-  sheets := hs
-  length_eq := rfl
-  expansion i := (ha (hs.get i) (List.get_mem _ i)).choose
-  convergent i := (ha (hs.get i) (List.get_mem _ i)).choose_spec
-  factors := Eventually.of_forall fun t => by simp
 
 /-- Actual bivariate chart equality and a nonzero special-fiber coefficient,
 on a punctured or unpunctured complex neighborhood as appropriate. -/
