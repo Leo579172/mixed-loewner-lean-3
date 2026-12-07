@@ -57,7 +57,7 @@ L=\prod_{j=1}^d(a_j\partial_z+b_j\partial_{\bar z}),
 \qquad |a_j|>|b_j|,
 $$
 
-and asking for the same lower bound $-d$. Dividing each factor by $a_j$ reduces this to the normalized operator below; a nonzero constant multiple of the output has the same index. Theorem A above prove the real analytic case of this strengthening. The manuscript's Remark 1.3 and Lemma 1.4 explain the orientation convention in Titus's projective-degree formulation. The hypotheses throughout this repository are real analytic.
+and asking for the same lower bound $-d$. Dividing each factor by $a_j$ reduces this to the normalized operator above; a nonzero constant multiple of the output has the same index. Theorem A above proves the real analytic case of this strengthening. The manuscript's Remark 1.3 and Lemma 1.4 explain the orientation convention in Titus's projective-degree formulation. The hypotheses throughout this repository are real analytic.
 
 ## Proof in brief
 
