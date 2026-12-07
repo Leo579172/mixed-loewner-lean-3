@@ -29,7 +29,7 @@ $$
 
 Here $2b(U^{\mathrm{eff}})$ is the total multiplicity of the real zero half-branches of $U^{\mathrm{eff}}$ through the origin. An isolated real zero contributes no half-branches. The count is intrinsic, finite and even, so $b$ is a nonnegative integer.
 
-## Background: Loewner's conjecture and Titus's strengthening
+## Background: Loewner's conjecture and Titus' strengthening
 
 Identify the plane with $\mathbb C$, write $z=x+iy$, and use the Wirtinger derivatives
 
