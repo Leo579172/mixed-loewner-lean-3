@@ -4,7 +4,7 @@
 
 [Paper (PDF)](manuscript/mixed-loewner.pdf) · [Main statements](MixedLoewner/MainStatements.lean) · [Proofs in Lean](MixedLoewner/Proofs.lean) · [Paper-to-Lean proof map](manuscript/PROOF_MAP.md) · [Independent reading guide](docs/READ_STATEMENTS.md)
 
-This repository contains a detailed manuscript and Lean 4 proofs of two index inequalities for mixed elliptic differential operators. **Theorems A and B hold in every positive operator order and every effective degree.** The former restriction $n\ge2d-1$ on Theorem B is no longer needed.
+This repository contains a detailed manuscript and Lean 4 proofs of two index inequalities for mixed elliptic differential operators. See main results below.
 
 
 ## Main Results
@@ -28,6 +28,8 @@ $$
 $$
 
 Here $2b(U^{\mathrm{eff}})$ is the total multiplicity of the real zero half-branches of $U^{\mathrm{eff}}$ through the origin. An isolated real zero contributes no half-branches. The count is intrinsic, finite and even, so $b$ is a nonnegative integer.
+
+( **Theorems A and B hold in every positive operator order and every effective degree.** The restriction $n\ge2d-1$ on Theorem B in the previous version is no longer needed.)
 
 ## Background: Loewner's conjecture and Titus' strengthening
 
@@ -117,7 +119,7 @@ latexmk -pdf -bibtex -jobname=mixed-loewner main.tex
 
 After changing packaged files, return to the repository root and run `python3 scripts/update_checksums.py` (Windows: `python scripts/update_checksums.py`). Checksums identify file contents; the Lean commands above verify proofs.
 
-## References and update instructions
+## References
 
 - C. J. Titus, *A proof of a conjecture of Loewner and of the conjecture of Caratheodory on umbilic points*, Acta Mathematica **131** (1973), 43–77. [DOI](https://doi.org/10.1007/BF02392036). The mixed-operator question is in §12, Remark 2.
 - A. Gasull, *Some open problems in low dimensional dynamical systems*, §6.3, Problem 25 in the [arXiv version](https://arxiv.org/abs/2012.02524).
